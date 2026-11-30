@@ -1,0 +1,88 @@
+/* Vimal Treasure Hunt: stars, reward animation, chip and Treasure Gifts page. All selectors are prefixed vt- so nothing existing is affected. */
+:root{--vt-navy:#071A3D;--vt-night:#120b3a;--vt-gold:#ffd24a;--vt-gold2:#d4af37;--vt-cyan:#00B4D8;--vt-pink:#ff5c9a;--vt-bronze:#cd7f32;--vt-silver:#c3cbd6;--vt-ink:#10203f}
+
+/* ---------- hidden star (inline, small, never covers anything) ---------- */
+html body button.vt-star{all:unset!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;margin:-4px 0 -4px .3em!important;padding:0!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;cursor:pointer!important;position:relative!important;z-index:1!important;font-size:16px!important;line-height:1!important;opacity:1!important;transform:none!important;float:none!important;-webkit-tap-highlight-color:transparent}
+.vt-star svg{width:18px!important;height:18px!important;display:block!important;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,210,74,.75));transition:transform .25s ease,filter .25s ease;animation:vt-twinkle 3.6s ease-in-out infinite}
+.vt-star:hover svg,.vt-star:focus-visible svg{transform:scale(1.35) rotate(18deg);filter:drop-shadow(0 0 8px rgba(255,210,74,1))}
+html body button.vt-star:focus-visible{outline:2px solid #00B4D8!important;outline-offset:2px!important}
+.vt-star.vt-opening svg{animation:vt-spin .7s linear infinite}
+@keyframes vt-twinkle{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes vt-spin{to{transform:rotate(360deg) scale(1.3)}}
+
+/* ---------- progress chip ---------- */
+.vt-chip{box-sizing:border-box;position:fixed;left:14px;bottom:14px;z-index:99980;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,var(--vt-navy),#2a1b6e);color:#fff!important;font:700 13px/1 Poppins,Arial,sans-serif;text-decoration:none!important;box-shadow:0 6px 20px rgba(7,26,61,.35),0 0 0 1.5px rgba(255,210,74,.7);transition:transform .2s}
+.vt-chip:hover,.vt-chip:focus-visible{transform:translateY(-2px)}.vt-chip:focus-visible{outline:2px solid var(--vt-cyan);outline-offset:3px}
+.vt-chip b{color:var(--vt-gold)}.vt-chip svg{width:16px;height:16px}
+.vt-tip{position:fixed;left:14px;bottom:58px;z-index:99980;max-width:240px;padding:10px 12px;border-radius:12px;background:#fff;color:var(--vt-ink);font:600 12.5px/1.4 Poppins,Arial,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.25);animation:vt-pop .4s ease}
+@keyframes vt-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- reward dialog ---------- */
+.vt-modal{position:fixed;inset:0;z-index:2147483200;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(60,30,140,.78),rgba(7,26,61,.92));overflow:auto;animation:vt-fade .25s ease}
+@keyframes vt-fade{from{opacity:0}to{opacity:1}}
+.vt-dialog{position:relative;width:min(440px,100%);padding:22px 20px 20px;border-radius:24px;text-align:center;color:#fff;font-family:Poppins,Arial,sans-serif;background:linear-gradient(160deg,#1c1360,#0b2a63 60%,#064d6b);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,210,74,.55);overflow:hidden}
+.vt-dialog h2{margin:6px 0 2px!important;font:800 26px/1.15 Poppins,Arial,sans-serif!important;color:var(--vt-gold)!important;text-align:center!important;text-transform:none!important}
+.vt-dialog p{margin:4px 0!important;color:#e7efff!important;font-size:14.5px!important;line-height:1.45!important;text-align:center!important}
+.vt-chest{width:150px;height:130px;margin:22px auto 0;display:block;position:relative;z-index:2;overflow:visible}
+.vt-lid{transform-box:fill-box;transform-origin:8% 100%;animation:vt-lid .9s .25s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes vt-lid{to{transform:rotate(-38deg) translateY(-2px)}}
+.vt-glow{position:absolute;left:50%;top:60px;width:220px;height:220px;margin-left:-110px;background:radial-gradient(circle,rgba(255,226,120,.95),rgba(255,210,74,0) 65%);animation:vt-glow 2.2s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes vt-glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.vt-badge{display:inline-block;margin:8px 0 2px;padding:5px 16px;border-radius:999px;font:800 14px/1.2 Poppins,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#1a1200}
+.vt-badge.bronze{background:linear-gradient(135deg,#f1b27a,var(--vt-bronze))}.vt-badge.silver{background:linear-gradient(135deg,#fff,var(--vt-silver))}.vt-badge.gold{background:linear-gradient(135deg,#fff3a6,#ffc400)}
+.vt-off{font:900 46px/1 Poppins,Arial,sans-serif;margin:6px 0 0;background:linear-gradient(#fff,var(--vt-gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:vt-bounce .7s .9s both}
+@keyframes vt-bounce{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+.vt-code{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 4px;padding:10px 12px;border:2px dashed var(--vt-gold);border-radius:14px;background:rgba(255,255,255,.08)}
+.vt-code code{font:800 19px/1 "Courier New",monospace;letter-spacing:.08em;color:#fff!important;background:none!important;padding:0!important;word-break:break-all}
+.vt-small{font-size:12.5px!important;color:#b9c9e6!important}
+.vt-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+html body .vt-btn{display:inline-block!important;width:auto!important;min-width:0!important;margin:0!important;border:0!important;cursor:pointer;padding:11px 18px!important;border-radius:999px!important;font:700 14px/1 Poppins,Arial,sans-serif!important;text-decoration:none!important;text-transform:none!important;letter-spacing:normal;color:var(--vt-navy)!important;background:linear-gradient(135deg,#ffe58a,var(--vt-gold2))!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important;transition:transform .15s}
+.vt-btn:hover{transform:translateY(-2px)}.vt-btn:focus-visible{outline:3px solid var(--vt-cyan);outline-offset:2px}
+html body .vt-btn.alt{color:#fff!important;background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+html body .vt-btn.sm{padding:8px 12px!important;font-size:12.5px!important}
+.vt-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:12px 6px 4px}.vt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vt-cyan),var(--vt-gold));transition:width 1s ease}
+html body .vt-x{position:absolute!important;top:8px!important;right:10px!important;z-index:5;width:34px!important;height:34px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font-size:18px!important;line-height:1!important;cursor:pointer}.vt-x:focus-visible{outline:2px solid var(--vt-gold)}
+.vt-msg h2{font-size:21px}
+.vt-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.vt-conf i{position:absolute;top:-12px;left:var(--x);width:8px;height:14px;background:var(--c);border-radius:2px;opacity:0;animation:vt-fall var(--d) var(--w) ease-in forwards}
+@keyframes vt-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(560px) rotate(var(--r))}}
+.vt-coin{position:absolute;left:50%;top:112px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc400 60%,#b88700);box-shadow:0 0 6px rgba(255,210,74,.9);opacity:0;animation:vt-coin 1.4s var(--w) ease-out forwards;z-index:3}
+@keyframes vt-coin{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--cx),-150px) rotate(360deg)}}
+
+/* ---------- Treasure Gifts page ---------- */
+body.vt-page{background:radial-gradient(1100px 600px at 15% -10%,#3b1f9c55,transparent),radial-gradient(900px 500px at 100% 10%,#00b4d844,transparent),linear-gradient(160deg,#08122c,#0d2b63 55%,#0a1c46);min-height:100vh;color:#fff}
+.vt-wrap{max-width:1040px;margin:0 auto;padding:110px 16px 60px;font-family:Poppins,Arial,sans-serif}
+.vt-hero{position:relative;text-align:center;padding:26px 16px 10px}
+.vt-hero h1{margin:0;font:900 clamp(28px,6vw,46px)/1.1 Poppins,Arial,sans-serif;background:linear-gradient(90deg,#fff,var(--vt-gold),#8fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vt-hero p{max-width:620px;margin:10px auto;color:#d6e3ff;font-size:16px;line-height:1.55}
+.vt-sparkle{position:absolute;color:var(--vt-gold);animation:vt-twinkle 3s ease-in-out infinite;pointer-events:none}
+.vt-panel{margin:18px 0;padding:18px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(3px)}
+.vt-panel h2{margin:0 0 12px;font:800 20px/1.2 Poppins,Arial,sans-serif;color:var(--vt-gold)}
+.vt-id{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.vt-id code{padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.3);font:800 18px "Courier New",monospace;letter-spacing:.1em;color:#fff}
+.vt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.vt-stat{padding:14px;border-radius:16px;text-align:center;background:rgba(0,0,0,.22)}.vt-stat b{display:block;font:900 30px/1 Poppins,Arial,sans-serif;color:var(--vt-gold)}.vt-stat span{font-size:12.5px;color:#cfe0ff}
+.vt-progress{height:18px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;margin-top:14px;box-shadow:inset 0 2px 5px rgba(0,0,0,.4)}.vt-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vt-cyan),#7cf,var(--vt-gold));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.vt-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.vt-tier{padding:16px;border-radius:20px;background:rgba(0,0,0,.2);border:2px solid transparent}.vt-tier.bronze{border-color:#cd7f3277}.vt-tier.silver{border-color:#c3cbd677}.vt-tier.gold{border-color:#ffd24a99}
+.vt-tier h3{margin:0 0 4px;font:800 17px Poppins,Arial,sans-serif}.vt-tier .sub{font-size:12.5px;color:#b9c9e6;margin-bottom:10px}
+.vt-slots{display:flex;flex-wrap:wrap;gap:10px}
+.vt-slot{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.vt-slot.on{animation:vt-pop .5s ease;color:#1a1200}.vt-tier.bronze .vt-slot.on{background:linear-gradient(135deg,#f1b27a,var(--vt-bronze))}.vt-tier.silver .vt-slot.on{background:linear-gradient(135deg,#fff,var(--vt-silver))}.vt-tier.gold .vt-slot.on{background:linear-gradient(135deg,#fff3a6,#ffc400);box-shadow:0 0 18px #ffd24a99}
+.vt-slot.off{opacity:.55;font-weight:800;color:#9fb4dc}
+.vt-coupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vt-coupon{position:relative;padding:14px 14px 14px 18px;border-radius:16px;background:linear-gradient(135deg,#ffffff14,#ffffff08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.vt-coupon:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:5px;background:var(--tc,#ffd24a)}
+.vt-coupon.bronze{--tc:var(--vt-bronze)}.vt-coupon.silver{--tc:var(--vt-silver)}.vt-coupon.gold{--tc:#ffc400}
+.vt-coupon .pc{font:900 24px/1 Poppins,Arial,sans-serif;color:var(--vt-gold)}.vt-coupon code{display:block;margin:6px 0;font:800 16px "Courier New",monospace;letter-spacing:.07em;word-break:break-all}
+.vt-coupon.dead{opacity:.6}.vt-st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:800;background:#0a8f5b;color:#fff}.vt-st.expired,.vt-st.unavailable{background:#7a869c}.vt-st.redeemed{background:#2f6fe4}
+.vt-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+.vt-steps li{counter-increment:s;padding:14px 14px 14px 52px;position:relative;border-radius:16px;background:rgba(0,0,0,.2);font-size:14.5px;line-height:1.45}
+.vt-steps li:before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1a1200;background:linear-gradient(135deg,#ffe58a,var(--vt-gold2))}
+.vt-note{padding:12px 14px;border-radius:14px;background:#ffd24a1f;box-shadow:inset 0 0 0 1px #ffd24a66;font-size:14px;line-height:1.5;color:#fff4c9}
+.vt-empty{padding:18px;text-align:center;color:#cfe0ff}
+.vt-table{width:100%;border-collapse:collapse;font-size:14px}.vt-table th,.vt-table td{padding:9px 8px;text-align:left;border-bottom:1px solid #ffffff22}.vt-table th{color:#9fb4dc;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.vt-tw{overflow-x:auto}
+.vt-cta{text-align:center;margin-top:22px}
+.vt-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:600px){.vt-wrap{padding-top:96px}.vt-off{font-size:40px}.vt-chip{left:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.vt-star svg,.vt-glow,.vt-sparkle,.vt-chip,.vt-tip,.vt-modal,.vt-slot.on,.vt-off{animation:none!important}.vt-lid{animation:none!important;transform:rotate(-38deg) translateY(-2px)}.vt-conf,.vt-coin{display:none}.vt-progress i,.vt-bar i{transition:none}.vt-btn,.vt-star svg{transition:none}}
