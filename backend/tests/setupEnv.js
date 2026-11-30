@@ -1,0 +1,9 @@
+process.env.NODE_ENV = 'test';
+process.env.JWT_ACCESS_SECRET = 'test-access-secret-test-access-secret-0123456789';
+process.env.SECRETS_KEY = 'test-secrets-key-test-secrets-key-0123456789';
+process.env.MINIO_ACCESS_KEY = 'test-access';
+process.env.MINIO_SECRET_KEY = 'test-secret-key-for-unit-tests';
+process.env.RATE_LIMIT_MAX = '100000';
+process.env.RATE_LIMIT_AUTH_MAX = '100000';
+process.env.QUOTA_MAX_STORAGE_MB = '1';
+process.env.QUOTA_MAX_DEPLOYMENTS = '3';
