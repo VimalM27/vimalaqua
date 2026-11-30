@@ -1,5 +1,4 @@
 
-
 do $$
 begin
   if to_regclass('public.vp_coupons') is null or to_regclass('public.vp_orders') is null then
