@@ -164,6 +164,16 @@
       "source": "/DEPLOY-ADMIN-PORTAL.md",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/TREASURE-HUNT-INSTALLATION.md",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/.env.treasure.example",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

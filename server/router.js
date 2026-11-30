@@ -6,6 +6,7 @@ const A = require('./auth');
 const H = require('./http');
 const cms = require('./cms');
 const catalog = require('./catalog');
+const treasureAdmin = require('./treasure/admin');   // treasure-hunt
 const { httpErr } = H;
 
 const DAY = 86400000, iso = (ms) => new Date(ms).toISOString();
@@ -161,6 +162,7 @@ async function api(req, res, route, q) {
   const body = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(m) ? await H.readJson(req, 6 * 1024 * 1024) : {};
   const ok = (data) => H.json(res, 200, Object.assign({ ok: true }, data || {}));
   const log = (action, detail) => A.audit(req, action, detail);
+  if (seg[0] === 'treasure') return treasureAdmin.handle({ req, res, s, seg, q, body, ok, log, m });   // treasure-hunt (owner-only: runs after session + CSRF checks)
 
   switch (key) {
     case 'POST logout': return H.json(res, 200, { ok: true }, { 'Set-Cookie': await A.logout(req, s) });
@@ -210,9 +212,9 @@ async function api(req, res, route, q) {
 
 // ---------------------------------------------------------------- pages (server-side protected)
 const UI = path.join(__dirname, 'admin-ui');
-const PAGES = new Set(['', 'products', 'orders', 'customers', 'categories', 'toys-page', 'payments', 'sellers', 'settings']);
+const PAGES = new Set(['', 'products', 'orders', 'customers', 'categories', 'toys-page', 'payments', 'sellers', 'settings', 'treasure-hunt']);
 const PUBLIC_ASSETS = { 'assets/login.js': 'text/javascript; charset=utf-8', 'assets/login.css': 'text/css; charset=utf-8' };
-const PRIVATE_ASSETS = { 'assets/admin.js': 'text/javascript; charset=utf-8', 'assets/admin.css': 'text/css; charset=utf-8' };
+const PRIVATE_ASSETS = { 'assets/admin.js': 'text/javascript; charset=utf-8', 'assets/admin.css': 'text/css; charset=utf-8', 'assets/treasure-admin.js': 'text/javascript; charset=utf-8' };
 const readUi = (f) => { for (const d of [UI, path.join(process.cwd(), 'server', 'admin-ui')]) { try { return fs.readFileSync(path.join(d, f)); } catch (e) { /* next */ } } throw httpErr(500, 'UI missing'); };
 async function page(req, res, p) {
   p = String(p || '').replace(/^\/+|\/+$/g, '');
