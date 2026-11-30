@@ -1,20 +1,4 @@
--- =====================================================================
--- Vimal Treasure Hunt - Discover the Hidden Stars!
--- Database migration.  Run ONCE in Supabase > SQL Editor.  Safe to re-run.
---
--- Requires (already in your project): supabase-orders.sql  and  supabase-coupons.sql
---   (it re-uses vp_coupons / vp_orders so rewards are validated by YOUR checkout)
---
--- ADDITIVE ONLY: creates new objects prefixed  treasure_*.  It does not alter, drop
--- or replace any existing table, policy or function.  The only write it ever makes
--- to an existing table is INSERT of one row into vp_coupons per treasure found
--- (and deactivating that row if an admin disables a player).
---
--- Security model: every table has Row Level Security ON with NO policies and all
--- privileges revoked from anon/authenticated.  The browser can never read or write
--- them.  Only the server (service_role key, kept in Vercel env vars) can call the
--- treasure_* functions below.
--- =====================================================================
+
 
 do $$
 begin
