@@ -50,8 +50,9 @@ export function secretOf(env) {
   return s;
 }
 export function supabaseOf(env) {
-  const url = String((env && env.SUPABASE_URL) || '').replace(/\/+$/, ''), key = String((env && env.SUPABASE_SERVICE_ROLE_KEY) || '');
-  if (!/^https?:\/\//.test(url) || key.length < 20) throw httpErr(503, 'The treasure hunt is not available right now.', { log: 'SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not configured' });
+  const url = String((env && env.SUPABASE_URL) || '').trim().replace(/\/+$/, ''),
+      key = String((env && env.SUPABASE_SERVICE_ROLE_KEY) || '').trim();
+        if (!/^https?:\/\//.test(url) || key.length < 20) throw httpErr(503, 'The treasure hunt is not available right now.', { log: 'SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not configured' });
   return { url, key, anon: String(env.SUPABASE_ANON_KEY || '') };
 }
 
