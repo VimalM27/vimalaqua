@@ -269,6 +269,7 @@ tbody tr:last-child td{border-bottom:0}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
             Payments
         </button>
+        <button data-target="treasure-hunt">★ Treasure Hunt</button>
         <button data-target="seller-applications">📝 Seller Applications</button>
         <button data-target="moderation">🛡️ Moderation</button>
         <button data-target="admin-tools">⚙️ Admin Tools</button>
@@ -484,6 +485,7 @@ tbody tr:last-child td{border-bottom:0}
             </div>
         </section>
 
+        <section class="section" id="treasure-hunt" aria-label="Treasure Hunt management"><div class="empty">Loading Treasure Hunt…</div></section>
         <section class="section" id="seller-applications"><div class="section-head"><h2>📝 Seller Applications</h2><span class="count-pill" id="applicationResult">–</span></div><div class="toolbar"><div class="search-wrap"><input class="search" id="applicationSearch" placeholder="Search applicant, shop or email…"></div><select class="filter" id="applicationStatus"><option value="">All statuses</option><option>pending</option><option>under_review</option><option>approved</option><option>rejected</option><option>suspended</option></select></div><div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Shop</th><th>Status</th><th>Submitted</th><th>Note</th><th>Action</th></tr></thead><tbody id="applicationBody"></tbody></table></div><div id="applicationEmpty" class="empty" style="display:none">No seller applications found.</div></section>
         <section class="section" id="moderation"><div class="section-head"><h2>🛡️ Product Moderation</h2><span class="count-pill" id="moderationResult">–</span></div><div class="toolbar"><div class="search-wrap"><input class="search" id="moderationSearch" placeholder="Search products to review…"></div><select class="filter" id="moderationStatus"><option value="">All visibility</option><option value="true">Published</option><option value="false">Hidden</option></select></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="moderationBody"></tbody></table></div><div id="moderationEmpty" class="empty" style="display:none">No products found.</div></section>
         <section class="section" id="admin-tools"><div class="section-head"><h2>⚙️ Admin Tools</h2><span class="count-pill">Utilities</span></div><div class="toolbar"><button class="refresh" id="exportProductsBtn">Export Products CSV</button><button class="refresh" id="exportOrdersBtn">Export Orders CSV</button><button class="refresh" id="exportPaymentsBtn">Export Payments CSV</button><button class="refresh" id="refreshAllBtn">Refresh All Data</button></div><p style="color:var(--muted);font-size:13px;line-height:1.7">Export data for reporting. Never place a service-role key in this page.</p></section>
@@ -872,6 +874,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
 
 loadDashboard();
 </script>
+    <script src="js/treasure-admin-dashboard.js?v=1"></script>
     <script src="js/vimal27-enhancements.js"></script>
 <script src="js/admin-pro.js?v=1"></script>
 <script src="js/vp-search.js?v=1"></script>

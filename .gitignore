@@ -1,0 +1,20 @@
+android-app/build/
+android-app/.gradle/
+android-app/local.properties
+*.apk
+*.aab
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets and signing files
+*.env
+*.jks
+*.keystore
+android-app/release-keystore-base64.txt
+
+# Treasure Hunt / Cloudflare local testing
+.dev.vars
+.wrangler/

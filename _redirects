@@ -1,0 +1,9 @@
+# Keep Treasure Hunt internals out of the public site (Cloudflare Pages serves every file in the repo as a static file).
+/TREASURE-HUNT-CLOUDFLARE.md            /  302
+/TREASURE-HUNT-INSTALLATION.md          /  302
+/.env.treasure.example                  /  302
+/.dev.vars.example                      /  302
+/supabase-treasure-hunt.sql             /  302
+/supabase-treasure-hunt-rollback.sql    /  302
+/functions/*                            /  302
+/tests/*  /  302

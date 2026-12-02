@@ -35,7 +35,6 @@
   $('#logout').addEventListener('click', function () { api('POST', 'logout', {}).finally(function () { location.replace('/admin/login'); }); });
 
   var ROUTES = { '/admin': ['Dashboard', pDashboard], '/admin/products': ['Products', pProducts], '/admin/orders': ['Orders', pOrders], '/admin/customers': ['Customers', pCustomers], '/admin/categories': ['Categories', pCategories], '/admin/toys-page': ['Toys Page Editor', pToys], '/admin/payments': ['Payments', pPayments], '/admin/sellers': ['Sellers', pSellers], '/admin/settings': ['Settings & Security', pSettings] };
-  window.VimalAdmin = { api: api, esc: esc, inr: inr, dt: dt, toast: toast, pill: pill, table: table, modal: modal, closeModal: closeModal, busy: busy, view: view, NAV: NAV, ROUTES: ROUTES };   // treasure-hunt
   function route() {
     var path = location.pathname.replace(/\/$/, '') || '/admin', r = ROUTES[path] || ROUTES['/admin'];
     $('#title').textContent = r[0]; document.title = r[0] + ' | Vimal27 Admin'; renderNav(); view.innerHTML = '<div class="loading">Loading…</div>';

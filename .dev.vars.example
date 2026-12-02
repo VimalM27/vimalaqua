@@ -1,0 +1,5 @@
+# Local Cloudflare testing only (copy to .dev.vars, which is git-ignored). NEVER commit real values.
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=
+TREASURE_SECRET=
+ADMIN_SESSION_SECRET=
