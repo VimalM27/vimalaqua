@@ -77,7 +77,12 @@ export async function readJson(request, maxBytes) {
 }
 
 // ---- Supabase (server side only): PostgREST rpc, Auth user lookup, admin role check
-function authHeaders(key) { const h = { apikey: key, Accept: 'application/json' }; if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key; return h; }
+function authHeaders(key) {
+  const cleanKey = String(key || '').replace(/[\r\n\t]/g, '').trim();
+  const h = { apikey: cleanKey, Accept: 'application/json' };
+  if (cleanKey.startsWith('eyJ')) h.Authorization = 'Bearer ' + cleanKey;
+  return h;
+}
 export async function rpc(env, fn, args) {
   const { url, key } = supabaseOf(env); let res;
   try { res = await fetch(url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign(authHeaders(key), { 'Content-Type': 'application/json' }), body: JSON.stringify(args || {}), signal: AbortSignal.timeout(9000) }); }
