@@ -590,12 +590,44 @@
       if (e.key === 'Escape' && root.classList.contains('open')) closeBubble();
     });
 
+    // ---- stand just above the site chatbot button (if the page has one) ----
+    function placeAboveChat() {
+      const chat = document.getElementById('vf-chat-bubble');
+      if (!chat) { root.style.bottom = ''; root.style.right = ''; root.style.removeProperty('--r'); return; }
+      const r = chat.getBoundingClientRect();
+      if (!r.width) return;
+      const w = root.classList.contains('min') ? (window.innerWidth <= 600 ? 48 : 54) : (window.innerWidth <= 600 ? 96 : 128);
+      const center = window.innerWidth - r.left - r.width / 2;          // distance of the chat button's centre from the right edge
+      const right = Math.max(6, Math.round(center - w / 2));
+      root.style.setProperty('--r', right + 'px');
+      root.style.right = right + 'px';
+      root.style.bottom = Math.round(window.innerHeight - r.top + 6) + 'px';
+    }
+    placeAboveChat();
+    window.addEventListener('resize', placeAboveChat);
+    const chatBtn = document.getElementById('vf-chat-bubble');
+    if (chatBtn) {
+      document.documentElement.classList.add('v27-has-chat');
+      const chatWin = document.getElementById('vf-chat-window');
+      if (chatWin && window.MutationObserver) {
+        new MutationObserver(function () {
+          root.style.visibility = chatWin.classList.contains('vf-open') ? 'hidden' : '';
+        }).observe(chatWin, { attributes: true, attributeFilter: ['class'] });
+      }
+      const fix = document.createElement('style');
+      fix.textContent = '.v27-has-chat .v27-top{right:210px!important;bottom:30px!important}';
+      document.head.appendChild(fix);
+    }
+    boy.addEventListener('click', function () { window.setTimeout(placeAboveChat, 0); });
+    closeBtn.addEventListener('click', function () { window.setTimeout(placeAboveChat, 0); });
+
     // ---- entrance -------------------------------------------------
     const prev = load('v27g');          // null on the first page of a visit
     if (startTopic) showTopic(startTopic); else showMenu();
 
     if (prev === 'min') {
       root.classList.add('min');
+      placeAboveChat();
       window.setTimeout(function () { root.classList.add('in'); }, reduce ? 0 : 600);
     } else {
       window.setTimeout(function () {
