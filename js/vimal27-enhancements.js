@@ -299,10 +299,7 @@
       '#v27-phoenix{position:fixed;top:0;left:0;width:118px;height:61px;margin:-31px 0 0 -59px;' +
       'pointer-events:none;z-index:2147483646;opacity:0;transition:opacity .3s ease;will-change:transform}' +
       '#v27-phoenix.on{opacity:1}' +
-      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 40%;' +
-      'filter:drop-shadow(0 0 7px rgba(255,140,20,.75));animation:v27-beat .7s ease-in-out infinite}' +
-      '#v27-phoenix.fast img{animation-duration:.4s}' +
-      '@keyframes v27-beat{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.82) translateY(3px)}}';
+      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 7px rgba(255,140,20,.75))}';
     document.head.appendChild(css);
 
     const bird = document.createElement('div');
@@ -314,15 +311,11 @@
 
     let mx = -200, my = -200;      // mouse position
     let bx = -200, by = -200;      // bird position
-    let facing = 1;                // 1 = right, -1 = left
-    let tilt = 0;
     let seen = false;
-    let fast = false;
-    let t0 = performance.now();
 
-    // Bird hovers just above-right of the V cursor
-    const OFFSET_X = 34;
-    const OFFSET_Y = -26;
+    // Bird stays just above-right of the V cursor, always the same way up
+    const OFFSET_X = 40;
+    const OFFSET_Y = -30;
 
     document.addEventListener('mousemove', function (event) {
       mx = event.clientX;
@@ -340,33 +333,11 @@
       seen = false;
     });
 
-    function frame(now) {
+    function frame() {
       if (seen) {
-        // flip side when the cursor moves to the other side of the bird
-        const side = (mx - bx) >= 0 ? 1 : -1;
-        const tx = mx + OFFSET_X * side;
-        const bob = Math.sin((now - t0) / 260) * 4;
-        const ty = my + OFFSET_Y + bob;
-
-        const vx = (tx - bx) * 0.11;
-        const vy = (ty - by) * 0.11;
-        bx += vx;
-        by += vy;
-
-        const speed = Math.sqrt(vx * vx + vy * vy);
-        if (Math.abs(vx) > 0.35) facing = vx > 0 ? 1 : -1;
-        const targetTilt = Math.max(-28, Math.min(28, vy * 2.2)) * facing;
-        tilt += (targetTilt - tilt) * 0.12;
-
-        const nowFast = speed > 1.6;
-        if (nowFast !== fast) {
-          fast = nowFast;
-          bird.classList.toggle('fast', fast);
-        }
-
-        bird.style.transform =
-          'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0) ' +
-          'scaleX(' + facing + ') rotate(' + tilt.toFixed(1) + 'deg)';
+        bx += (mx + OFFSET_X - bx) * 0.14;
+        by += (my + OFFSET_Y - by) * 0.14;
+        bird.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
       }
       requestAnimationFrame(frame);
     }
