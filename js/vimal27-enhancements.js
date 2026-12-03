@@ -296,16 +296,16 @@
 
     const css = document.createElement('style');
     css.textContent =
-      '#v27-phoenix{position:fixed;top:0;left:0;width:118px;height:61px;margin:-31px 0 0 -59px;' +
+      '#v27-phoenix{position:fixed;top:0;left:0;width:92px;height:94px;margin:-47px 0 0 -46px;' +
       'pointer-events:none;z-index:2147483646;opacity:0;transition:opacity .3s ease;will-change:transform}' +
       '#v27-phoenix.on{opacity:1}' +
-      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 7px rgba(255,140,20,.75))}';
+      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,190,40,.6))}';
     document.head.appendChild(css);
 
     const bird = document.createElement('div');
     bird.id = 'v27-phoenix';
     bird.setAttribute('aria-hidden', 'true');
-    bird.innerHTML = '<img alt="" draggable="false" width="360" height="186" src="' + siteUrl('images/phoenix-cursor.png') + '">';
+    bird.innerHTML = '<img alt="" draggable="false" width="196" height="200" src="' + siteUrl('images/phoenix-cursor.webp') + '">';
     document.body.appendChild(bird);
     if (window.console && console.info) console.info('[Vimal] phoenix cursor companion active');
 
@@ -314,8 +314,8 @@
     let seen = false;
 
     // Bird stays just above-right of the V cursor, always the same way up
-    const OFFSET_X = 40;
-    const OFFSET_Y = -30;
+    const OFFSET_X = 46;
+    const OFFSET_Y = -38;
 
     document.addEventListener('mousemove', function (event) {
       mx = event.clientX;
