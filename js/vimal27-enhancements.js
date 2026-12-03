@@ -296,45 +296,19 @@
 
     const css = document.createElement('style');
     css.textContent =
-      '#v27-phoenix{position:fixed;top:0;left:0;width:76px;height:54px;margin:-27px 0 0 -38px;' +
-      'pointer-events:none;z-index:2147483646;opacity:0;transition:opacity .3s ease;will-change:transform;' +
-      'filter:drop-shadow(0 0 6px rgba(255,150,30,.65))}' +
+      '#v27-phoenix{position:fixed;top:0;left:0;width:118px;height:61px;margin:-31px 0 0 -59px;' +
+      'pointer-events:none;z-index:2147483646;opacity:0;transition:opacity .3s ease;will-change:transform}' +
       '#v27-phoenix.on{opacity:1}' +
-      '#v27-phoenix svg{width:100%;height:100%;overflow:visible;display:block}' +
-      '#v27-phoenix .wing{transform-box:view-box;transform-origin:58px 40px;animation:v27-flap .55s ease-in-out infinite}' +
-      '#v27-phoenix .wing.back{animation-delay:-.08s;opacity:.85}' +
-      '#v27-phoenix.fast .wing{animation-duration:.34s}' +
-      '#v27-phoenix .tail{transform-box:view-box;transform-origin:44px 46px;animation:v27-tail 1.1s ease-in-out infinite}' +
-      '@media (prefers-reduced-motion:reduce){#v27-phoenix .wing{animation:v27-flap .8s ease-in-out infinite!important}}' +
-      '@keyframes v27-flap{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-62deg)}}' +
-      '@keyframes v27-tail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}';
+      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 40%;' +
+      'filter:drop-shadow(0 0 7px rgba(255,140,20,.75));animation:v27-beat .7s ease-in-out infinite}' +
+      '#v27-phoenix.fast img{animation-duration:.4s}' +
+      '@keyframes v27-beat{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.82) translateY(3px)}}';
     document.head.appendChild(css);
 
     const bird = document.createElement('div');
     bird.id = 'v27-phoenix';
     bird.setAttribute('aria-hidden', 'true');
-    bird.innerHTML =
-      '<svg viewBox="0 0 120 84" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-      '<linearGradient id="v27pw" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#d63a0a"/></linearGradient>' +
-      '<linearGradient id="v27pb" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0" stop-color="#d63a0a"/><stop offset="1" stop-color="#ffc233"/></linearGradient>' +
-      '<linearGradient id="v27pt" x1="1" y1="0" x2="0" y2="0">' +
-      '<stop offset="0" stop-color="#ffb62e"/><stop offset=".6" stop-color="#ff6a14"/><stop offset="1" stop-color="#c8200a" stop-opacity=".25"/></linearGradient>' +
-      '</defs>' +
-      '<g class="tail">' +
-      '<path d="M46 44 C34 44 22 52 6 74 C20 66 24 68 28 66 C18 74 22 78 8 82 C30 80 34 70 40 62 C46 56 48 50 50 46 Z" fill="url(#v27pt)"/>' +
-      '<path d="M46 42 C32 40 18 40 2 48 C18 48 22 50 26 50 C20 54 22 58 12 62 C32 58 40 52 50 46 Z" fill="url(#v27pt)" opacity=".8"/>' +
-      '</g>' +
-      '<path class="wing back" d="M58 40 C52 26 38 14 16 8 L24 18 L12 20 L26 28 L16 34 L34 38 L28 46 L48 44 Z" fill="#e0560f"/>' +
-      '<path d="M44 38 C44 30 56 28 66 32 C74 34 82 36 88 34 L98 30 L92 38 C88 46 76 50 62 50 C50 50 44 46 44 38 Z" fill="url(#v27pb)"/>' +
-      '<path d="M86 33 C88 26 92 22 98 22 C103 22 106 25 106 29 L114 31 L105 33 C102 37 96 38 91 37 Z" fill="#ffb62e"/>' +
-      '<path d="M96 23 L94 14 L100 20 L102 11 L104 21 Z" fill="#ff7a18"/>' +
-      '<path d="M105 28 L116 31 L105 33 Z" fill="#ffd34d"/>' +
-      '<circle cx="100" cy="27" r="1.6" fill="#3a0d00"/>' +
-      '<path class="wing" d="M58 40 C52 26 38 14 16 8 L24 18 L12 20 L26 28 L16 34 L34 38 L28 46 L48 44 Z" fill="url(#v27pw)"/>' +
-      '</svg>';
+    bird.innerHTML = '<img alt="" draggable="false" width="360" height="186" src="' + siteUrl('images/phoenix-cursor.png') + '">';
     document.body.appendChild(bird);
     if (window.console && console.info) console.info('[Vimal] phoenix cursor companion active');
 
