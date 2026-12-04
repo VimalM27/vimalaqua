@@ -292,56 +292,60 @@
     if (document.getElementById('v27-phoenix')) return;
     if (!window.matchMedia) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    // note: no reduced-motion bail-out here, otherwise PCs with Windows animations switched off never see the phoenix
+    // no reduced-motion bail-out: PCs with Windows animations switched off would never see the phoenix cursor
+
+    const SIZE = 46;   // width of the phoenix cursor in px (height follows the picture)
 
     const css = document.createElement('style');
     css.textContent =
-      '#v27-phoenix{position:fixed;top:0;left:0;width:92px;height:94px;margin:-47px 0 0 -46px;' +
-      'pointer-events:none;z-index:2147483646;opacity:0;transition:opacity .3s ease;will-change:transform}' +
+      '#v27-phoenix{position:fixed;top:0;left:0;width:' + SIZE + 'px;height:' + Math.round(SIZE * 1.02) + 'px;' +
+      'margin:-' + Math.round(SIZE * 0.51) + 'px 0 0 -' + (SIZE / 2) + 'px;' +
+      'pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s ease;will-change:transform}' +
       '#v27-phoenix.on{opacity:1}' +
-      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,190,40,.6))}';
+      '#v27-phoenix img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 4px rgba(255,190,40,.55))}' +
+      // the normal arrow / V cursor is hidden only after the phoenix picture has loaded (so nobody is ever left without a cursor)
+      'html.v27-bird-cursor,html.v27-bird-cursor *{cursor:none!important}';
     document.head.appendChild(css);
 
     const bird = document.createElement('div');
     bird.id = 'v27-phoenix';
     bird.setAttribute('aria-hidden', 'true');
-    bird.innerHTML = '<img alt="" draggable="false" width="196" height="200" src="' + siteUrl('images/phoenix-cursor.webp') + '">';
+    const img = document.createElement('img');
+    img.alt = '';
+    img.draggable = false;
+    img.width = 196;
+    img.height = 200;
+    bird.appendChild(img);
     document.body.appendChild(bird);
-    if (window.console && console.info) console.info('[Vimal] phoenix cursor companion active');
 
-    let mx = -200, my = -200;      // mouse position
-    let bx = -200, by = -200;      // bird position
-    let seen = false;
+    let ready = false;
+    img.addEventListener('load', function () {
+      ready = true;
+      document.documentElement.classList.add('v27-bird-cursor');
+      if (window.console && console.info) console.info('[Vimal] phoenix cursor active');
+    });
+    img.addEventListener('error', function () {
+      document.documentElement.classList.remove('v27-bird-cursor');
+      bird.remove();
+    });
+    img.src = siteUrl('images/phoenix-cursor.webp');
 
-    // Bird stays just above-right of the V cursor, always the same way up
-    const OFFSET_X = 46;
-    const OFFSET_Y = -38;
+    let mx = -100, my = -100, visible = false, queued = false;
+
+    function paint() {
+      queued = false;
+      bird.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    }
 
     document.addEventListener('mousemove', function (event) {
       mx = event.clientX;
       my = event.clientY;
-      if (!seen) {
-        seen = true;
-        bx = mx + OFFSET_X;
-        by = my + OFFSET_Y;
-        bird.classList.add('on');
-      }
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+      if (!visible && ready) { visible = true; bird.classList.add('on'); }
     }, { passive: true });
 
-    document.addEventListener('mouseleave', function () {
-      bird.classList.remove('on');
-      seen = false;
-    });
-
-    function frame() {
-      if (seen) {
-        bx += (mx + OFFSET_X - bx) * 0.14;
-        by += (my + OFFSET_Y - by) * 0.14;
-        bird.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+    document.addEventListener('mouseleave', function () { visible = false; bird.classList.remove('on'); });
+    document.addEventListener('mouseenter', function () { if (ready) { visible = true; bird.classList.add('on'); } });
   }
 
   /* ------------------------------------------------------------

@@ -138,14 +138,5 @@ footer a:hover{color:#00b4d8!important}
 /* ---------- Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* VIMAL27 SMALL V LOGO CURSOR (native cursor, 22x24px, tip of the V is the click point) */
-@media (hover: hover) and (pointer: fine) {
-  html, body {
-    cursor: url("../images/v-cursor.png") 11 23, auto;
-    cursor: image-set(url("../images/v-cursor.png") 1x, url("../images/v-cursor@2x.png") 2x) 11 23, auto;
-  }
-  a, button, [role="button"], summary, label, select, input[type="submit"], input[type="button"] {
-    cursor: url("../images/v-cursor.png") 11 23, pointer;
-    cursor: image-set(url("../images/v-cursor.png") 1x, url("../images/v-cursor@2x.png") 2x) 11 23, pointer;
-  }
-}
+/* The V cursor was removed: the phoenix cursor is added by js/vimal27-enhancements.js */
+
