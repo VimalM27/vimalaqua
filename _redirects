@@ -62,3 +62,4 @@
 
 # old pretty product links
 /product/:slug  /product?id=:slug  301
+/supabase-vendor-onboarding.sql  /  302

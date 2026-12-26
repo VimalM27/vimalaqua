@@ -354,6 +354,7 @@
     try {
       var cart = JSON.parse(localStorage.getItem('cart') || '[]'), changed = false;
       cart.forEach(function (it) {
+        if (it.vendor_pid) return; /* partner items keep their own price */
         var rec = BY_NAME[slugify(cleanName(it.name))];
         var n = rec && rec.price != null ? rec.price : parseNum(it.price);
         if (n != null && it.price !== n) { it.price = n; changed = true; }

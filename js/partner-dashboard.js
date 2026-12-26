@@ -7,7 +7,7 @@ const isHttps = u => { try { return new URL(u).protocol === "https:"; } catch (e
 const money = n => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const CATEGORIES = ["Dogs","Cats","Fish","Birds","Small Pets","Reptiles","Pet Food","Accessories","Aquariums","Toys","Plants","Grooming"];
 const DOCS = [
-  { key: "id_proof",        title: "ID Proof",            hint: "PAN or Aadhaar card",             required: true },
+  { key: "id_proof",        title: "ID Proof",            hint: "Any one: PAN, Aadhaar, Voter ID, driving licence or passport",             required: true },
   { key: "bank_proof",      title: "Bank Proof",          hint: "Cancelled cheque or passbook page" },
   { key: "gst_certificate", title: "GST Certificate",     hint: "Only if you are GST registered" },
   { key: "shop_license",    title: "Shop / Trade Licence", hint: "Shop & Establishment or trade licence" }
@@ -15,7 +15,7 @@ const DOCS = [
 const MAX_FILE = 5 * 1024 * 1024;
 const OK_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 
-let user = null, profile = null, isActive = false, products = [], docs = [], orders = [], csvRows = [], addMode = "manual";
+let user = null, profile = null, isActive = false, isVerified = false, products = [], docs = [], orders = [], csvRows = [], addMode = "manual";
 
 function flash(text, type) {
   $("topMsg").innerHTML = `<div class="ptn-msg ${type === "ok" ? "ok" : "err"}">${esc(text)}</div>`;
@@ -46,13 +46,15 @@ async function init() {
   const today = new Date().toISOString().split("T")[0];
   isActive = p.subscription_status === "active" && !!p.plan_expiry && p.plan_expiry >= today;
 
+  isVerified = ["approved", "verified"].includes(String(p.verification_status || "").toLowerCase());
   renderHeader();
   fillCategorySelect();
   renderProfile();
   await Promise.all([loadProducts(), loadDocs(), loadOrders()]);
   renderChecklist();
   renderAddGate();
-  showTab((location.hash || "#overview").slice(1));
+  const needsId = !isVerified && !docs.some(d => d.doc_type === "id_proof");
+  showTab((location.hash || (needsId ? "#documents" : "#overview")).slice(1));
 }
 
 function renderHeader() {
@@ -62,6 +64,7 @@ function renderHeader() {
   const vTxt = { approved: "Verified partner", verified: "Verified partner", pending: "Verification pending", under_review: "Under review", rejected: "Verification rejected", suspended: "Suspended" }[v] || v;
   $("badges").innerHTML =
     `<span class="ptn-badge ${vCls}">${esc(vTxt)}</span>` +
+    (profile.vendor_code ? `<span class="ptn-badge mute">Vendor code: ${esc(profile.vendor_code)}</span>` : "") +
     (isActive ? `<span class="ptn-badge ok">${esc(profile.plan_name || "Plan")} · expires ${esc(profile.plan_expiry)}</span>`
               : `<span class="ptn-badge bad">No active subscription</span>`);
   $("subscribeBtn").textContent = isActive ? "Change plan" : "Subscribe to sell";
@@ -70,18 +73,18 @@ function renderHeader() {
 }
 
 function renderChecklist() {
-  const v = String(profile.verification_status || "").toLowerCase();
+  const complete = !!(profile.shop_address && profile.account_number && profile.ifsc);
   const items = [
-    [docs.some(d => d.doc_type === "id_proof"), 'Submit your ID proof', 'documents'],
-    [["approved", "verified"].includes(v), 'Get verified by our team', null],
+    [isVerified || docs.some(d => d.doc_type === "id_proof"), 'Upload one ID proof', 'documents'],
+    [isVerified, 'Get verified by our team', null],
     [isActive, 'Activate a subscription plan', null],
-    [!!profile.shop_website, 'Add your website link', 'profile'],
-    [products.length > 0, 'List your first product', 'add']
+    [products.length > 0, 'List your first product', 'add'],
+    [complete, 'Complete your profile (needed for payouts)', 'profile']
   ];
   $("checklist").innerHTML = items.map(([done, label, tab]) =>
     `<li class="${done ? "done" : ""}"><span class="t">${done ? "✓" : ""}</span>${tab && !done ? `<a href="#${tab}" data-go="${tab}">${esc(label)}</a>` : esc(label)}</li>`).join("");
   $("checklist").querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); showTab(a.dataset.go); }));
-  $("docDot").hidden = docs.some(d => d.doc_type === "id_proof");
+  $("docDot").hidden = isVerified || docs.some(d => d.doc_type === "id_proof");
 }
 
 /* ---------- products ---------- */
@@ -91,7 +94,7 @@ async function loadProducts() {
   products = data || [];
   $("pCount").textContent = products.length;
   $("stTotal").textContent = products.length;
-  $("stLive").textContent = products.filter(p => p.is_active !== false && isActive).length;
+  $("stLive").textContent = products.filter(p => p.is_active !== false && isActive && isVerified).length;
   $("stLow").textContent = products.filter(p => p.stock > 0 && p.stock <= 5).length;
   renderProducts();
   $("latestProducts").innerHTML = products.length
@@ -100,7 +103,7 @@ async function loadProducts() {
 }
 function productRow(withButtons, p) {
   const hidden = p.is_active === false;
-  const src = p.product_url ? `<span class="ptn-badge mute">🔗 Website link</span>` : "";
+  const src = "";
   return `<div class="ptn-item">
     ${p.image_url && isHttps(p.image_url) ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : `<div class="ph">📦</div>`}
     <div><div class="n">${esc(p.product_name)}</div>
@@ -144,7 +147,7 @@ $("editForm").addEventListener("submit", async e => {
   if (!(price >= 0) || !(stock >= 0)) return alert("Enter a valid price and stock.");
   if (url && !isHttps(url)) return alert("Website link must start with https://");
   const { error } = await supabaseClient.from("products")
-    .update({ price, stock, product_url: url || null, description: $("e_desc").value.trim() })
+    .update({ price, stock, description: $("e_desc").value.trim() })
     .eq("id", editId).eq("shop_owner_id", user.id);
   $("editDlg").close();
   if (error) flash(error.message, "err"); else { flash("Product updated.", "ok"); await loadProducts(); }
@@ -155,9 +158,14 @@ function fillCategorySelect() {
   $("f_cat").innerHTML = `<option value="">Select…</option>` + CATEGORIES.map(c => `<option>${esc(c)}</option>`).join("");
 }
 function renderAddGate() {
-  if (isActive) { $("addGate").innerHTML = ""; $("addCard").style.display = ""; return; }
+  if (isActive && isVerified) {
+    $("addGate").innerHTML = `<div class="ptn-msg ok">Listing as vendor <b>${esc(profile.vendor_code || "")}</b>. The code is added to every product automatically.</div>`;
+    $("addCard").style.display = ""; return;
+  }
   $("addCard").style.display = "none";
-  $("addGate").innerHTML = `<div class="ptn-msg err">An active subscription is required to list products. <a href="subscription.html" style="color:#ffd36b">Subscribe now →</a></div>`;
+  $("addGate").innerHTML = !isVerified
+    ? `<div class="ptn-msg err">You can add products once your ID is verified. <a href="#documents" style="color:#ffd36b">Upload ID proof →</a></div>`
+    : `<div class="ptn-msg err">An active subscription is required to list products. <a href="subscription.html" style="color:#ffd36b">Subscribe now →</a></div>`;
 }
 $("addSeg").addEventListener("click", e => {
   const b = e.target.closest("button[data-mode]"); if (!b) return;
@@ -218,8 +226,8 @@ function parseCSV(text) {
   return rows;
 }
 $("csvTemplate").onclick = () => {
-  const csv = "name,category,price,stock,brand,image_url,product_url,description\n" +
-    '"Aquarium Air Pump",Aquariums,499,25,Sobo,https://example.com/pump.jpg,https://yourshop.com/air-pump,"Quiet 2-outlet pump"\n';
+  const csv = "name,category,price,stock,brand,image_url,description\n" +
+    '"Aquarium Air Pump",Aquariums,499,25,Sobo,https://example.com/pump.jpg,"Quiet 2-outlet pump"\n';
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   a.download = "vimal-products-template.csv"; a.click(); URL.revokeObjectURL(a.href);
 };
@@ -245,7 +253,7 @@ $("csvFile").addEventListener("change", async e => {
     if (o.image_url && !isHttps(o.image_url)) errs.push(`Row ${line}: image_url must start with https://`);
     if (o.product_url && !isHttps(o.product_url)) errs.push(`Row ${line}: product_url must start with https://`);
     out.push({ shop_owner_id: user.id, product_name: o.name.slice(0, 120), category: cat, price, stock,
-      brand: o.brand || null, image_url: o.image_url || null, product_url: o.product_url || null,
+      brand: o.brand || null, image_url: o.image_url || null,
       description: (o.description || "").slice(0, 2000), source: "csv" });
   });
   if (errs.length) { $("csvReport").innerHTML = `<div class="ptn-msg err">${errs.slice(0, 12).map(esc).join("<br>")}${errs.length > 12 ? `<br>…and ${errs.length - 12} more` : ""}<br><b>Fix these and choose the file again. Nothing was imported.</b></div>`; return; }
@@ -325,17 +333,36 @@ $("docGrid").addEventListener("change", async e => {
 
 /* ---------- orders ---------- */
 async function loadOrders() {
-  const { data, error } = await supabaseClient.from("orders").select("*").eq("seller_id", user.id).order("created_at", { ascending: false }).limit(10);
-  if (error) { $("ordersArea").innerHTML = `<div class="ptn-empty">Orders will appear here once marketplace checkout is connected.</div>`; return; }
-  orders = data || []; $("stOrders").textContent = orders.length;
+  const { data, error } = await supabaseClient.rpc("vp_vendor_sales");
+  if (error) { $("ordersArea").innerHTML = `<div class="ptn-empty">Could not load orders.</div>`; return; }
+  orders = data || []; $("stOrders").textContent = new Set(orders.map(o => o.order_no)).size;
   $("ordersArea").innerHTML = orders.length ? orders.map(o => `<div class="ptn-item" style="grid-template-columns:minmax(0,1fr) auto">
-    <div><div class="n">Order #${esc(String(o.id).slice(0, 8))}</div><div class="m"><span>${esc(o.status || "Pending")}</span>
-    <span>${esc(o.created_at ? new Date(o.created_at).toLocaleDateString("en-IN") : "")}</span></div></div><b style="color:#FFD700">${money(o.total_amount)}</b></div>`).join("")
+    <div><div class="n">${esc(o.order_no)} · ${esc(o.item)} × ${esc(o.qty)}</div><div class="m"><span>${esc(o.order_status)}</span><span>Payment: ${esc(o.payment_status)}</span>
+    <span>${esc(new Date(o.ordered_at).toLocaleDateString("en-IN"))}</span></div></div><b style="color:#FFD700">${money(o.amount)}</b></div>`).join("")
+    + `<p class="ptn-sub">Customers pay vimal27.in. Your share is paid to your bank account.</p>`
     : `<div class="ptn-empty">No orders yet.</div>`;
 }
 
 /* ---------- profile ---------- */
 let revealed = false;
+/* asked after signup; each can be filled once, then it is locked by the database */
+const MORE = [["shop_address", "Shop address"], ["city", "City"], ["state", "State"], ["pincode", "PIN code", /^\d{6}$/],
+  ["account_holder", "Account holder name"], ["account_number", "Bank account number", /^\d{9,18}$/], ["ifsc", "IFSC code", /^[A-Z]{4}0[A-Z0-9]{6}$/], ["bank_name", "Bank name"]];
+$("moreForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const patch = {};
+  for (const inp of $("moreFields").querySelectorAll("input")) {
+    const k = inp.dataset.k, rule = MORE.find(m => m[0] === k), v = k === "ifsc" ? inp.value.trim().toUpperCase() : inp.value.trim();
+    if (!v) continue;
+    if (rule[2] && !rule[2].test(v)) return flash("Please check the " + rule[1] + ".", "err");
+    patch[k] = v;
+  }
+  if (!Object.keys(patch).length) return flash("Fill in at least one field.", "err");
+  if (!confirm("Save these details? They cannot be changed later without contacting us.")) return;
+  const { error } = await supabaseClient.from("profiles").update(patch).eq("id", user.id);
+  if (error) return flash(error.message, "err");
+  Object.assign(profile, patch); renderProfile(); renderChecklist(); flash("Profile saved.", "ok");
+});
 function renderProfile() {
   const p = profile, lock = `<span class="ptn-lock" title="Locked after submission">🔒</span>`;
   const m = (v, n) => revealed ? (v || "—") : mask(v, n);
@@ -345,8 +372,11 @@ function renderProfile() {
     ["PAN", m(p.pan_number, 2)], ["Aadhaar", m(p.aadhaar_number, 4)], ["GSTIN", p.gstin || "Not provided"],
     ["Bank", p.bank_name], ["Account holder", p.account_holder], ["Account no.", m(p.account_number, 4)], ["IFSC", p.ifsc]
   ];
-  $("lockedInfo").innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || "—")} ${v ? lock : ""}</dd>`).join("");
+  $("lockedInfo").innerHTML = rows.filter(([, v]) => v && v !== "—" && v !== "Not provided").map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || "—")} ${v ? lock : ""}</dd>`).join("");
   $("p_site").value = p.shop_website || ""; $("p_wa").value = p.whatsapp || ""; $("p_about").value = p.shop_description || "";
+  const empty = MORE.filter(([k]) => !p[k]);
+  $("moreCard").hidden = !empty.length;
+  $("moreFields").innerHTML = empty.map(([k, label]) => `<div class="ptn-field"><label for="m_${k}">${label}</label><input id="m_${k}" data-k="${k}"></div>`).join("");
   $("revealBtn").textContent = revealed ? "🙈 Hide full numbers" : "👁 Show full numbers";
 }
 $("revealBtn").addEventListener("click", () => { revealed = !revealed; renderProfile(); });

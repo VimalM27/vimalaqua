@@ -8,6 +8,11 @@
   function lines() {
     var cart = []; try { cart = JSON.parse(localStorage.getItem('cart') || '[]'); } catch (e) {}
     return cart.map(function (c) {
+      if (c.vendor_pid) {
+        var vp = parse(c.price);
+        return { slug: 'v-' + c.vendor_pid, name: c.name, category: c.category || 'Products', qty: Math.max(1, parseInt(c.qty, 10) || 1),
+          unit_price: vp, is_live: !!c.is_live, image: c.image || '', problem: vp == null ? 'Price missing. Remove and add again' : null };
+      }
       var rec = window.VPW && VPW.getProduct(VPW.slugify(c.name));
       var price = rec ? rec.price : parse(c.price);
       var problem = null;

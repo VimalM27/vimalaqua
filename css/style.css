@@ -181,6 +181,7 @@ body{
 /* Floating circles */
 
 body::before{
+    pointer-events:none;
     content:"";
     position:fixed;
     width:350px;
@@ -193,6 +194,7 @@ body::before{
 }
 
 body::after{
+    pointer-events:none;
     content:"";
     position:fixed;
     width:300px;

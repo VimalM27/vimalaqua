@@ -215,7 +215,6 @@
         <div class="ptn-card" id="addCard">
           <div class="ptn-seg" id="addSeg">
             <button data-mode="manual" class="on">✍️ Add manually</button>
-            <button data-mode="website">🔗 Link from my website</button>
             <button data-mode="csv">📑 Bulk upload (CSV)</button>
           </div>
 
@@ -246,7 +245,7 @@
 
           <div class="ptn-panel" id="mode-csv">
             <p class="ptn-sub">Upload up to 100 products at once. Columns (first row is the header):</p>
-            <div class="ptn-csvbox">name,category,price,stock,brand,image_url,product_url,description</div>
+            <div class="ptn-csvbox">name,category,price,stock,brand,image_url,description</div>
             <div class="ptn-tools">
               <button type="button" class="ptn-btn sm" id="csvTemplate">⬇ Download template</button>
             </div>
@@ -275,13 +274,14 @@
       <!-- PROFILE -->
       <section class="ptn-sec" id="tab-profile">
         <h2>Shop Profile</h2>
+        <div class="ptn-card" id="moreCard" hidden style="margin-bottom:16px"><h3>📝 Complete your profile</h3><p class="ptn-sub">Needed before we can pay you. You can do this any time.</p><form id="moreForm"><div id="moreFields"></div><button class="ptn-btn solid" type="submit">Save details</button></form></div>
         <p class="ptn-sub">Details you submitted for verification are locked. You can update the links below at any time.</p>
         <div class="ptn-two">
           <div class="ptn-card"><h3>🔒 Verified details</h3><p class="ptn-sub">Exactly what you submitted. Admins can also see this for verification. It is never shown to customers.</p><button type="button" class="ptn-btn sm" id="revealBtn" style="margin-bottom:14px">👁 Show full numbers</button><dl class="ptn-kv" id="lockedInfo"></dl></div>
           <div class="ptn-card">
             <h3>✏️ Editable details</h3>
             <form id="profileForm" novalidate>
-              <div class="ptn-field"><label>Your website</label><input id="p_site" type="url" placeholder="https://yourshop.com"></div>
+              <div class="ptn-field" hidden><label>Your website</label><input id="p_site" type="url" placeholder="https://yourshop.com"></div>
               <div class="ptn-field"><label>WhatsApp number (customer enquiries)</label><input id="p_wa" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
               <div class="ptn-field"><label>About your shop</label><textarea id="p_about" rows="4" maxlength="600"></textarea></div>
               <button class="ptn-btn solid" id="p_save" type="submit">Save changes</button>
@@ -302,7 +302,7 @@
       <div class="ptn-field"><label>Price (₹)</label><input id="e_price" type="number" min="0" step="0.01"></div>
       <div class="ptn-field"><label>Stock</label><input id="e_stock" type="number" min="0" step="1"></div>
     </div>
-    <div class="ptn-field"><label>Website link (optional)</label><input id="e_url" type="url" placeholder="https://…"></div>
+    <div class="ptn-field" hidden><label>Website link (optional)</label><input id="e_url" type="url" placeholder="https://…"></div>
     <div class="ptn-field"><label>Description</label><textarea id="e_desc" rows="3" maxlength="2000"></textarea></div>
     <div class="ptn-actions">
       <button class="ptn-btn solid" id="e_save" type="submit" value="save">Save</button>
