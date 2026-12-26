@@ -13,25 +13,24 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vimal Pets & Toys | Buy Pets, Pet Food & Accessories Online</title>
+    <title>Vimal Pets &amp; Toys | Pet Shop, Aquarium &amp; Pet Supplies</title>
+    <meta name="description" content="Explore pet supplies, aquarium products, pet food, accessories, toys and grooming essentials at Vimal Pets &amp; Toys. Discover products made for happy pets.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.vimal27.in/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vimal Pets &amp; Toys">
+    <meta property="og:title" content="Vimal Pets &amp; Toys | Pet Shop, Aquarium &amp; Pet Supplies">
+    <meta property="og:description" content="Explore pet supplies, aquarium products, pet food, accessories, toys and grooming essentials at Vimal Pets &amp; Toys. Discover products made for happy pets.">
+    <meta property="og:url" content="https://www.vimal27.in/">
+    <meta property="og:image" content="https://www.vimal27.in/images/og-share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" id="ld-org">{"@context":"https://schema.org","@type":"Organization","name":"Vimal Pets & Toys","url":"https://www.vimal27.in/","logo":"https://www.vimal27.in/images/vimallogo.png","email":"vimal@vimal27.in","telephone":"+917845452727","address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"sameAs":["https://www.instagram.com/vimalm27_official/","https://www.youtube.com/@VimalM27"]}</script>
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <meta name="description"
-    content="Vimal Pets & Toys is your trusted online pet store for dogs, cats, birds, fish and small pets. Shop pet food, aquariums, accessories and more with quality products and trusted sellers.">
 
-    <meta name="keywords"
-    content="Vimal Pets & Toys, pet shop, buy pets online, dogs, cats, birds, fish, aquarium, pet food, pet accessories, online pet store India">
 
     <meta name="author" content="Vimal Pets & Toys">
-    <meta name="robots" content="index, follow">
 
-    <link rel="canonical" href="https://vimal27.in/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Vimal Pets & Toys | Buy Pets, Pet Food & Accessories Online">
-    <meta property="og:description" content="Healthy pets, premium pet food, aquariums and accessories from Vimal Pets & Toys.">
-    <meta property="og:image" content="https://vimal27.in/images/home.png">
-    <meta property="og:url" content="https://vimal27.in/">
-    <meta property="og:site_name" content="Vimal Pets & Toys">
 
     <!-- External libraries/fonts first -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -347,16 +346,6 @@ body .stat-box.rv:not(.rv-anim):hover{
 <link rel="stylesheet" href="css/vpw-catalog.css?v=1">
 
     <!-- SEO: Organization structured data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Vimal Pets & Toys",
-      "url": "https://vimal27.in/",
-      "logo": "https://vimal27.in/images/vimallogo.png",
-      "description": "Vimal Pets & Toys offers pets, pet food, accessories, aquariums and toys."
-    }
-    </script>
 
 </head>
 <body>
@@ -426,17 +415,23 @@ body .stat-box.rv:not(.rv-anim):hover{
     <!-- DESKTOP VIDEO -->
     <video
         class="hero-desktop-video"
-        autoplay
+        
         muted
         loop
         playsinline
-        preload="auto"
+        preload="none"
         poster="images/homes.png?v=30">
 
         <source src="images/vimal_phoenix_hero_v2.mp4" type="video/mp4">
 
         Your browser does not support video.
     </video>
+    <script>
+      /* play the hero video only where it is visible (desktop, motion allowed) */
+      if (window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches) {
+        var hv = document.querySelector('.hero-desktop-video'); hv.autoplay = true; var pr = hv.play(); if (pr) pr.catch(function () {});
+      }
+    </script>
 
     <!-- MOBILE IMAGE -->
     <img
@@ -450,8 +445,8 @@ body .stat-box.rv:not(.rv-anim):hover{
     <div class="hero-content">
 
         <h1>
-            <span class="accent">Your Trusted place for</span>
-            <span class="hv-l2">Pets, Accessories &amp; Toys</span>
+            <span class="accent">Everything Your Pets Need,</span>
+            <span class="hv-l2">All in One Place</span>
         </h1>
 
         <p id="heroTagline">
@@ -466,25 +461,25 @@ body .stat-box.rv:not(.rv-anim):hover{
 
             <a href="https://wa.me/917845452727"
                target="_blank"
-               class="contact-link whatsapp">
+               class="contact-link whatsapp" aria-label="Chat on WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
 
             <a href="https://t.me/yourtelegramusername"
                target="_blank"
-               class="contact-link telegram">
+               class="contact-link telegram" aria-label="Telegram">
                 <i class="fa-brands fa-telegram"></i>
             </a>
 
             <a href="https://www.instagram.com/vimalm27_official/"
                target="_blank"
-               class="contact-link instagram">
+               class="contact-link instagram" aria-label="Instagram">
                 <i class="fa-brands fa-instagram"></i>
             </a>
 
             <a href="https://www.youtube.com/@VimalM27"
                target="_blank"
-               class="contact-link youtube">
+               class="contact-link youtube" aria-label="YouTube">
                 <i class="fa-brands fa-youtube"></i>
             </a>
 
@@ -550,29 +545,29 @@ body .stat-box.rv:not(.rv-anim):hover{
             <span>Fish</span>
         </a>
         <a href="small-pets.html" class="pet-item">
-            <img src="images/small-icon.jpg" alt="Small Pets">
+            <img loading="lazy" decoding="async" src="images/small-icon.jpg" alt="Small Pets">
             <span>Small Pets</span>
         </a>
         <a href="aquariums.html" class="pet-item">
-            <img src="images/aquarium-icon.jpg" alt="Aquariums">
+            <img loading="lazy" decoding="async" src="images/aquarium-icon.jpg" alt="Aquariums">
             <span>Aquariums</span>
         </a>
 
         <a href="foods.html" class="pet-item">
-            <img src="images/food-icon.jpg" alt="Pet Food">
+            <img loading="lazy" decoding="async" src="images/food-icon.jpg" alt="Pet Food">
             <span>Pet Food</span>
         </a>
 
         <a href="accessories.html" class="pet-item">
-            <img src="images/accessory-icon.jpg" alt="Accessories">
+            <img loading="lazy" decoding="async" src="images/accessory-icon.jpg" alt="Accessories">
             <span>Accessories</span>
         </a>
         <a href="new-arrivals.html" class="pet-item">
-            <img src="images/new-arrivals-icon.jpg" alt="New Arrivals">
+            <img loading="lazy" decoding="async" src="images/new-arrivals-icon.jpg" alt="New Arrivals">
             <span>New Arrivals</span>
         </a>
         <a href="toys.html" class="pet-item">
-    <img src="images/toys-icon.jpg" alt="Toys">
+    <img loading="lazy" decoding="async" src="images/toys-icon.jpg" alt="Toys">
     <span>Toys</span>
 </a>
 
@@ -590,7 +585,7 @@ body .stat-box.rv:not(.rv-anim):hover{
     <div class="product-grid"> 
         <div class="product-card">
             <span class="new-badge">NEW</span>
-            <a href="aquariums.html"><img src="images/2feet_tank.jpg" alt="2 Feet Aquarium Tank"></a>
+            <a href="aquariums.html"><img loading="lazy" decoding="async" src="images/2feet_tank.jpg" alt="2 Feet Aquarium Tank"></a>
             <h2>2 Feet Aquarium Tank</h2>
             <p class="description">Compact starter tank, great for beginners.</p>
             <p class="price">₹1,200</p>
@@ -598,7 +593,7 @@ body .stat-box.rv:not(.rv-anim):hover{
         </div>
         <div class="product-card">
             <span class="new-badge">NEW</span>
-            <a href="accessories.html"><img src="images/airpump.jpg" alt="Air Pump"></a>
+            <a href="accessories.html"><img loading="lazy" decoding="async" src="images/airpump.jpg" alt="Air Pump"></a>
             <h2>Air Pump</h2>
             <p class="description">Reliable oxygenation for any aquarium.</p>
             <p class="price">₹750</p>
@@ -606,7 +601,7 @@ body .stat-box.rv:not(.rv-anim):hover{
         </div>
         <div class="product-card">
             <span class="new-badge">NEW</span>
-            <a href="fish.html"><img src="images/arowana.jpg" alt="Silver Arowana"></a>
+            <a href="fish.html"><img loading="lazy" decoding="async" src="images/arowana.jpg" alt="Silver Arowana"></a>
             <h2>Silver Arowana</h2>
             <p class="description">A striking, prized centrepiece fish.</p>
             <p class="price">₹3,000</p>
@@ -615,7 +610,7 @@ body .stat-box.rv:not(.rv-anim):hover{
 
         <div class="product-card">
             <span class="new-badge">NEW</span>
-            <a href="fish.html"><img src="images/flowerhorn.jpg" alt="Flowerhorn"></a>
+            <a href="fish.html"><img loading="lazy" decoding="async" src="images/flowerhorn.jpg" alt="Flowerhorn"></a>
             <h2>Flowerhorn</h2>
             <p class="description">Bold colours and a distinctive head shape.</p>
             <p class="price">₹1,500</p>
@@ -1025,16 +1020,16 @@ body .stat-box.rv:not(.rv-anim):hover{
             <p>📍 Coimbatore, Tamil Nadu, India</p>
         </div>
         <div class="social-contact">
-    <a href="https://wa.me/917845452727" target="_blank" class="contact-link whatsapp">
+    <a href="https://wa.me/917845452727" target="_blank" class="contact-link whatsapp" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
-    <a href="https://t.me/yourtelegramusername" target="_blank" class="contact-link telegram">
+    <a href="https://t.me/yourtelegramusername" target="_blank" class="contact-link telegram" aria-label="Telegram">
         <i class="fa-brands fa-telegram"></i>
     </a>
-    <a href="https://www.instagram.com/vimalm27_official/" target="_blank" class="contact-link instagram">
+    <a href="https://www.instagram.com/vimalm27_official/" target="_blank" class="contact-link instagram" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
     </a>
-    <a href="https://www.youtube.com/@VimalM27" target="_blank" class="contact-link youtube">
+    <a href="https://www.youtube.com/@VimalM27" target="_blank" class="contact-link youtube" aria-label="YouTube">
         <i class="fa-brands fa-youtube"></i>
     </a>
 </div>

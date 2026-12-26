@@ -108,6 +108,7 @@
     card.setAttribute('data-state', rec._state);
     if (rec._ghost) card.setAttribute('data-unlisted', '1');
     var h = card.querySelector('h2, h3, h4'); h.textContent = rec.name; h.title = rec.name; h.classList.add('vpw-name');
+    if (!rec._ghost) { var a = document.createElement('a'); a.href = '/product?id=' + encodeURIComponent(rec.slug); a.textContent = rec.name; a.style.color = 'inherit'; a.style.textDecoration = 'none'; h.textContent = ''; h.appendChild(a); }
     var desc = card.querySelector('.description'); if (desc) desc.classList.add('vpw-desc');
 
     /* price */

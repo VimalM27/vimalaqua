@@ -14,6 +14,7 @@
     max-width:700px;
     margin:0 auto 45px;
 }
+.xsec-head h1,
 .xsec-head h2{
     color:#00d4ff;
     font-size:36px;
@@ -419,7 +420,8 @@
 /* ---------- responsive ---------- */
 @media (max-width:700px){
     .xsec{ padding:50px 5%; }
-    .xsec-head h2{ font-size:28px; }
+    .xsec-head h1,
+.xsec-head h2{ font-size:28px; }
     .pet-finder{ padding:40px 20px; }
     .pet-finder h2{ font-size:26px; }
     .newsletter-form{ flex-direction:column; }

@@ -29,13 +29,25 @@
     return list[slug] || null;
   }
 
-  function addSchema(data) {
-    var old = document.getElementById("vimalProductSchema");
+  var SITE = "https://www.vimal27.in";
+
+  function setTag(tag, key, value, attr, content) {
+    var el = document.head.querySelector(tag + "[" + key + '="' + value + '"]');
+    if (!el) {
+      el = document.createElement(tag);
+      el.setAttribute(key, value);
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, content);
+  }
+
+  function addSchema(id, data) {
+    var old = document.getElementById(id);
     if (old) old.remove();
 
     var script = document.createElement("script");
     script.type = "application/ld+json";
-    script.id = "vimalProductSchema";
+    script.id = id;
     script.textContent = JSON.stringify(data);
     document.head.appendChild(script);
   }
@@ -43,53 +55,51 @@
   function updateSEO() {
     var slug = getSlug();
     var product = findProduct();
-    if (!slug || !product) return;
+    if (!slug || !product) {
+      setTag("meta", "name", "robots", "content", "noindex, follow");
+      return;
+    }
 
     var name = product.name || product.title || slug.replace(/-/g, " ");
-    var description = product.description ||
-      ("Explore " + name + " at Vimal Pets & Toys. Check product details and availability.");
+    var about = product.description || "Check product details and availability.";
+    var description = (name + " (" + product.category + ") at Vimal Pets & Toys, Coimbatore. " + about).slice(0, 160);
     var image = (product.images && product.images[0]) || product.image || "";
-    var url = "https://vimal27.in/product.html?id=" + encodeURIComponent(slug);
+    var url = SITE + "/product?id=" + encodeURIComponent(slug);
+    var abs = image ? (image.indexOf("http") === 0 ? image : SITE + "/" + image.replace(/^\/+/, "")) : SITE + "/images/og-share.jpg";
 
     document.title = name + " | Vimal Pets & Toys";
+    setTag("meta", "name", "description", "content", description);
+    setTag("link", "rel", "canonical", "href", url);
+    setTag("meta", "property", "og:title", "content", document.title);
+    setTag("meta", "property", "og:description", "content", description);
+    setTag("meta", "property", "og:url", "content", url);
+    setTag("meta", "property", "og:image", "content", abs);
 
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description.slice(0, 160));
-
-    var canonical = document.getElementById("dynamicCanonical");
-    if (canonical) canonical.setAttribute("href", url);
-
-    var schema = {
+    var crumbs = [["Home", SITE + "/"]];
+    if (product.categoryPage) crumbs.push([product.category, SITE + "/" + product.categoryPage.replace(/\.html$/, "")]);
+    crumbs.push([name, url]);
+    addSchema("vimalBreadcrumbSchema", {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": name,
-      "description": description,
-      "url": url
-    };
+      "@type": "BreadcrumbList",
+      "itemListElement": crumbs.map(function (c, i) { return {"@type": "ListItem", "position": i + 1, "name": c[0], "item": c[1]}; })
+    });
 
-    if (image) {
-      schema.image = image.indexOf("http") === 0
-        ? image
-        : "https://vimal27.in/" + image.replace(/^\/+/, "");
+    // Live animals are not eligible for Google's product listings, so no Product markup for pets.
+    if (product.type === "pet") return;
+
+    var schema = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": about, "url": url};
+    if (image) schema.image = abs;
+    if (product.sku) schema.sku = product.sku;
+    if (product.brand) schema.brand = {"@type": "Brand", "name": product.brand};
+
+    var price = Number(product.price);
+    if (!product.priceOnRequest && price > 0) {
+      schema.offers = {"@type": "Offer", "priceCurrency": "INR", "price": price, "url": url};
+      // Only state availability the catalogue actually records.
+      if (product.availability === "Available") schema.offers.availability = "https://schema.org/InStock";
+      if (product.availability === "Out of Stock") schema.offers.availability = "https://schema.org/OutOfStock";
     }
-
-    if (product.brand) {
-      schema.brand = {"@type": "Brand", "name": product.brand};
-    }
-
-    if (product.price !== undefined && product.price !== null && product.price !== "") {
-      schema.offers = {
-        "@type": "Offer",
-        "priceCurrency": "INR",
-        "price": Number(product.price),
-        "url": url,
-        "availability": product.stock === 0
-          ? "https://schema.org/OutOfStock"
-          : "https://schema.org/InStock"
-      };
-    }
-
-    addSchema(schema);
+    addSchema("vimalProductSchema", schema);
   }
 
   // products-data.js loads before this script in product.html.
