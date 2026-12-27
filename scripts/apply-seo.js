@@ -20,6 +20,7 @@ const PAGES = {
   'fish.html': ['Aquarium Fish in Coimbatore: Live Fish & Prices | Vimal Pets', 'Browse live aquarium fish with prices, from tetras and guppies to cichlids, goldfish and arowana.'],
   'birds.html': ['Pet Birds: Parrots, Conures & Cockatiels | Vimal Pets & Toys', 'Browse pet birds including parrots, conures, caiques, cockatiels and finches at Vimal Pets & Toys.'],
   'small-pets.html': ['Small Pets: Rabbits, Hamsters & More | Vimal Pets & Toys', 'Browse small pets and their prices at Vimal Pets & Toys, Coimbatore.'],
+  'adopt-pets.html': ['Adopt a Pet in Coimbatore | Vimal Pets & Toys', 'Pets available for adoption from Vimal Pets & Toys in Coimbatore. No adoption fee; you pay only the delivery charge.'],
   'marketplace.html': ['Pet Marketplace | Vimal Pets & Toys', 'Browse the Vimal Pets & Toys marketplace for listings from the store and its partners.'],
   'new-arrivals.html': ['New Arrivals: Latest Pets & Supplies | Vimal Pets & Toys', 'See the latest pets, aquarium products and accessories added at Vimal Pets & Toys.'],
   'new.html': ['New Pet Toys & Accessories | Vimal Pets & Toys', 'New pet toys and accessories at Vimal Pets & Toys.'],
