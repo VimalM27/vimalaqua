@@ -9,9 +9,9 @@ const OG = SITE + '/images/og-share.jpg';
 /* file: [title, description, h1?]  (null keeps what the page has) */
 const PAGES = {
   'index.html': ['Vimal Pets & Toys | Pet Shop, Aquarium & Pet Supplies', 'Explore pet supplies, aquarium products, pet food, accessories, toys and grooming essentials at Vimal Pets & Toys. Discover products made for happy pets.'],
-  'pets.html': ['Online Pet Shop in Coimbatore: Dogs, Cats, Birds & Fish | Vimal Pets', 'Shop by pet at our Coimbatore online pet shop: dogs, cats, birds, fish and small pets, with food and accessories to match.'],
+  'pets.html': ['Pet Shop Online in Coimbatore | Vimal Pets & Toys', 'Shop by pet at our Coimbatore online pet shop: dogs, cats, birds, fish and small pets, with food and accessories to match.'],
   'foods.html': ['Dog Food, Cat Food & Fish Food Online | Vimal Pets & Toys', 'Pet food for dogs, cats, fish, birds, small pets and reptiles. See prices and order from Vimal Pets & Toys.', 'Dog Food, Cat Food &amp; Pet Food'],
-  'accessories.html': ['Aquarium Accessories: Filters, Air Pumps & Lights | Vimal Pets', 'Aquarium filters, air pumps, LED lights, heaters, gravel, nets and water conditioner from Vimal Pets & Toys, Coimbatore.'],
+  'accessories.html': ['Aquarium Accessories: Filters, Pumps & Lights | Vimal Pets', 'Aquarium filters, air pumps, LED lights, heaters, gravel, nets and water conditioner from Vimal Pets & Toys, Coimbatore.'],
   'aquariums.html': ['Aquariums & Fish Tanks in Coimbatore | Vimal Pets & Toys', 'Aquarium shop in Coimbatore: 2, 3 and 4 feet tanks, custom and wall-mounted aquariums, fish bowls and LED tanks.', 'Aquariums &amp; Fish Tanks'],
   'toys.html': ['Toys for Kids & Pets: Shop Toys Online | Vimal Pets & Toys', 'Explore toys at Vimal Pets & Toys: vehicles, learning toys, soft toys, building sets, games and pet toys.'],
   'plants.html': ['Aquarium Plants: Anubias, Java Fern & Java Moss | Vimal Pets', 'Live aquarium plants including Anubias, Java Fern, Amazon Sword, Hornwort, Cryptocoryne and Java Moss.', '🌿 Aquarium Plants'],
@@ -27,7 +27,7 @@ const PAGES = {
   'about.html': [null, null],
   'contact.html': ['Contact Our Coimbatore Pet Shop | Vimal Pets & Toys', 'Contact Vimal Pets & Toys in Coimbatore, Tamil Nadu, by phone, WhatsApp or email about pets, aquariums and supplies.'],
   'faq.html': [null, 'Answers to common questions about orders, delivery, pets and policies at Vimal Pets & Toys.'],
-  'care-guide.html': ['Pet Care Guides: Dogs, Cats, Fish, Birds & Reptiles | Vimal Pets', 'Practical pet care guides covering puppies, kittens, fish tanks, birds, rabbits, hamsters, reptiles and feeding.'],
+  'care-guide.html': ['Pet Care Guides: Dogs, Cats, Fish & Birds | Vimal Pets', 'Practical pet care guides covering puppies, kittens, fish tanks, birds, rabbits, hamsters, reptiles and feeding.'],
   'guide-aquarium-cycling.html': [null, 'How to cycle a new aquarium so it is safe before you add fish.'],
   'guide-fish-tank-maintenance.html': [null, 'How to maintain a fish tank: water changes, filter care and routine checks.'],
   'guide-bird-care.html': [null, 'Pet bird care basics: housing, feeding and daily attention.'],
@@ -35,7 +35,7 @@ const PAGES = {
   'guide-kitten-care.html': [null, 'Kitten care basics for new owners: feeding, litter and settling in.'],
   'guide-puppy-care.html': [null, 'Puppy care basics for new owners: feeding, training and health.'],
   'guide-rabbit-care.html': [null, 'Rabbit care basics: diet, housing and handling.'],
-  'guide-reptile-care.html': ['Reptile Care Guide: Heat, UVB Light & Diet | Vimal Pets & Toys', 'Reptile care basics: temperature gradient, UVB lighting, diet and safe handling.'],
+  'guide-reptile-care.html': ['Reptile Care Guide: Heat, Light & Diet | Vimal Pets & Toys', 'Reptile care basics: temperature gradient, UVB lighting, diet and safe handling.'],
   'guide-pet-feeding.html': [null, 'General pet feeding guidance: portions, schedules and foods to avoid.'],
   'careers.html': [null, 'Career opportunities at Vimal Pets & Toys.'],
   'privacy-policy.html': [null, 'How Vimal Pets & Toys collects, uses and protects your information.'],
@@ -59,7 +59,7 @@ const ld = (id, o) => `<script type="application/ld+json" id="${id}">${JSON.stri
 
 const sitemap = [];
 const seen = {};
-for (const file of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== '404.html').sort()) {
+for (const file of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== '404.html' && !/^google[0-9a-f]+\.html$/.test(f)).sort()) {
   let s = fs.readFileSync(file, 'utf8');
   const before = s;
   const [t, d, h1] = PAGES[file] || [];
@@ -72,6 +72,7 @@ for (const file of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 
     desc = m ? `${plain(m[1])} at ${BRAND}. ${m[2] ? plain(m[2]) : ''}`.trim() : title;
   }
   desc = plain(desc || title);
+  if (/toys-pages\.css/.test(s) && !PAGES[file] && desc.length < 90 && !/enquire online/.test(desc)) desc = `${desc.replace(/\.?$/, '.')} See options and prices, and enquire online.`;
 
   if (file === 'product.html') {          /* per-product tags are set by js/seo-product.js */
     s = s.replace(/\s*<link id="dynamicCanonical"[^>]*>/i, '');

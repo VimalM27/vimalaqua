@@ -446,6 +446,7 @@ function applyUnifiedNavbar() {
                             <a href="aquariums.html">
                                 🐠 Aquariums
                             </a>
+                            <a href="plants.html">🌿 Aquarium Plants</a>
 
                         </div>
 
@@ -734,6 +735,7 @@ function applyUnifiedNavbar() {
             <a href="accessories.html">🎯 Accessories</a>
 
             <a href="aquariums.html">🐠 Aquariums</a>
+            <a href="plants.html">🌿 Aquarium Plants</a>
 
             <a href="index.html#shop-by-category">
                 🗂 Shop By Category

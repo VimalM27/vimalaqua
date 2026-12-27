@@ -27,6 +27,7 @@ body {
     align-self: center;
 }
 
+.form-card h1,
 .form-card h2 {
     color: #FFD700;
     margin-bottom: 8px;

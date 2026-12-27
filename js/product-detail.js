@@ -1,5 +1,5 @@
 // =====================================================================
-// Vimal Pets World — Reusable Dynamic Product Detail Page
+// Vimal Pets & Toys — Reusable Dynamic Product Detail Page
 // Reads the product for the current URL from window.VPW_PRODUCTS
 // (js/products-data.js) and renders the whole page. One template,
 // every product — nothing here is hardcoded per-product.
@@ -135,7 +135,7 @@
         }
 
         if (!hasImages) {
-            html += '<p class="pd-gallery-missing-note">📷 No photo has been supplied for this listing yet — Vimal Pets World needs to add product photos here.</p>';
+            html += '<p class="pd-gallery-missing-note">📷 No photo has been supplied for this listing yet — Vimal Pets & Toys needs to add product photos here.</p>';
         } else if (images.length === 1) {
             html += '<p class="pd-gallery-missing-note">📷 Only one photo is on file for this listing. Add more photos for a fuller gallery (front, side, close-up, etc.).</p>';
         }
@@ -282,8 +282,8 @@
     function shareProduct(product) {
         var url = window.location.href;
         var shareData = {
-            title: product.name + " | Vimal Pets World",
-            text: "Check out " + product.name + " on Vimal Pets World",
+            title: product.name + " | Vimal Pets & Toys",
+            text: "Check out " + product.name + " on Vimal Pets & Toys",
             url: url
         };
         if (navigator.share) {
@@ -463,7 +463,7 @@
         document.getElementById("pdWrap").style.display = "none";
         document.getElementById("breadcrumbBar").innerHTML =
             '<a href="/index.html">Home</a><span class="sep">→</span><span class="current">Product not found</span>';
-        document.title = "Product Not Found | Vimal Pets World";
+        document.title = "Product Not Found | Vimal Pets & Toys";
     }
 
     // ---------------- Init ----------------
@@ -476,7 +476,7 @@
             return;
         }
 
-        document.title = product.name + " | Vimal Pets World";
+        document.title = product.name + " | Vimal Pets & Toys";
         var metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute("content", product.description);
 

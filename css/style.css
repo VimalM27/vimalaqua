@@ -998,7 +998,6 @@ margin-bottom:15px;
 }
 .page-hero{
     height:300px;
-    background:url("../images/dogs-banner.jpg");
     background-size:cover;
     background-position:center;
     display:flex;

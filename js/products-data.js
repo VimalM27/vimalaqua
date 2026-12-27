@@ -19,7 +19,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -77,7 +77,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -135,7 +135,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -193,7 +193,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -251,7 +251,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -315,7 +315,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -373,7 +373,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -431,7 +431,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -489,7 +489,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -547,7 +547,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -605,7 +605,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -663,7 +663,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -721,7 +721,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -779,7 +779,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -837,7 +837,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -895,7 +895,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -953,7 +953,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1011,7 +1011,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1069,7 +1069,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1127,7 +1127,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1185,7 +1185,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1243,7 +1243,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1301,7 +1301,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1359,7 +1359,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1417,7 +1417,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1475,7 +1475,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1533,7 +1533,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1591,7 +1591,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1649,7 +1649,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1707,7 +1707,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1765,7 +1765,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1823,7 +1823,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1881,7 +1881,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1939,7 +1939,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -1997,7 +1997,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2055,7 +2055,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2113,7 +2113,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2171,7 +2171,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2229,7 +2229,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2287,7 +2287,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2345,7 +2345,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2403,7 +2403,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2461,7 +2461,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2519,7 +2519,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2577,7 +2577,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2635,7 +2635,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2693,7 +2693,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2751,7 +2751,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2809,7 +2809,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2868,7 +2868,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2926,7 +2926,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -2985,7 +2985,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3044,7 +3044,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3102,7 +3102,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3160,7 +3160,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3218,7 +3218,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3277,7 +3277,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3335,7 +3335,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3393,7 +3393,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3451,7 +3451,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3509,7 +3509,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3567,7 +3567,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3625,7 +3625,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3683,7 +3683,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3741,7 +3741,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3799,7 +3799,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3857,7 +3857,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3915,7 +3915,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -3973,7 +3973,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4031,7 +4031,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4090,7 +4090,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4148,7 +4148,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4206,7 +4206,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4264,7 +4264,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4322,7 +4322,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4380,7 +4380,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4438,7 +4438,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4496,7 +4496,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4554,7 +4554,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4612,7 +4612,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4670,7 +4670,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4728,7 +4728,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4786,7 +4786,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4844,7 +4844,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4902,7 +4902,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -4960,7 +4960,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5018,7 +5018,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5076,7 +5076,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5134,7 +5134,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5192,7 +5192,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5250,7 +5250,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5308,7 +5308,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5366,7 +5366,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5424,7 +5424,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5482,7 +5482,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5540,7 +5540,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5598,7 +5598,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5656,7 +5656,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5714,7 +5714,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5772,7 +5772,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5830,7 +5830,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5888,7 +5888,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -5946,7 +5946,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6004,7 +6004,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6062,7 +6062,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6120,7 +6120,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6178,7 +6178,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6236,7 +6236,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6294,7 +6294,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6352,7 +6352,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6410,7 +6410,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6468,7 +6468,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6526,7 +6526,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6584,7 +6584,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6642,7 +6642,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6700,7 +6700,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6758,7 +6758,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6816,7 +6816,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6874,7 +6874,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6932,7 +6932,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -6990,7 +6990,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7048,7 +7048,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7103,7 +7103,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7158,7 +7158,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7213,7 +7213,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7268,7 +7268,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7323,7 +7323,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7378,7 +7378,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7433,7 +7433,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7488,7 +7488,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7543,7 +7543,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7598,7 +7598,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7653,7 +7653,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7709,7 +7709,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7764,7 +7764,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7819,7 +7819,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7874,7 +7874,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7929,7 +7929,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -7984,7 +7984,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8037,7 +8037,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8097,7 +8097,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8150,7 +8150,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8210,7 +8210,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8263,7 +8263,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8323,7 +8323,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8378,7 +8378,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8433,7 +8433,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8488,7 +8488,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8543,7 +8543,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8598,7 +8598,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8651,7 +8651,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8709,7 +8709,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8767,7 +8767,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8825,7 +8825,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8883,7 +8883,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
@@ -8941,7 +8941,7 @@ window.VPW_PRODUCTS = [
     "reviewCount": 0,
     "reviews": [],
     "seller": {
-      "name": "Vimal Pets World",
+      "name": "Vimal Pets & Toys",
       "location": "Coimbatore, Tamil Nadu, India"
     },
     "delivery": {
