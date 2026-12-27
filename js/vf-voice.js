@@ -60,6 +60,8 @@
     synth.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/₹([\d,]+)/g, '$1 rupees').replace(/[^\w\s.,:'?!&-]/g, ''));
     u.lang = 'en-IN';
+    u.pitch = 1.7;  /* higher pitch gives a child-like sound (range 0 to 2) */
+    u.rate = 1.05;
     var v = synth.getVoices().filter(function (x) { return x.lang === 'en-IN'; })[0];
     if (v) u.voice = v;
     synth.speak(u);
