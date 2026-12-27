@@ -371,15 +371,11 @@ tbody tr:last-child td{border-bottom:0}
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
                     <input class="search" id="sellerSearch" placeholder="Search shop, owner or phone…">
                 </div>
-                <select class="filter" id="sellerStatus">
-                    <option value="">All subscriptions</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                </select>
+                <select class="filter" id="sellerStatus"><option value="">All statuses</option><option value="pending">Pending</option><option value="under_review">Under review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select>
             </div>
             <div class="table-wrap">
                 <table id="sellerTable" style="display:none">
-                    <thead><tr><th>Shop</th><th>Owner</th><th>Phone</th><th>Subscription</th><th>Plan</th><th>Expiry</th></tr></thead>
+                    <thead><tr><th>Shop</th><th>Owner</th><th>Phone</th><th>Status</th><th>Subscription</th><th>Plan</th><th>Expiry</th></tr></thead>
                     <tbody id="sellerBody"></tbody>
                 </table>
                 <div id="sellerLoading"></div>
@@ -506,6 +502,7 @@ tbody tr:last-child td{border-bottom:0}
 </main>
 </div>
 
+<script src="js/admin-seller-data.js?v=1"></script>
 <script>
 const supabaseUrl = "https://pwgjuwhmbntwjnjzbodb.supabase.co";
 const supabaseKey = "sb_publishable__9E6TuKRM0Eoh3UIplYffg_rtf6Z4Ae";
@@ -582,10 +579,11 @@ function renderSellers() {
     const search = document.getElementById("sellerSearch").value.toLowerCase();
     const status = document.getElementById("sellerStatus").value.toLowerCase();
 
-    const rows = allProfiles.filter(p => {
+    const sellers = vpSellers.buildSellers(allProfiles, allApplications);
+    const rows = sellers.filter(p => {
         const text = `${p.shop_name || ""} ${p.owner_name || ""} ${p.phone || ""}`.toLowerCase();
         return text.includes(search) &&
-               (!status || String(p.subscription_status || "").toLowerCase() === status);
+               (!status || p.seller_status === status);
     });
 
     document.getElementById("sellerResult").textContent = `${rows.length} seller(s)`;
@@ -596,6 +594,7 @@ function renderSellers() {
             <td><b>${escapeHtml(p.shop_name)}</b></td>
             <td>${escapeHtml(p.owner_name)}</td>
             <td class="mono">${escapeHtml(p.phone)}</td>
+            <td>${statusBadge(p.seller_status)}${p.status_note ? `<br><small>${escapeHtml(p.status_note)}</small>` : ""}</td>
             <td>${statusBadge(p.subscription_status)}</td>
             <td>${escapeHtml(p.plan_name)}</td>
             <td class="mono">${escapeHtml(p.plan_expiry)}</td>
@@ -603,7 +602,7 @@ function renderSellers() {
     `).join("");
 
     document.getElementById("sellerEmpty").style.display = rows.length ? "none" : "block";
-    document.getElementById("sellerTable").style.display = rows.length ? "table" : (allProfiles.length ? "table" : "none");
+    document.getElementById("sellerTable").style.display = rows.length ? "table" : (sellers.length ? "table" : "none");
 }
 
 function renderProducts() {
@@ -787,6 +786,7 @@ async function loadDashboard() {
     allOrderItems = orderItemsResult.data || [];
     allApplications = applicationsResult.data || [];
 
+    vpSellers.showLoadErrors({ "Seller profiles": profilesResult, "Seller applications": applicationsResult, "Products": productsResult, "Payments": paymentsResult, "Orders": ordersResult, "Order items": orderItemsResult });
     if (profilesResult.error) console.error("Profiles:", profilesResult.error);
     if (productsResult.error) console.error("Products:", productsResult.error);
     if (paymentsResult.error) console.error("Payments:", paymentsResult.error);
@@ -794,7 +794,7 @@ async function loadDashboard() {
     if (orderItemsResult.error) console.error("Order items:", orderItemsResult.error);
     if (applicationsResult.error) console.error("Applications:", applicationsResult.error);
 
-    document.getElementById("sellerCount").textContent = allProfiles.length;
+    document.getElementById("sellerCount").textContent = profilesResult.error ? "?" : vpSellers.buildSellers(allProfiles, allApplications).length;
     document.getElementById("productCount").textContent = allProducts.length;
     document.getElementById("paymentCount").textContent = allPayments.length;
 
@@ -804,7 +804,7 @@ async function loadDashboard() {
 
     document.getElementById("revenue").textContent = "₹" + revenue.toFixed(2);
 
-    document.getElementById("summarySellers").textContent = `${allProfiles.length} seller account(s)`;
+    document.getElementById("summarySellers").textContent = profilesResult.error ? "Sellers could not be loaded" : `${vpSellers.buildSellers(allProfiles, allApplications).length} seller account(s)`;
     document.getElementById("summaryProducts").textContent = `${allProducts.length} product(s)`;
     document.getElementById("summaryPayments").textContent = `${allPayments.length} payment record(s)`;
 
