@@ -55,17 +55,59 @@
     return null;
   }
 
-  function speak(text) {
-    if (!synth) return;
-    synth.cancel();
-    var u = new SpeechSynthesisUtterance(text.replace(/₹([\d,]+)/g, '$1 rupees').replace(/[^\w\s.,:'?!&-]/g, ''));
-    u.lang = 'en-IN';
-    u.pitch = 1.7;  /* higher pitch gives a child-like sound (range 0 to 2) */
-    u.rate = 1.05;
-    var v = synth.getVoices().filter(function (x) { return x.lang === 'en-IN'; })[0];
-    if (v) u.voice = v;
-    synth.speak(u);
+  
+function speak(text) {
+  if (!synth) return;
+
+  synth.cancel();
+
+  var u = new SpeechSynthesisUtterance(
+    text.replace(/₹([\d,]+)/g, '$1 rupees')
+        .replace(/[^\w\s.,:'?!&-]/g, '')
+  );
+
+  var voices = synth.getVoices();
+
+  // Prefer natural Indian English voices.
+  var preferred = [
+    'Google English (India)',
+    'Microsoft Heera',
+    'Microsoft Neerja',
+    'Microsoft Aarti'
+  ];
+
+  var voice = null;
+
+  for (var i = 0; i < preferred.length && !voice; i++) {
+    voice = voices.find(function (v) {
+      return v.name.indexOf(preferred[i]) !== -1 &&
+             v.lang.toLowerCase().indexOf('en-in') === 0;
+    });
   }
+
+  if (!voice) {
+    voice = voices.find(function (v) {
+      return v.lang.toLowerCase().indexOf('en-in') === 0;
+    });
+  }
+
+  if (!voice) {
+    voice = voices.find(function (v) {
+      return v.lang.toLowerCase().indexOf('en') === 0;
+    });
+  }
+
+  u.lang = voice ? voice.lang : 'en-IN';
+
+  if (voice) u.voice = voice;
+
+  // Friendly, playful, higher-pitched delivery.
+  u.pitch = 1.8;
+  u.rate = 0.92;
+  u.volume = 1;
+
+  synth.speak(u);
+}
 
   function reply(a, spoken) {
     setTimeout(function () {
