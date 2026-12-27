@@ -22,10 +22,13 @@
       const a = apps.get(p.id);
       apps.delete(p.id);
       const vs = low(p.verification_status);
+      const info = {};                            // shop details live on the application
+      if (a) ["shop_name", "owner_name", "phone", "email", "business_type", "shop_address", "city", "state", "pincode"]
+        .forEach(k => { if (!p[k] && a[k]) info[k] = a[k]; });
       if (!a && !p.shop_name && !p.owner_name) return;          // not a seller
       const status = statusOf(p, a);
       const as = a ? statusOf(null, a) : "";
-      rows.push(Object.assign({}, p, {
+      rows.push(Object.assign({}, p, info, {
         seller_status: status,
         status_note: a && vs && vs !== "pending" && as !== "pending" && as !== status
           ? "Application says " + as : ""

@@ -29,3 +29,9 @@ test('conflicting records are flagged, inputs untouched', () => {
   assert.strictEqual(rows[0].status_note, 'Application says rejected');
   assert.ok(!('seller_status' in profiles[0]));
 });
+
+test('shop details come from the application (live schema)', () => {
+  const rows = buildSellers([{ id: 'a', full_name: null, phone: null }],
+    [{ id: '1', user_id: 'a', shop_name: 'Live', owner_name: 'O', phone: '9', status: 'approved' }]);
+  assert.deepStrictEqual([rows[0].shop_name, rows[0].owner_name, rows[0].phone, rows[0].seller_status], ['Live', 'O', '9', 'approved']);
+});
