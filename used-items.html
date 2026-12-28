@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/vp-user-storage.js"></script>
+<link rel="icon" type="image/png" href="/icon.png">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R5NVV7FZB6');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy &amp; Sell Used Pets, Accessories &amp; Toys | Vimal</title>
+    <meta name="description" content="Buy used pets, accessories and toys, or sell yours, through Vimal Pets &amp; Toys in Coimbatore. Enquire on WhatsApp.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.vimal27.in/used-items">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vimal Pets &amp; Toys">
+    <meta property="og:title" content="Buy &amp; Sell Used Pets, Accessories &amp; Toys | Vimal">
+    <meta property="og:description" content="Buy used pets, accessories and toys, or sell yours, through Vimal Pets &amp; Toys in Coimbatore. Enquire on WhatsApp.">
+    <meta property="og:url" content="https://www.vimal27.in/used-items">
+    <meta property="og:image" content="https://www.vimal27.in/images/og-share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vimal27.in/"},{"@type":"ListItem","position":2,"name":"Buy / Sell Used","item":"https://www.vimal27.in/used-items"}]}</script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/wishlist-delivery.css">
+
+    <link rel="stylesheet" href="css/vimal27-enhancements.css">
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+<link rel="stylesheet" href="css/vpw-catalog.css?v=1">
+</head>
+<body>
+
+<nav class="navbar">
+    <img src="images/vimallogo.png?v=2" alt="Vimal Pets &amp; Toys" class="navbar-logo">
+</nav>
+
+<style>
+.used-wrap{max-width:1150px;margin:0 auto;padding:40px 20px;text-align:center}
+.used-wrap h1{color:#FFD700;margin-bottom:8px}
+.used-wrap>p{color:#cbd5e1;margin-bottom:20px}
+#usedFilters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+#usedFilters button{width:auto;padding:9px 18px;border-radius:22px;border:1px solid #FFD700;background:transparent;color:#FFD700;font-weight:700;cursor:pointer}
+#usedFilters button.on{background:#FFD700;color:#0f172a}
+#usedGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.used-card,.used-empty,#sellForm{background:#fff;color:#1e293b;border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.used-card img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+.used-card h2{font-size:19px;margin:10px 0 4px;color:#0f3d91}
+.used-card p{margin:4px 0}
+.used-price{font-weight:700;color:#15803d}
+.used-empty{grid-column:1/-1;padding:30px}
+#sellForm{max-width:520px;margin:40px auto 0;text-align:left}
+#sellForm h2{color:#0f3d91;margin-bottom:6px}
+#sellForm label{display:block;font-weight:700;margin:12px 0 4px}
+#sellForm input,#sellForm select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#1e293b}
+.used-btn,#sellForm button{display:inline-block;margin-top:12px;background:#0f3d91;color:#fff;padding:11px 20px;border:0;border-radius:24px;text-decoration:none;font-weight:700;cursor:pointer}
+</style>
+
+<main class="used-wrap">
+    <h1>♻️ Buy / Sell Used</h1>
+    <p>Used pets, accessories and toys, arranged through Vimal Pets &amp; Toys.</p>
+    <div id="usedFilters">
+        <button type="button" class="on" data-type="All">All</button>
+        <button type="button" data-type="Pets">Pets</button>
+        <button type="button" data-type="Accessories">Accessories</button>
+        <button type="button" data-type="Toys">Toys</button>
+    </div>
+    <div id="usedGrid"></div>
+
+    <form id="sellForm">
+        <h2>Sell yours</h2>
+        <p>Send us the details on WhatsApp and attach photos there. We check each item before listing it.</p>
+        <label for="sType">Type</label>
+        <select id="sType"><option>Pets</option><option>Accessories</option><option>Toys</option></select>
+        <label for="sName">Item or pet name</label><input id="sName" required maxlength="80">
+        <label for="sCondition">Condition (for pets: age and health)</label><input id="sCondition" required maxlength="120">
+        <label for="sPrice">Expected price (₹)</label><input id="sPrice" type="number" min="1" required>
+        <label for="sCity">City</label><input id="sCity" required maxlength="60">
+        <button type="submit">Send on WhatsApp</button>
+    </form>
+</main>
+
+<script src="js/used-items-data.js"></script>
+<script src="js/used-items.js"></script>
+<script src="js/navbar.js"></script>
+</body>
+</html>

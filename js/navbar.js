@@ -466,6 +466,8 @@ function applyUnifiedNavbar() {
 
                             <a href="adopt-pets.html">🐾 Adopt Pets</a>
 
+                            <a href="used-items.html">♻️ Buy / Sell Used</a>
+
 
                             <a href="index.html#best-sellers">
                                 🔥 Best Sellers
@@ -744,6 +746,8 @@ function applyUnifiedNavbar() {
             </a>
 
             <a href="adopt-pets.html">🐾 Adopt Pets</a>
+
+            <a href="used-items.html">♻️ Buy / Sell Used</a>
 
             <a href="index.html#best-sellers">
                 🔥 Best Sellers
