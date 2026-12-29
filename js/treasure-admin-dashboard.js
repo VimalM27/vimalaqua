@@ -202,16 +202,27 @@
   }
 
   function vReports() {
-    shell('<div class="tha-card"><b>Export reports (CSV)</b><p style="color:var(--muted);font-size:13px;margin:8px 0 14px">Opens in Excel / Google Sheets. Player IDs are the anonymous VT- codes; no personal details are included.</p><div class="toolbar">' +
+    shell('<div class="tha-card"><b>Export reports (Excel)</b><p style="color:var(--muted);font-size:13px;margin:8px 0 14px">Player IDs are the anonymous VT- codes; no personal details are included.</p><div class="toolbar">' +
       [['discoveries', 'All discoveries'], ['coupons', 'Coupons & redemptions'], ['players', 'Players']].map(function (r) { return '<button class="tha-btn" data-exp="' + r[0] + '" type="button">⬇ ' + r[1] + '</button>'; }).join('') + '</div></div>');
     $('#thaBody').onclick = function (e) {
       var b = e.target.closest('[data-exp]'); if (!b) return;
-      busy(b, api('GET', 'export?type=' + encodeURIComponent(b.dataset.exp), null, true)).then(function (blob) {
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'treasure-' + b.dataset.exp + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      busy(b, api('GET', 'export?type=' + encodeURIComponent(b.dataset.exp), null, true)).then(async function (blob) {
+        VPX.download('treasure-' + b.dataset.exp, parseCsv((await blob.text()).replace(/^\ufeff/, '')));
       });
     };
   }
 
+  function parseCsv(t) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
   // load once the dashboard has confirmed the admin session (its own checkAdmin redirects everyone else away)
   function start() { if (started) return; started = true; load(); }
   var nav = document.querySelector('.nav button[data-target="treasure-hunt"]');

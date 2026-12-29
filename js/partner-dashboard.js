@@ -225,17 +225,15 @@ function parseCSV(text) {
   row.push(cur); if (row.some(x => x.trim() !== "")) rows.push(row);
   return rows;
 }
-$("csvTemplate").onclick = () => {
-  const csv = "name,category,price,stock,brand,image_url,description\n" +
-    '"Aquarium Air Pump",Aquariums,499,25,Sobo,https://example.com/pump.jpg,"Quiet 2-outlet pump"\n';
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  a.download = "vimal-products-template.csv"; a.click(); URL.revokeObjectURL(a.href);
-};
+$("csvTemplate").onclick = () => VPX.download("vimal-products-template", [["name", "category", "price", "stock", "brand", "image_url", "description"],
+  ["Example Air Pump", "Accessories", 450, 10, "", "", "Delete this example row before uploading"]]);
 $("csvFile").addEventListener("change", async e => {
   csvRows = []; $("csvSubmit").disabled = true; $("csvReport").innerHTML = "";
   const f = e.target.files[0]; if (!f) return;
-  if (f.size > 1024 * 1024) { $("csvReport").innerHTML = `<div class="ptn-msg err">CSV must be under 1 MB.</div>`; return; }
-  const grid = parseCSV(await f.text());
+  if (f.size > 1024 * 1024) { $("csvReport").innerHTML = `<div class="ptn-msg err">The file must be under 1 MB.</div>`; return; }
+  let grid;
+  try { grid = /\.xlsx$/i.test(f.name) ? await VPX.read(await f.arrayBuffer()) : parseCSV(await f.text()); }
+  catch (err) { $("csvReport").innerHTML = `<div class="ptn-msg err">${esc(err.message)}</div>`; return; }
   if (grid.length < 2) { $("csvReport").innerHTML = `<div class="ptn-msg err">The file has no product rows.</div>`; return; }
   const head = grid[0].map(h => h.trim().toLowerCase());
   const need = ["name", "category", "price", "stock"].filter(h => !head.includes(h));

@@ -159,13 +159,24 @@
 
   /* ---------------- reports ---------------- */
   function vReports() {
-    shell('<div class="card"><h3>Export reports (CSV)</h3><p class="mut">Opens in Excel / Google Sheets. Player IDs are the anonymous VT- codes; no personal details are included.</p><div class="tools">' +
+    shell('<div class="card"><h3>Export reports (Excel)</h3><p class="mut">Player IDs are the anonymous VT- codes; no personal details are included.</p><div class="tools">' +
       [['discoveries', 'All discoveries'], ['coupons', 'Coupons & redemptions'], ['players', 'Players']].map(function (r) { return '<button class="btn" data-exp="' + r[0] + '">⬇ ' + r[1] + '</button>'; }).join('') + '</div></div>');
     $('#tbody').onclick = function (e) {
       var b = e.target.closest('[data-exp]'); if (!b) return; b.disabled = true;
-      fetch('/api/admin/treasure/export?type=' + encodeURIComponent(b.dataset.exp), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('Export failed'); return r.blob(); }).then(function (blob) {
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'treasure-' + b.dataset.exp + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      fetch('/api/admin/treasure/export?type=' + encodeURIComponent(b.dataset.exp), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('Export failed'); return r.text(); }).then(function (text) {
+        VPX.download('treasure-' + b.dataset.exp, parseCsv(text.replace(/^\ufeff/, '')));
       }).catch(function (x) { toast(x.message, 'bad'); }).then(function () { b.disabled = false; });
     };
+  }
+  function parseCsv(t) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
   }
 })();

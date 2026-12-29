@@ -189,3 +189,6 @@ body.vo-admin-page{background:var(--cloud)}
   .ap-pipe-row{grid-template-columns:100px 1fr 28px}
 }
 @media print{.sidebar,.topbar,.ap-tools{display:none!important}.main{margin:0!important;width:100%!important}}
+
+/* phones: the signed-in email must not push the page sideways */
+@media (max-width:600px){ .admin-pill{ max-width:34vw; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; } .admin-pill *{ min-width:0; overflow:hidden; text-overflow:ellipsis; } .topbar{ flex-wrap:wrap; row-gap:8px; } }

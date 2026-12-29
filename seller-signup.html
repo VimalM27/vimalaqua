@@ -326,6 +326,7 @@ $('signupForm').addEventListener('submit', async (e) => {
         }
     });
     if (error) { say('error-msg', error.message); btn.disabled = false; btn.textContent = 'Create account'; return; }
+    if (data.user && data.user.identities && data.user.identities.length === 0) { say('error-msg', 'This email is already registered. Please log in, or contact us to add a shop to your account.'); btn.disabled = false; btn.textContent = 'Create account'; return; }
     if (data.session) { location.href = 'seller-dashboard.html#documents'; return; }
     say('success-msg', 'Account created. Check your email to confirm it, then log in and upload your ID proof.');
     $('signupForm').hidden = true;

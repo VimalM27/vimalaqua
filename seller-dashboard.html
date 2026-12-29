@@ -215,7 +215,7 @@
         <div class="ptn-card" id="addCard">
           <div class="ptn-seg" id="addSeg">
             <button data-mode="manual" class="on">✍️ Add manually</button>
-            <button data-mode="csv">📑 Bulk upload (CSV)</button>
+            <button data-mode="csv">📑 Bulk upload (Excel)</button>
           </div>
 
           <div class="ptn-panel on" id="mode-manual-website">
@@ -249,7 +249,7 @@
             <div class="ptn-tools">
               <button type="button" class="ptn-btn sm" id="csvTemplate">⬇ Download template</button>
             </div>
-            <div class="ptn-field"><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+            <div class="ptn-field"><input id="csvFile" type="file" accept=".xlsx,.csv"></div>
             <div id="csvReport"></div>
             <button class="ptn-btn solid" id="csvSubmit" type="button" disabled>Import products</button>
           </div>
@@ -312,6 +312,7 @@
 </dialog>
 
 <script src="js/supabaseClient.js"></script>
+<script src="js/vp-xlsx.js"></script>
 <script src="js/partner-dashboard.js"></script>
 
     <script src="js/navbar.js?v=32"></script>

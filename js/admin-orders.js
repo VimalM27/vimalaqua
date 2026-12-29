@@ -61,7 +61,7 @@
       '<div><label for="fs">Order status</label><select id="fs" data-f="status">' + sOpts + '</select></div>' +
       '<div><label for="fp">Payment</label><select id="fp" data-f="pay">' + pOpts + '</select></div>' +
       '<div><label for="ft">Type</label><select id="ft" data-f="type"><option value="">All</option><option value="shipping"' + (f.type === 'shipping' ? ' selected' : '') + '>Standard shipping</option><option value="live_arrangement"' + (f.type === 'live_arrangement' ? ' selected' : '') + '>Live pets / fish</option></select></div>' +
-      '<div><button class="vo-btn alt" data-act="clear">Clear</button></div><div><button class="vo-btn alt" data-act="csv">Export CSV</button></div></div>';
+      '<div><button class="vo-btn alt" data-act="clear">Clear</button></div><div><button class="vo-btn alt" data-act="xlsx">Export Excel</button></div></div>';
     h += '<p class="vo-note" role="status" style="margin:0 0 10px">Showing ' + rows.length + ' of ' + S.orders.length + ' orders</p>';
     if (!rows.length) return h + '<div class="vo-empty">No orders match.</div>';
     return h + '<div class="vo-card"><div class="vo-table-wrap"><table class="vo-table"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th class="r">Total</th><th>Order status</th><th>Payment</th><th>Type</th></tr></thead><tbody>' +
@@ -136,10 +136,8 @@
     V.toast(ok); await load(true); return true;
   }
 
-  function csv() {
-    var rows = filtered(), head = ['order_no', 'date', 'customer', 'phone', 'email', 'type', 'order_status', 'payment_status', 'payment_method', 'total', 'tracking'];
-    var out = [head.join(',')].concat(rows.map(function (o) { return [o.order_no, o.created_at, o.customer_name, o.phone, o.email || '', o.fulfilment, o.order_status, o.payment_status, o.payment_method, o.total, o.tracking_number || ''].map(function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }));
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\n')], { type: 'text/csv' })); a.download = 'vimal-orders.csv'; a.click();
+  function exportOrders() {
+    VPX.download('vimal-orders', filtered().map(function (o) { return { 'Order': o.order_no, 'Date': o.created_at, 'Customer': o.customer_name, 'Phone': o.phone, 'Email': o.email || '', 'Type': o.fulfilment, 'Order status': o.order_status, 'Payment status': o.payment_status, 'Method': o.payment_method, 'Total': Number(o.total || 0), 'Tracking': o.tracking_number || '' }; }));
   }
 
   document.addEventListener('click', async function (e) {
@@ -149,7 +147,7 @@
     else if (act === 'open') openDrawer(id);
     else if (act === 'close') closeDrawer();
     else if (act === 'clear') { S.f = { q: '', status: '', pay: '', type: '' }; render(); }
-    else if (act === 'csv') csv();
+    else if (act === 'xlsx') exportOrders();
     else if (act === 'rq') { S.rq = b.getAttribute('data-v'); render(); }
     else if (act === 'gotoreq') { closeDrawer(); S.tab = 'requests'; render(); }
     else if (act === 'verify') {

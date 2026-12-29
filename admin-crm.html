@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CRM | Vimal Pets &amp; Toys Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f4ee;color:#1c2b26;font-size:14px}
+header{background:#1f4d40;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}header a{color:#fff}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+button,.btn{border:1px solid #2f6f5e;background:#fff;color:#1f4d40;border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+button.on,button.solid{background:#2f6f5e;color:#fff}button.danger{border-color:#b3261e;color:#b3261e}
+input,select,textarea{width:100%;padding:9px;border:1px solid #cfccc0;border-radius:8px;font:inherit;background:#fff;color:inherit}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar input{max-width:260px}.bar select{max-width:180px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e5e2d8;border-radius:12px;padding:14px}.card b{display:block;font-size:24px}
+.chart{margin-top:12px}.row{display:grid;grid-template-columns:110px 1fr 90px;gap:8px;align-items:center;margin:6px 0}
+.row i{display:block;height:12px;background:#e0952f;border-radius:6px}
+.wrap{overflow-x:auto;background:#fff;border:1px solid #e5e2d8;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;vertical-align:top}
+th{cursor:pointer;user-select:none;background:#f0eee6}td .act{display:flex;gap:6px;flex-wrap:wrap}td button{padding:4px 9px;font-size:12px}
+.msg{padding:10px 14px;border-radius:8px;margin:8px 0;background:#e8f3ee}.msg.bad{background:#fdecec;color:#8a1f1f}.msg.warn{background:#fdf1dc}
+dialog{border:0;border-radius:14px;width:min(520px,94vw);padding:18px}dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block;font-weight:600;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<header><h1>📇 CRM</h1><a href="admin-dashboard.html">Dashboard</a><a href="admin-orders.html">Orders</a><span id="who"></span><button id="logout">Log out</button></header>
+<main>
+  <div id="alerts" role="status" aria-live="polite"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="view"><div class="msg">Checking administrator access…</div></section>
+</main>
+<dialog id="dlg"><form id="form" novalidate></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/vp-xlsx.js"></script>
+<script src="js/admin-crm.js"></script>
+</body>
+</html>
