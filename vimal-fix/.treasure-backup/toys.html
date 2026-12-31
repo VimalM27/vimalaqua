@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="js/vp-user-storage.js"></script>
+<meta charset="UTF-8"><link rel="icon" type="image/png" href="/icon.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toys | Vimal Pets &amp; Toys</title><meta name="description" content="Discover a world of imagination, creativity and fun. Explore remote control toys, cars, educational toys, building blocks, soft toys, dolls, board games and more at Vimal Pets &amp; Toys.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Toys | Vimal Pets &amp; Toys"><meta property="og:description" content="Little Moments. Big Adventures. Explore exciting toys for every kind of play."><meta property="og:type" content="website"><meta property="og:image" content="https://vimal27.in/images/about-toys.jpg">
+<link rel="canonical" href="https://vimal27.in/toys.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/vimal27-enhancements.css">
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R5NVV7FZB6');</script>
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+<link rel="stylesheet" href="css/toys-redesign.css?v=1">
+</head><body class="v27-toys-page">
+<nav class="navbar">
+<div class="mobile-menu-btn" onclick="openMenu()">
+        ☰
+    </div>
+<div class="logo">
+<a class="logo-link" href="index.html">
+<img alt="Vimal Pets &amp; Toys" class="navbar-logo" src="images/vimallogo.png?v=2"/>
+</a>
+</div>
+<a class="mobile-login" href="login.html" id="mobileLoginLink">
+        👤
+    </a>
+<div class="search-box">
+<input id="searchInput" placeholder="Search pets, foods, accessories..." type="text"/>
+<button onclick="searchWebsite()">🔍</button>
+</div>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<!-- SHOP -->
+<li class="dropdown">
+<a href="#" onclick="toggleDropdown(event,this)">Pets &amp; Accessories ▼</a>
+<div class="mega-menu">
+<div class="menu-column">
+<h4>Pets</h4>
+<a href="dogs.html">🐶 Dogs</a>
+<a href="cats.html">🐱 Cats</a>
+<a href="fish.html">🐟 Fish</a>
+</div>
+<div class="menu-column">
+<h4>Products</h4>
+<a href="marketplace.html">🛍 Marketplace</a>
+<a href="foods.html">🍖 Pet Foods</a>
+<a href="accessories.html">🎯 Accessories</a>
+<a href="aquariums.html">🐠 Aquariums</a>
+</div>
+<div class="menu-column">
+<h4>Explore</h4>
+<a href="index.html#shop-by-category">🗂 Shop By Category</a>
+<a href="index.html#best-sellers">🔥 Best Sellers</a>
+<a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+<a href="index.html#pet-care">🩺 Pet Care &amp; Grooming</a>
+<a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+<a href="care-guide.html">📚 Pet Care Guide</a>
+</div>
+</div>
+</li>
+<!-- SELLER -->
+<li class="dropdown">
+<a href="#" onclick="toggleDropdown(event,this)">Partner Login ▼</a>
+<div class="dropdown-content">
+<a href="seller-signup.html">📝 Become a Partner</a>
+<a href="seller-login.html">🔑 Partner Login</a>
+<a href="seller-dashboard.html">📊 Partner Dashboard</a>
+</div>
+</li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li>
+<a class="wishlist-link" href="wishlist.html">
+        ♡ <span id="wishlistCount">0</span>
+</a>
+</li>
+<li>
+<a class="cart-link" href="cart.html">🛒</a>
+</li>
+</ul>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+<span class="close-menu" onclick="closeMenu()">✕</span>
+<a href="index.html">🏠 Home</a>
+<a href="toys.html">🏠 Toys</a>
+<a href="fish.html">🐟 Fish</a>
+<a href="birds.html">🦜 Birds</a>
+<a href="dogs.html">🐶 Dogs</a>
+<a href="cats.html">🐱 Cats</a>
+<a href="small-pets.html">🐹 Small Pets</a>
+<a href="marketplace.html">🛍️ Marketplace</a>
+<a href="foods.html">🍖 Pet Foods</a>
+<a href="accessories.html">🛍 Accessories</a>
+<a href="aquariums.html">🐠 Aquariums</a>
+<a href="seller-signup.html">📝 Become a Partner</a>
+<a href="seller-login.html">🔑 Partner Login</a>
+<a href="index.html#shop-by-category">🗂 Shop By Category</a>
+<a href="index.html#best-sellers">🔥 Best Sellers</a>
+<a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+<a href="index.html#pet-care">🩺 Pet Care &amp; Grooming</a>
+<a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+<a href="care-guide.html">📚 Pet Care Guide</a>
+<a href="about.html">ℹ About</a>
+<a href="contact.html">📞 Contact</a>
+<a href="cart.html">🛒 Cart</a>
+</div>
+
+
+<main class="v27t">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="toys-h1"><div class="wrap"><div class="hero-card">
+ <span class="shape s1" aria-hidden="true"></span><span class="shape s2" aria-hidden="true"></span><span class="shape s3" aria-hidden="true"></span>
+ <div class="hero-copy">
+  <span class="eyebrow">Vimal27 Toys</span>
+  <h1 id="toys-h1">Little Moments. <span>Big Adventures.</span></h1>
+  <p class="lead">Discover a world of imagination, creativity and endless fun. Explore exciting toys made to bring smiles to every little adventure.</p>
+  <div class="hero-cta"><a class="btn btn-primary" href="#popular">Explore Toys</a><a class="btn btn-ghost" href="#collections">Discover Collections</a></div>
+ </div>
+ <div class="hero-art">
+  <img class="hero-photo" src="images/about-toys.jpg" id="heroPhoto" alt="Colourful wooden learning toys including a xylophone, shape sorter and stacking rings" width="800" height="800" fetchpriority="high">
+  <span class="label l1">PLAY MORE</span><span class="label l2">IMAGINE MORE</span><span class="label l3">EXPLORE MORE</span>
+ </div>
+</div></div></section>
+
+<!-- CATEGORIES -->
+<section class="cats" id="categories" aria-labelledby="cat-h"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Shop by category</span><h2 id="cat-h">Find Their Next Favourite</h2><p>Explore exciting collections for every kind of play.</p></div>
+ <div class="cat-grid">
+<a class="cat-card reveal" style="--bg:#EAF8FF" href="rc.html"><div class="cat-img"><img src="images/toys-art/rc.svg" data-cat="rc" alt="Remote Control Toys" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Remote Control Toys</div></a>
+<a class="cat-card reveal" style="--bg:#FFF1B8" href="cars.html"><div class="cat-img"><img src="images/toys-art/cars.svg" data-cat="cars" alt="Cars &amp; Vehicles" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Cars &amp; Vehicles</div></a>
+<a class="cat-card reveal" style="--bg:#E8F8EF" href="educational.html"><div class="cat-img"><img src="images/toys-art/educational.svg" data-cat="educational" alt="Educational Toys" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Educational Toys</div></a>
+<a class="cat-card reveal" style="--bg:#FFF8EA" href="building.html"><div class="cat-img"><img src="images/toys-art/building.svg" data-cat="building" alt="Building Blocks" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Building Blocks</div></a>
+<a class="cat-card reveal" style="--bg:#FFE8EF" href="soft-toys.html"><div class="cat-img"><img src="images/toys-art/soft-toys.svg" data-cat="soft-toys" alt="Soft Toys" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Soft Toys</div></a>
+<a class="cat-card reveal" style="--bg:#F0EDFF" href="dolls.html"><div class="cat-img"><img src="images/toys-art/dolls.svg" data-cat="dolls" alt="Dolls &amp; Playsets" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Dolls &amp; Playsets</div></a>
+<a class="cat-card reveal" style="--bg:#E8F8EF" href="scooters.html"><div class="cat-img"><img src="images/toys-art/scooters.svg" data-cat="scooters" alt="Outdoor Toys" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Outdoor Toys</div></a>
+<a class="cat-card reveal" style="--bg:#EAF8FF" href="robotics.html"><div class="cat-img"><img src="images/toys-art/robotics.svg" data-cat="robotics" alt="Electronic &amp; Robotics" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Electronic &amp; Robotics</div></a>
+<a class="cat-card reveal" style="--bg:#FFF8EA" href="rattles.html"><div class="cat-img"><img src="images/toys-art/rattles.svg" data-cat="rattles" alt="Baby Toys" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Baby Toys</div></a>
+<a class="cat-card reveal" style="--bg:#F0EDFF" href="board-games.html"><div class="cat-img"><img src="images/toys-art/board-games.svg" data-cat="board-games" alt="Board Games" loading="lazy" decoding="async" width="300" height="300"></div><div class="cat-name">Board Games</div></a>
+ </div>
+ <div class="cat-more reveal"><a class="btn btn-ghost" href="#all-collections">Browse every collection</a></div>
+</div></section>
+
+<!-- FEATURED COLLECTIONS -->
+<section class="collections" id="collections" aria-labelledby="col-h"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Featured collections</span><h2 id="col-h">Made for Every Kind of Imagination</h2></div>
+ <div class="col-grid">
+<a class="col-card reveal" href="rc.html"><div class="col-bg" data-col="speed" style="background:center/230% no-repeat url(images/about-toys.jpg) 85% 20%"></div><div class="col-body"><span class="col-tag">Collection</span><h3>Speed &amp; Adventure</h3><p>Toy cars and remote-control toys built for fast-paced fun.</p><span class="btn btn-white btn-sm">Explore Collection →</span></div></a>
+<a class="col-card reveal" href="educational.html"><div class="col-bg" data-col="learn" style="background:center/230% no-repeat url(images/about-toys.jpg) 10% 85%"></div><div class="col-body"><span class="col-tag">Collection</span><h3>Learn Through Play</h3><p>Educational toys that turn curiosity into discovery.</p><span class="btn btn-white btn-sm">Explore Collection →</span></div></a>
+<a class="col-card reveal" href="soft-toys.html"><div class="col-bg" data-col="cuddle" style="background:center/230% no-repeat url(images/about-toys.jpg) 55% 90%"></div><div class="col-body"><span class="col-tag">Collection</span><h3>Cuddle &amp; Smile</h3><p>Soft toys for comfort, cuddles and cosy playtime.</p><span class="btn btn-white btn-sm">Explore Collection →</span></div></a>
+<a class="col-card reveal" href="building.html"><div class="col-bg" data-col="build" style="background:center/230% no-repeat url(images/about-toys.jpg) 15% 10%"></div><div class="col-body"><span class="col-tag">Collection</span><h3>Build Your World</h3><p>Building and construction toys for little creators.</p><span class="btn btn-white btn-sm">Explore Collection →</span></div></a>
+ </div>
+</div></section>
+
+<!-- POPULAR PICKS (real products only; hidden if none) -->
+<section class="picks" id="popular" aria-labelledby="pop-h"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Handpicked</span><h2 id="pop-h">Popular Picks</h2><p>Discover toys everyone is talking about.</p></div>
+ <div class="prod-grid" id="popular-grid"></div>
+</div></section>
+
+<!-- PROMO -->
+<section class="promo"><div class="wrap"><div class="promo-card reveal">
+ <div class="promo-copy"><span class="eyebrow" style="color:#D4AF37">Vimal27 Toys</span><h2>Make Every Playtime <em>Extraordinary</em></h2><p>From exciting adventures to creative discoveries, find something special for every moment.</p><a class="btn btn-gold" href="#categories">Explore All Toys</a></div>
+ <div class="promo-img" role="img" aria-label="Colourful toys"></div>
+</div></div></section>
+
+<!-- NEW ARRIVALS (only products with a real created date; hidden if none) -->
+<section class="arrivals" id="arrivals" aria-labelledby="new-h"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Just in</span><h2 id="new-h">Fresh Finds for Little Explorers</h2></div>
+ <div class="car-wrap"><button type="button" class="car-btn prev" aria-label="Previous">‹</button><div class="carousel" id="arrivals-track"></div><button type="button" class="car-btn next" aria-label="Next">›</button></div>
+</div></section>
+
+<!-- WHY -->
+<section class="why" aria-labelledby="why-h"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Our promise</span><h2 id="why-h">Why Choose Vimal27?</h2></div>
+ <div class="why-grid"><div class="why-card reveal" style="--bg:#EAF8FF"><div class="why-ic"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div><h3>Carefully Selected Products</h3><p>Toys chosen with play, creativity and everyday fun in mind.</p></div><div class="why-card reveal" style="--bg:#FFF8EA"><div class="why-ic"><i class="fa-solid fa-medal" aria-hidden="true"></i></div><h3>Quality-Focused Shopping</h3><p>We focus on products that feel good to give and good to play with.</p></div><div class="why-card reveal" style="--bg:#E8F8EF"><div class="why-ic"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></div><h3>Convenient Shopping Experience</h3><p>Browse, save favourites and check out easily on any device.</p></div><div class="why-card reveal" style="--bg:#F0EDFF"><div class="why-ic"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><h3>Customer Assistance</h3><p>Questions? Reach us on WhatsApp, phone or email anytime.</p></div></div>
+</div></section>
+
+<!-- LIFESTYLE -->
+<section class="life" id="life" aria-labelledby="life-h" hidden><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Playtime</span><h2 id="life-h">Where Imagination Comes to Life</h2></div>
+ <div class="life-grid" id="life-grid"></div>
+</div></section>
+
+<!-- ALL COLLECTIONS (every existing toy sub-category page) -->
+<section class="dir" id="all-collections" aria-labelledby="dir-h"><div class="wrap">
+ <div class="sec-head reveal"><h2 id="dir-h">All Toy Collections</h2><p>Browse every collection and find exactly what you need.</p></div>
+<details><summary>Kids Toys</summary><div class="chips"><a href="action-figures.html">Action Figures</a><a href="board-games.html">Board Games</a><a href="building.html">Building Blocks</a><a href="cars.html">Cars & Vehicles</a><a href="construction.html">Construction Toys</a><a href="doctor-sets.html">Doctor Sets</a><a href="dolls.html">Dolls & Dollhouses</a><a href="playsets.html">Playsets</a><a href="pretend-play.html">Pretend Play</a><a href="puzzles.html">Puzzles</a></div></details>
+<details><summary>Baby & Toddler</summary><div class="chips"><a href="bath-toys.html">Bath Toys</a><a href="musical-baby.html">Musical Toys</a><a href="push-pull.html">Push & Pull Toys</a><a href="rattles.html">Rattles</a><a href="shape-sorters.html">Shape Sorters</a><a href="soft-toys.html">Soft Toys</a><a href="stacking.html">Stacking Toys</a><a href="teethers.html">Teethers</a></div></details>
+<details><summary>Art & Creativity</summary><div class="chips"><a href="art-sets.html">Art Sets</a><a href="clay.html">Clay & Modelling</a><a href="craft.html">Craft Kits</a><a href="drawing.html">Drawing Kits</a><a href="musical.html">Musical Instruments</a><a href="sewing.html">Sewing & DIY Kits</a></div></details>
+<details><summary>Educational & STEM</summary><div class="chips"><a href="coding.html">Coding Toys</a><a href="educational.html">Educational Toys</a><a href="experiments.html">Experiment Kits</a><a href="learning.html">Learning Toys</a><a href="montessori.html">Montessori Toys</a><a href="robotics.html">Robotics Kits</a><a href="science.html">Science Kits</a><a href="stem.html">STEM Toys</a></div></details>
+<details><summary>Outdoor & Sports</summary><div class="chips"><a href="badminton.html">Badminton</a><a href="balls.html">Balls</a><a href="basketball.html">Basketball</a><a href="cricket.html">Cricket</a><a href="football.html">Football</a><a href="frisbee.html">Frisbee</a><a href="scooters.html">Scooters</a><a href="water-toys.html">Water Toys</a></div></details>
+<details><summary>Teens</summary><div class="chips"><a href="3d-puzzles.html">3D Puzzles</a><a href="card-games.html">Card Games</a><a href="collectibles.html">Collectibles</a><a href="drones.html">Drones</a><a href="gaming.html">Gaming Accessories</a><a href="model-kits.html">Model Kits</a><a href="rc.html">RC Cars & Vehicles</a><a href="strategy.html">Strategy Games</a></div></details>
+<details><summary>Adults & Hobbies</summary><div class="chips"><a href="adult-board-games.html">Premium Board Games</a><a href="brain-teasers.html">Brain Teasers</a><a href="diecast.html">Die-cast Models</a><a href="diy.html">DIY Kits</a><a href="mechanical-puzzles.html">Mechanical Puzzles</a><a href="miniatures.html">Miniatures</a><a href="model-building.html">Model Building</a><a href="painting.html">Painting Kits</a></div></details>
+<details><summary>Seniors</summary><div class="chips"><a href="carrom.html">Carrom</a><a href="checkers.html">Checkers</a><a href="chess.html">Chess</a><a href="creative-hobbies.html">Creative Hobby Kits</a><a href="indoor-games.html">Indoor Games</a><a href="large-puzzles.html">Large-Piece Puzzles</a><a href="memory-games.html">Memory Games</a></div></details>
+<details><summary>Family & Group Games</summary><div class="chips"><a href="classic-games.html">Classic Games</a><a href="family-games.html">Family Games</a><a href="group-games.html">Group Games</a><a href="party-games.html">Party Games</a><a href="trivia.html">Trivia Games</a></div></details>
+<details><summary>Unique & Trending</summary><div class="chips"><a href="fidget.html">Fidget Toys</a><a href="interactive.html">Interactive Toys</a><a href="mystery.html">Mystery Toys</a><a href="novelty.html">Novelty Toys</a><a href="sensory.html">Sensory Toys</a><a href="smart-toys.html">Smart Toys</a></div></details>
+<details><summary>Pet Toys</summary><div class="chips"><a href="bird-toys.html">Bird Toys</a><a href="cat-toys.html">Cat Toys</a><a href="chew-toys.html">Chew Toys</a><a href="dog-toys.html">Dog Toys</a><a href="interactive-pet.html">Interactive Pet Toys</a><a href="pet-plush.html">Pet Plush Toys</a><a href="scratchers.html">Scratchers</a><a href="small-pet-toys.html">Small Pet Toys</a></div></details>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="final"><div class="wrap"><div class="final-card reveal"><h2>Ready for the Next Adventure?</h2><p>Explore our collection and discover something wonderful.</p><a class="btn btn-gold" href="#categories">Explore Toys</a></div></div></section>
+
+</main>
+
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-brand">
+<img alt="Vimal Pets &amp; Toys" class="footer-brand-img" src="images/vimallogo.png?v=2"/>
+<span class="footer-brand-text">Farms</span>
+</div>
+<p>Your Trusted Pet Store &amp; Aquarium Destination</p>
+<div class="footer-contact">
+<p>📞 +91 78 4545 2727</p>
+<p>📧 vimal@vimal27.in</p>
+<p>📍 Coimbatore, Tamil Nadu, India</p>
+</div>
+<div class="social-contact">
+<a class="contact-link whatsapp" href="https://wa.me/917845452727" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="contact-link telegram" href="https://t.me/yourtelegramusername" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+<a class="contact-link instagram" href="https://www.instagram.com/vimalm27_official/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+<a class="contact-link youtube" href="https://www.youtube.com/@VimalM27" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+</div>
+<hr/>
+<p class="copyright">© 2026 Vimal Pets &amp; Toys. All Rights Reserved.</p>
+</div>
+</footer>
+
+<script src="js/navbar.js"></script><script src="js/script.js"></script><script src="js/protect.js"></script><script src="js/vimal27-enhancements.js"></script>
+<script src="js/toys-defaults.js"></script><script src="js/products-data.js"></script><script src="js/product-meta.js"></script><script src="js/toys-redesign.js"></script>
+<script src="js/vp-search.js?v=1"></script>
+</body></html>

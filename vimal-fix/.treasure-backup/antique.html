@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/vp-user-storage.js"></script>
+<link rel="icon" type="image/png" href="/icon.png">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R5NVV7FZB6');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antique Collection - Vimal Pets & Toys</title>
+    <meta name="description" content="Explore antique-style decor, collectibles and timeless pieces at Vimal Pets & Toys. Contact us to confirm availability, condition and price.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/vimal27-enhancements.css">
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+<link rel="stylesheet" href="css/vpw-catalog.css?v=1">
+</head>
+<body>
+<nav class="navbar">
+    <div class="mobile-menu-btn" onclick="openMenu()">
+        ☰
+    </div>
+
+    <div class="logo">
+    <a href="index.html" class="logo-link">
+        <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="navbar-logo">
+    </a>
+</div>
+
+    <a href="login.html" class="mobile-login" id="mobileLoginLink">
+        👤
+    </a>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search pets, foods, accessories...">
+
+        <button onclick="searchWebsite()">🔍</button>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <!-- SHOP -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Pets & Accessories ▼</a>
+
+            <div class="mega-menu">
+
+                <div class="menu-column">
+                    <h4>Pets</h4>
+
+                    <a href="dogs.html">🐶 Dogs</a>
+                    <a href="cats.html">🐱 Cats</a>
+                    <a href="fish.html">🐟 Fish</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Products</h4>
+
+                    <a href="marketplace.html">🛍 Marketplace</a>
+                    <a href="foods.html">🍖 Pet Foods</a>
+                    <a href="accessories.html">🎯 Accessories</a>
+                    <a href="aquariums.html">🐠 Aquariums</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Explore</h4>
+
+                    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+                    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+                    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+                    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+                    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+                    <a href="care-guide.html">📚 Pet Care Guide</a>
+                </div>
+
+            </div>
+        </li>
+
+        <!-- SELLER -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Partner Login ▼</a>
+
+            <div class="dropdown-content">
+                <a href="seller-signup.html">📝 Become a Partner</a>
+                <a href="seller-login.html">🔑 Partner Login</a>
+                <a href="seller-dashboard.html">📊 Partner Dashboard</a>
+            </div>
+        </li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+    <a href="wishlist.html" class="wishlist-link">
+        ♡ <span id="wishlistCount">0</span>
+    </a>
+</li>
+        <li>
+            <a href="cart.html" class="cart-link">🛒</a>
+        </li>
+
+    </ul>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu">
+
+    <span class="close-menu" onclick="closeMenu()">✕</span>
+
+    <a href="index.html">🏠 Home</a>
+    <a href="toys.html">🏠 Toys</a>
+    <a href="fish.html">🐟 Fish</a>
+    <a href="birds.html">🦜 Birds</a>
+    <a href="dogs.html">🐶 Dogs</a>
+    <a href="cats.html">🐱 Cats</a>
+    <a href="small-pets.html">🐹 Small Pets</a>
+    <a href="marketplace.html">🛍️ Marketplace</a>
+    <a href="foods.html">🍖 Pet Foods</a>
+    <a href="accessories.html">🛍 Accessories</a>
+    <a href="aquariums.html">🐠 Aquariums</a>
+    <a href="seller-signup.html">📝 Become a Partner</a>
+    <a href="seller-login.html">🔑 Partner Login</a>
+    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+    <a href="care-guide.html">📚 Pet Care Guide</a>
+    <a href="about.html">ℹ About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+
+</div>
+<section class="fish-section">
+
+    <h1>Antique Collection</h1>
+
+    <p class="subtitle">
+        Vintage-inspired decor, traditional accents and collectible treasures. Contact us to confirm availability, condition and price for any piece.
+    </p>
+
+    <section class="products">
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-vintage-brass-decor.svg" alt="Vintage Brass Decor">
+            <h2>Vintage Brass Decor</h2>
+            <p class="description">Classic metallic accents to bring warmth and character to a shelf, console or display cabinet.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-classic-collectible-keepsake.svg" alt="Classic Collectible Keepsake">
+            <h2>Classic Collectible Keepsake</h2>
+            <p class="description">A conversation-starting display piece for collectors and people who appreciate timeless objects.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-traditional-decorative-piece.svg" alt="Traditional Decorative Piece">
+            <h2>Traditional Decorative Piece</h2>
+            <p class="description">A heritage-inspired accent for festive displays, thoughtful gifting or a traditional home interior.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-vintage-storage-box.svg" alt="Vintage Storage Box">
+            <h2>Vintage Storage Box</h2>
+            <p class="description">A characterful storage accent for keepsakes, small collections or home styling.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-ornamental-display-accent.svg" alt="Ornamental Display Accent">
+            <h2>Ornamental Display Accent</h2>
+            <p class="description">A decorative finishing touch for a reading nook, entryway or curated display.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/toys-art/antique-heritage-inspired-collectible.svg" alt="Heritage-Inspired Collectible">
+            <h2>Heritage-Inspired Collectible</h2>
+            <p class="description">A timeless-looking piece for a personal collection or a distinctive gift.</p>
+            <p class="price">Price on request</p>
+            <button type="button">Contact for Price</button>
+        </div>
+
+    </section>
+
+    <p class="subtitle" style="margin-top:24px;font-size:14px;opacity:.85">
+        These are sample listings with stand-in pictures. Message us on WhatsApp for real photos, age, material and price before you buy.
+    </p>
+    <div class="cart-container">
+        <a href="cart.html" class="cart-btn">
+            🛒 View Cart
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="footer-brand-img">
+            <span class="footer-brand-text">Farms</span>
+        </div>
+        <p>Your Trusted Pet Store & Aquarium Destination</p>
+        <div class="footer-contact">
+            <p>📞 +91 78 4545 2727</p>
+            <p>📧 vimal@vimal27.in</p>
+            <p>📍 Coimbatore, Tamil Nadu, India</p>
+        </div>
+        <div class="social-contact">
+            <a href="https://wa.me/917845452727" target="_blank" class="contact-link whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://t.me/yourtelegramusername" target="_blank" class="contact-link telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://www.instagram.com/vimalm27_official/" target="_blank" class="contact-link instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@VimalM27" target="_blank" class="contact-link youtube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <hr>
+        <p class="copyright">© 2026 Vimal Pets & Toys. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/product-link.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/protect.js"></script>
+<script src="js/wishlist.js"></script>
+    <script src="js/vimal27-enhancements.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/product-meta.js"></script>
+<script src="js/vpw-catalog.js"></script>
+<script src="js/vp-search.js?v=1"></script>
+</body>
+</html>

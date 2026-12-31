@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/vp-user-storage.js"></script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R5NVV7FZB6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist | Vimal Pets &amp; Toys</title>
+    <meta name="description" content="❤️ My Wishlist at Vimal Pets &amp; Toys. Items you've saved for later">
+    <meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/navbar-auth.css">
+<link rel="stylesheet" href="css/shop.css">
+<style>
+  /* Scoped fix: site's body is a flexbox, so top-level sections need to be
+     forced to full width or they sit side-by-side instead of stacking
+     (same issue patched on marketplace.html) */
+  body {
+      align-items: flex-start;
+      flex-wrap: wrap;
+  }
+  body > nav.navbar,
+  body > .wishlist-wrap,
+  body > footer.footer {
+      flex: 1 1 100%;
+      width: 100%;
+  }
+
+  .wishlist-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+  }
+  .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+  }
+  .wishlist-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+  }
+  .wishlist-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+  }
+  .wishlist-card .info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+  }
+  .wishlist-card h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #0c447c;
+  }
+  .wishlist-card .price {
+      font-weight: bold;
+      color: #222;
+  }
+  .wishlist-card .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+  }
+  .wishlist-card .card-actions button {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+  }
+  .btn-add {
+      background: #0c447c;
+      color: #fff;
+  }
+  .btn-remove {
+      background: #f4f4f4;
+      color: #b33;
+      border: 1px solid #e2b7b7 !important;
+  }
+  .empty-wishlist {
+      text-align: center;
+      color: #9aa8b8;
+      padding: 60px 20px;
+  }
+  .empty-wishlist a {
+      color: #0c447c;
+      font-weight: bold;
+      text-decoration: underline;
+  }
+</style>
+
+    <link rel="stylesheet" href="css/vimal27-enhancements.css">
+    <link rel="stylesheet" href="css/vimal-shop-pages-layout.css?v=1">
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="mobile-menu-btn" onclick="openMenu()">
+        ☰
+    </div>
+
+    <div class="logo">
+    <a href="index.html" class="logo-link">
+        <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="navbar-logo">
+    </a>
+</div>
+
+    <a href="login.html" class="mobile-login" id="mobileLoginLink">
+        👤
+    </a>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search pets, foods, accessories...">
+
+        <button onclick="searchWebsite()">🔍</button>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <!-- SHOP -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Pets & Accessories ▼</a>
+
+            <div class="mega-menu">
+
+                <div class="menu-column">
+                    <h4>Pets</h4>
+
+                    <a href="dogs.html">🐶 Dogs</a>
+                    <a href="cats.html">🐱 Cats</a>
+                    <a href="fish.html">🐟 Fish</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Products</h4>
+
+                    <a href="marketplace.html">🛍 Marketplace</a>
+                    <a href="foods.html">🍖 Pet Foods</a>
+                    <a href="accessories.html">🎯 Accessories</a>
+                    <a href="aquariums.html">🐠 Aquariums</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Explore</h4>
+
+                    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+                    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+                    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+                    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+                    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+                    <a href="care-guide.html">📚 Pet Care Guide</a>
+                </div>
+
+            </div>
+        </li>
+
+        <!-- SELLER -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Partner Login ▼</a>
+
+            <div class="dropdown-content">
+                <a href="seller-signup.html">📝 Become a Partner</a>
+                <a href="seller-login.html">🔑 Partner Login</a>
+                <a href="seller-dashboard.html">📊 Partner Dashboard</a>
+            </div>
+        </li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+    <a href="wishlist.html" class="wishlist-link">
+        ♡ <span id="wishlistCount">0</span>
+    </a>
+</li>
+        <li>
+            <a href="cart.html" class="cart-link">🛒</a>
+        </li>
+
+    </ul>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu">
+
+    <span class="close-menu" onclick="closeMenu()">✕</span>
+
+    <a href="index.html">🏠 Home</a>
+    <a href="toys.html">🏠 Toys</a>
+    <a href="fish.html">🐟 Fish</a>
+    <a href="birds.html">🦜 Birds</a>
+    <a href="dogs.html">🐶 Dogs</a>
+    <a href="cats.html">🐱 Cats</a>
+    <a href="small-pets.html">🐹 Small Pets</a>
+    <a href="marketplace.html">🛍️ Marketplace</a>
+    <a href="foods.html">🍖 Pet Foods</a>
+    <a href="accessories.html">🛍 Accessories</a>
+    <a href="aquariums.html">🐠 Aquariums</a>
+    <a href="seller-signup.html">📝 Become a Partner</a>
+    <a href="seller-login.html">🔑 Partner Login</a>
+    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+    <a href="care-guide.html">📚 Pet Care Guide</a>
+    <a href="about.html">ℹ About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+
+</div>
+
+<div class="wishlist-wrap">
+    <div class="page-title">
+        <h1>❤️ My Wishlist</h1>
+        <p>Items you've saved for later</p>
+    </div>
+
+    <div class="wishlist-grid" id="wishlistGrid"></div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="footer-brand-img">
+        </div>
+        <p>Your Trusted Pet Store & Aquarium Destination</p>
+        <div class="footer-contact">
+            <p>📞 +91 78 4545 2727</p>
+            <p>📧 vimal@vimal27.in</p>
+            <p>📍 Coimbatore, Tamil Nadu, India</p>
+        </div>
+        <hr>
+        <p class="copyright">© 2026 Vimal Pets & Toys. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+function openMenu() {
+    document.getElementById("mobileMenu").style.left = "0";
+}
+function closeMenu() {
+    document.getElementById("mobileMenu").style.left = "-280px";
+}
+function searchWebsite() {
+    let search = document.getElementById("searchInput").value.toLowerCase().trim();
+    if (search === "dog" || search === "dogs") window.location.href = "dogs.html";
+    else if (search === "cat" || search === "cats") window.location.href = "cats.html";
+    else if (search === "bird" || search === "birds") window.location.href = "birds.html";
+    else if (search === "fish") window.location.href = "fish.html";
+    else if (search === "small pet" || search === "rabbit" || search === "hamster") window.location.href = "small-pets.html";
+    else if (search === "food" || search === "pet food") window.location.href = "foods.html";
+    else if (search === "accessories") window.location.href = "accessories.html";
+    else if (search === "aquarium" || search === "tank") window.location.href = "aquariums.html";
+    else alert("No matching product found.");
+}
+document.getElementById("searchInput").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") searchWebsite();
+});
+
+const WISHLIST_KEY = 'vimalWishlist';
+
+function getWishlist() {
+    let list = JSON.parse(localStorage.getItem(WISHLIST_KEY)) || [];
+    list = list.map(item => typeof item === 'string' ? { name: item, price: null, image: '' } : item);
+    return list;
+}
+
+function saveWishlist(list) {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
+    const countEl = document.getElementById('wishlistCount');
+    if (countEl) countEl.textContent = list.length;
+}
+
+function removeFromWishlist(name) {
+    const list = getWishlist().filter(item => item.name !== name);
+    saveWishlist(list);
+    renderWishlist();
+}
+
+function escapeHtml(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+}
+function safeImg(u) {
+    u = String(u || "");
+    return /^(https?:\/\/|\/|images\/|[\w.-]+\.(png|jpe?g|webp|gif|svg)$)/i.test(u) ? u : "images/placeholder.png";
+}
+
+function renderWishlist() {
+    const grid = document.getElementById('wishlistGrid');
+    const list = getWishlist();
+
+    if (list.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-wishlist" style="grid-column:1/-1;">
+                Your wishlist is empty. <a href="marketplace.html">Browse products →</a>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(item => `
+        <div class="wishlist-card">
+            <img src="${escapeHtml(safeImg(item.image))}" alt="${escapeHtml(item.name)}"
+                 onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', '<div style=\'height:180px;display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#aaa;font-size:40px;\'>🐾</div>');">
+            <div class="info">
+                <h4>${escapeHtml(item.name)}</h4>
+                <div class="price">${item.price ? '₹' + Number(item.price).toFixed(2) : ''}</div>
+                <div class="card-actions">
+                    <button class="btn-add" data-act="add" data-name="${escapeHtml(item.name)}">Add to Cart</button>
+                    <button class="btn-remove" data-act="remove" data-name="${escapeHtml(item.name)}">Remove</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+document.getElementById('wishlistGrid').addEventListener('click', function (e) {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const name = b.getAttribute('data-name');
+    if (b.getAttribute('data-act') === 'remove') { removeFromWishlist(name); return; }
+    const item = getWishlist().find(i => i.name === name);
+    if (item && typeof addToCart === 'function') addToCart(item.name, Number(item.price) || 0, item.image || '');
+});
+
+renderWishlist();
+</script>
+
+<script src="js/navbar.js"></script>
+<script src="js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/counter-script.js"></script>
+<script src="js/protect.js"></script>
+    <script src="js/vimal27-enhancements.js"></script>
+<script src="js/vp-search.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Static configuration. Dynamic routes come from container labels written by the deployment worker.
+entryPoints:
+  web:
+    address: ":80"
+  # HTTPS-ready: uncomment together with the certificatesResolvers block (see documentation/PRODUCTION.md)
+  # websecure:
+  #   address: ":443"
+providers:
+  docker:
+    endpoint: "tcp://docker-proxy-traefik:2375"   # read-only socket proxy, never the raw socket
+    exposedByDefault: false
+    watch: true
+api:
+  dashboard: true
+  insecure: true        # dashboard on 127.0.0.1:8081 only (see docker-compose.yml). Disable for servers.
+ping: {}
+log:
+  level: INFO
+accessLog:
+  bufferingSize: 100
+# certificatesResolvers:
+#   letsencrypt:
+#     acme:
+#       email: you@example.com
+#       storage: /letsencrypt/acme.json
+#       httpChallenge:
+#         entryPoint: web

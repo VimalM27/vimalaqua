@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/vp-user-storage.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R5NVV7FZB6');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vimal Pets & Toys | Buy Pets, Pet Food & Accessories Online</title>
+    <link rel="icon" type="image/png" href="/icon.png">
+
+    <meta name="description"
+    content="Vimal Pets & Toys is your trusted online pet store for dogs, cats, birds, fish and small pets. Shop pet food, aquariums, accessories and more with quality products and trusted sellers.">
+
+    <meta name="keywords"
+    content="Vimal Pets & Toys, pet shop, buy pets online, dogs, cats, birds, fish, aquarium, pet food, pet accessories, online pet store India">
+
+    <meta name="author" content="Vimal Pets & Toys">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://vimal27.in/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vimal Pets & Toys | Buy Pets, Pet Food & Accessories Online">
+    <meta property="og:description" content="Healthy pets, premium pet food, aquariums and accessories from Vimal Pets & Toys.">
+    <meta property="og:image" content="https://vimal27.in/images/home.png">
+    <meta property="og:url" content="https://vimal27.in/">
+    <meta property="og:site_name" content="Vimal Pets & Toys">
+
+    <!-- External libraries/fonts first -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/navbar.css?v=2">
+<link rel="stylesheet" href="css/navbar-auth.css">
+<link rel="stylesheet" href="css/extra-sections.css">
+<link rel="stylesheet" href="css/vimal-home-app-popup.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=3">
+
+    <!-- Page-specific inline overrides load after everything -->
+    <style>
+    #heroTagline{
+        opacity:1 !important;
+        color:#1e293b !important;
+        background:transparent !important;
+        text-decoration:none !important;
+        filter:none !important;
+        text-shadow:none !important;
+        mix-blend-mode:normal !important;
+        -webkit-mask-image:none !important;
+        mask-image:none !important;
+        -webkit-text-fill-color:#1e293b !important;
+    }
+    .hero{
+        -webkit-mask-image:none !important;
+        mask-image:none !important;
+    }
+    
+
+    /* Mobile hero image: desktop remains unchanged */
+    .hero-mobile-image {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        /* MOBILE: completely replace the desktop hero with the portrait image.
+           The image keeps its portrait ratio instead of being squeezed into the
+           desktop-height hero box. */
+        .hero {
+            position: relative !important;
+            height: 700px !important;
+            min-height: 700px !important;
+            overflow: hidden !important;
+        }
+
+        .hero-desktop-image {
+            display: none !important;
+        }
+
+        .hero-mobile-image {
+            display: block !important;
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center center !important;
+            z-index: 0 !important;
+        }
+
+        .hero .overlay {
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 1 !important;
+        }
+
+        .hero .hero-content {
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 2 !important;
+        }
+    }
+
+
+/* ===== MOBILE HERO: KEEP DESKTOP TEXT, MOVE IT INTO VIEW ===== */
+@media screen and (max-width: 768px) {
+  .hero {
+    position: relative !important;
+    height: 700px !important;
+    min-height: 700px !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+  }
+
+  /* Only the mobile picture is visible */
+  .hero-desktop-image {
+    display: none !important;
+  }
+
+  .hero-mobile-image {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    z-index: 0 !important;
+  }
+
+  .hero .overlay {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  /* IMPORTANT: reset desktop positioning that was pushing text off-screen */
+  .hero .hero-content {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 35px 16px 25px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    translate: none !important;
+    z-index: 50 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .hero .hero-content h1,
+  .hero .hero-content p,
+  .hero .hero-content .shop-btn,
+  .hero .hero-content .social-contact {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    translate: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 51 !important;
+  }
+
+  .hero .hero-content h1 {
+    display: block !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 0 auto 12px !important;
+    padding: 0 !important;
+    font-size: 31px !important;
+    line-height: 1.15 !important;
+    color: #08244d !important;
+    text-shadow: 0 2px 8px rgba(255,255,255,.95) !important;
+  }
+
+  .hero .hero-content h1 .accent {
+    display: block !important;
+    color: #079ac2 !important;
+  }
+
+  .hero .hero-content p#heroTagline {
+    display: block !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 0 auto 18px !important;
+    padding: 0 !important;
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+    text-shadow: 0 1px 5px rgba(255,255,255,.98) !important;
+  }
+
+  .hero .hero-content .shop-btn {
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 4px auto 16px !important;
+  }
+
+  .hero .hero-content .social-contact {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin: 0 auto !important;
+  }
+
+  .hero .hero-content .social-contact .contact-link {
+    position: relative !important;
+    z-index: 52 !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero {
+    height: 680px !important;
+    min-height: 680px !important;
+  }
+
+  .hero-mobile-image {
+    height: 680px !important;
+  }
+
+  .hero .hero-content {
+    height: 680px !important;
+    padding: 28px 12px 20px !important;
+  }
+
+  .hero .hero-content h1 {
+    font-size: 27px !important;
+  }
+
+  .hero .hero-content p#heroTagline {
+    font-size: 15px !important;
+  }
+}
+
+
+/* ===== HERO TEXT: APPEAR ONE BY ONE ===== */
+.hero .hero-content .hv-l2{display:block;}
+body .hero .hero-content .hv-item{
+  transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1) !important;
+}
+body .hero .hero-content .hv-pre.hv-pre{
+  opacity:0 !important;
+  transform:translateY(26px) !important;
+}
+body .hero .hero-content .contact-link.hv-pre.hv-pre{
+  transform:scale(.4) !important;
+}
+@media (prefers-reduced-motion: reduce){
+  body .hero .hero-content .hv-pre.hv-pre{opacity:1 !important;transform:none !important;}
+}
+
+/* ===== PREMIUM SCROLL REVEAL (whole home page) ===== */
+:root{--rv-ease:cubic-bezier(.16,1,.3,1);--rv-gold:#d4af37;}
+
+/* already-handled elements: stop the old load-time animation, we control it now */
+.pet-item.rv{animation:none !important;opacity:1;}
+
+/* hidden (before reveal) states */
+body .rv-pre.rv-pre{opacity:0 !important;}
+body .rv-pre.rv-up.rv-up{transform:translate3d(0,48px,0) scale(.97) !important;}
+body .rv-pre.rv-head.rv-head{transform:translate3d(0,30px,0) !important;filter:blur(8px) !important;}
+body .rv-pre.rv-pop.rv-pop{transform:translate3d(0,26px,0) scale(.5) !important;filter:blur(6px) !important;}
+body .rv-pre.rv-zoom.rv-zoom{transform:scale(.88) !important;}
+body .rv-pre.rv-left.rv-left{transform:translate3d(-60px,0,0) !important;}
+body .rv-pre.rv-right.rv-right{transform:translate3d(60px,0,0) !important;}
+
+/* the smooth, slow, luxurious transition (removed again after the reveal) */
+body .rv-anim.rv-anim{
+  transition:opacity 1.1s var(--rv-ease), transform 1.25s var(--rv-ease), filter 1s var(--rv-ease) !important;
+}
+
+/* premium hover for cards once revealed */
+body .product-card.rv:not(.rv-anim),
+body .service-card.rv:not(.rv-anim),
+body .feature-card.rv:not(.rv-anim),
+body .review-card.rv:not(.rv-anim),
+body .youtube-item.rv:not(.rv-anim),
+body .stat-box.rv:not(.rv-anim){
+  transition:transform .5s var(--rv-ease), box-shadow .5s var(--rv-ease), border-color .5s ease;
+}
+body .product-card.rv:not(.rv-anim):hover,
+body .service-card.rv:not(.rv-anim):hover,
+body .feature-card.rv:not(.rv-anim):hover,
+body .review-card.rv:not(.rv-anim):hover,
+body .youtube-item.rv:not(.rv-anim):hover,
+body .stat-box.rv:not(.rv-anim):hover{
+  transform:translateY(-8px);
+  box-shadow:0 22px 44px rgba(7,26,61,.18), 0 0 0 1px rgba(212,175,55,.45);
+}
+
+/* category circles: golden ring + gentle floating */
+.pet-item.rv:not(.rv-pre):hover img{
+  box-shadow:0 0 0 4px rgba(212,175,55,.65), 0 16px 32px rgba(0,0,0,.28);
+}
+@keyframes rvFloat{0%,100%{translate:0 0;}50%{translate:0 -6px;}}
+.pet-item.rv:not(.rv-pre) img{animation:rvFloat 5s ease-in-out infinite;}
+.pet-grid .pet-item:nth-child(2n) img{animation-delay:-1.2s;}
+.pet-grid .pet-item:nth-child(3n) img{animation-delay:-2.4s;}
+.pet-grid .pet-item:nth-child(5n) img{animation-delay:-3.6s;}
+
+/* gold scroll-progress line at the very top */
+#rvProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100000;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#b8860b,#ffd966,#d4af37);box-shadow:0 0 10px rgba(212,175,55,.7);}
+
+@media (prefers-reduced-motion: reduce){
+  body .rv-pre.rv-pre{opacity:1 !important;transform:none !important;filter:none !important;}
+  .pet-item.rv:not(.rv-pre) img{animation:none;}
+}
+</style>
+    <link rel="stylesheet" href="css/vimal27-enhancements.css">
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+<link rel="stylesheet" href="css/vpw-catalog.css?v=1">
+
+    <!-- SEO: Organization structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Vimal Pets & Toys",
+      "url": "https://vimal27.in/",
+      "logo": "https://vimal27.in/images/vimallogo.png",
+      "description": "Vimal Pets & Toys offers pets, pet food, accessories, aquariums and toys."
+    }
+    </script>
+
+</head>
+<body>
+<div id="offerPopup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <span class="close-popup" id="closePopupBtn">&times;</span>
+        <div class="popup-header">
+    <p class="welcome-text">Welcome to 🐾</p>
+    <div class="popup-logo-wrap">
+        <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="popup-logo">
+    </div>
+    <p>Get updates on Pets, Foods, Accessories,New Arrivals & Toys.</p>
+</div>
+
+        <div class="popup-content">
+            <input
+                type="tel"
+                id="phone"
+                maxlength="10"
+                placeholder="Enter Mobile Number">
+
+            <button onclick="subscribeUser()">
+                Get Updates
+            </button>
+        </div>
+
+    </div>
+
+</div>
+<nav class="navbar"></nav>
+
+<div id="mobileMenu" class="mobile-menu">
+
+    <span class="close-menu" onclick="closeMenu()">✕</span>
+
+    <a href="index.html">🏠 Home</a>
+    <a href="toys.html">🏠 Toys</a>
+    <a href="fish.html">🐟 Fish</a>
+    <a href="birds.html">🦜 Birds</a>
+    <a href="dogs.html">🐶 Dogs</a>
+    <a href="cats.html">🐱 Cats</a>
+    <a href="small-pets.html">🐹 Small Pets</a>
+    <a href="marketplace.html">🛍️ Marketplace</a>
+    <a href="foods.html">🍖 Pet Foods</a>
+    <a href="accessories.html">🛍 Accessories</a>
+    <a href="aquariums.html">🐠 Aquariums</a>
+    <a href="seller-signup.html">📝 Become a Partner</a>
+    <a href="seller-login.html">🔑 Partner Login</a>
+    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+    <a href="care-guide.html">📚 Pet Care Guide</a>
+    <a href="about.html">ℹ About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+
+</div>
+    <section class="hero">
+
+    <!-- ================= HERO BACKGROUND ================= -->
+<div class="hero-media">
+
+    <!-- DESKTOP VIDEO -->
+    <video
+        class="hero-desktop-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="images/homes.png?v=30">
+
+        <source src="images/vimal_phoenix_hero_v2.mp4" type="video/mp4">
+
+        Your browser does not support video.
+    </video>
+
+    <!-- MOBILE IMAGE -->
+    <img
+        src="images/home-mobile.png?v=30"
+        alt="Vimal Pets & Toys"
+        class="hero-mobile-image">
+
+</div>
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>
+            <span class="accent">Your Trusted place for</span>
+            <span class="hv-l2">Pets, Accessories &amp; Toys</span>
+        </h1>
+
+        <p id="heroTagline">
+            Made for Happy Pets, Chosen with Love by You🐾❤️
+        </p>
+
+        <a href="pets.html" class="shop-btn">
+            View Collection
+        </a>
+
+        <div class="social-contact">
+
+            <a href="https://wa.me/917845452727"
+               target="_blank"
+               class="contact-link whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://t.me/yourtelegramusername"
+               target="_blank"
+               class="contact-link telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+
+            <a href="https://www.instagram.com/vimalm27_official/"
+               target="_blank"
+               class="contact-link instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@VimalM27"
+               target="_blank"
+               class="contact-link youtube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+    (function(){
+        var hc=document.querySelector('.hero .hero-content');
+        if(!hc) return;
+        var items=[
+            hc.querySelector('h1 .accent'),
+            hc.querySelector('h1 .hv-l2'),
+            hc.querySelector('#heroTagline'),
+            hc.querySelector('.shop-btn')
+        ];
+        hc.querySelectorAll('.social-contact .contact-link').forEach(function(a){items.push(a);});
+        items=items.filter(Boolean);
+        items.forEach(function(el){el.classList.add('hv-item','hv-pre');});
+
+        var START=400, GAP=750, ICON_GAP=170;
+        items.forEach(function(el,i){
+            var t = i<4 ? START+i*GAP : START+4*GAP+(i-4)*ICON_GAP;
+            setTimeout(function(){
+                el.classList.remove('hv-pre');
+                // after the fade finishes, restore the element's original hover transitions
+                setTimeout(function(){el.classList.remove('hv-item');},1000);
+            },t);
+        });
+    })();
+    </script>
+
+</section>
+<!-- ================= FIND YOUR PERFECT PET ================= -->
+<section class="xsec xsec-a" id="pet-finder">
+    <div class="pet-finder">
+        <h2>🐾 Find Your Perfect Pet</h2>
+        <p>Your Perfect Pet Companion is just a step away !</p>
+        <button class="pet-finder-btn" onclick="vfToggleChat()">Find My Perfect Pet</button>
+    </div>
+</section>
+<section class="pet-categories">
+    <div class="pet-grid">
+
+        <a href="dogs.html" class="pet-item">
+            <img src="images/Dog-icon.jpg" alt="Dogs">
+            <span>Dogs</span>
+        </a>
+
+        <a href="cats.html" class="pet-item">
+            <img src="images/cat-icon.jpg" alt="Cats">
+            <span>Cats</span>
+        </a>
+
+        <a href="birds.html" class="pet-item">
+            <img src="images/bird-icon.jpg" alt="Birds">
+            <span>Birds</span>
+        </a>
+
+        <a href="fish.html" class="pet-item">
+            <img src="images/fish-icon.jpg" alt="Fish">
+            <span>Fish</span>
+        </a>
+        <a href="small-pets.html" class="pet-item">
+            <img src="images/small-icon.jpg" alt="Small Pets">
+            <span>Small Pets</span>
+        </a>
+        <a href="aquariums.html" class="pet-item">
+            <img src="images/aquarium-icon.jpg" alt="Aquariums">
+            <span>Aquariums</span>
+        </a>
+
+        <a href="foods.html" class="pet-item">
+            <img src="images/food-icon.jpg" alt="Pet Food">
+            <span>Pet Food</span>
+        </a>
+
+        <a href="accessories.html" class="pet-item">
+            <img src="images/accessory-icon.jpg" alt="Accessories">
+            <span>Accessories</span>
+        </a>
+        <a href="new-arrivals.html" class="pet-item">
+            <img src="images/new-arrivals-icon.jpg" alt="New Arrivals">
+            <span>New Arrivals</span>
+        </a>
+        <a href="toys.html" class="pet-item">
+    <img src="images/toys-icon.jpg" alt="Toys">
+    <span>Toys</span>
+</a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEW ARRIVALS ================= -->
+<section class="xsec xsec-b home-shop" id="new-arrivals-home">
+    <div class="xsec-head">
+        <h2>New Arrivals</h2>
+        <p>Just landed at Vimal Pets & Toys.</p>
+    </div>
+    <div class="product-grid"> 
+        <div class="product-card">
+            <span class="new-badge">NEW</span>
+            <a href="aquariums.html"><img src="images/2feet_tank.jpg" alt="2 Feet Aquarium Tank"></a>
+            <h2>2 Feet Aquarium Tank</h2>
+            <p class="description">Compact starter tank, great for beginners.</p>
+            <p class="price">₹1,200</p>
+            <button onclick="addToCart('2 Feet Aquarium Tank',1200,'images/2feet_tank.jpg')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <span class="new-badge">NEW</span>
+            <a href="accessories.html"><img src="images/airpump.jpg" alt="Air Pump"></a>
+            <h2>Air Pump</h2>
+            <p class="description">Reliable oxygenation for any aquarium.</p>
+            <p class="price">₹750</p>
+            <button onclick="addToCart('Air Pump',750,'images/airpump.jpg')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <span class="new-badge">NEW</span>
+            <a href="fish.html"><img src="images/arowana.jpg" alt="Silver Arowana"></a>
+            <h2>Silver Arowana</h2>
+            <p class="description">A striking, prized centrepiece fish.</p>
+            <p class="price">₹3,000</p>
+            <button onclick="addToCart('Silver Arowana',3000,'images/arowana.jpg')">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <span class="new-badge">NEW</span>
+            <a href="fish.html"><img src="images/flowerhorn.jpg" alt="Flowerhorn"></a>
+            <h2>Flowerhorn</h2>
+            <p class="description">Bold colours and a distinctive head shape.</p>
+            <p class="price">₹1,500</p>
+            <button onclick="addToCart('Flowerhorn',1500,'images/flowerhorn.jpg')">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= AQUARIUM SERVICES ================= -->
+<section class="xsec xsec-b" id="aquarium-services">
+    <div class="xsec-head">
+        <h2>🐠 Aquarium Services</h2>
+        <p>From your first tank to full maintenance — we've got it covered.</p>
+    </div>
+    <div class="service-grid">
+        <div class="service-card">
+            <h3>Aquarium Setup</h3>
+            <p>Complete setup for new tanks, tailored to your space.</p>
+        </div>
+        <div class="service-card">
+            <h3>Custom Aquariums</h3>
+            <p>Built-to-order tanks in the size and style you want.</p>
+        </div>
+        <div class="service-card">
+            <h3>Maintenance</h3>
+            <p>Regular upkeep to keep water and fish healthy.</p>
+        </div>
+        <div class="service-card">
+            <h3>Cleaning</h3>
+            <p>Deep cleaning for tanks, filters and decor.</p>
+        </div>
+    </div>
+    <a href="aquariums.html" class="xsec-cta">Explore Aquarium Services →</a>
+</section>
+
+<section class="youtube-section">
+
+    <h2>Watch Our Latest Videos</h2>
+    <p class="youtube-subtitle">Pet care tips, farm tours & more on our channel</p>
+
+    <div class="youtube-grid">
+
+        <div class="youtube-item">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID_1"
+                title="Video 1" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+
+        <div class="youtube-item">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID_2"
+                title="Video 2" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+
+        <div class="youtube-item">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID_3"
+                title="Video 3" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+
+        <div class="youtube-item">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID_4"
+                title="Video 4" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+
+    </div>
+
+    <a href="https://www.youtube.com/@VimalM27" target="_blank" class="youtube-more-btn">
+        <i class="fa-brands fa-youtube"></i> View More on YouTube
+    </a>
+
+</section>
+
+
+<section class="why-us">
+
+    <h2>Why Choose Vimal Pets & Toys?</h2>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>🐾 Healthy Pets</h3>
+            <p>Well-cared pets including fish, birds, dogs, cats and more.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🍖 Premium Pet Food</h3>
+            <p>Nutritious food from trusted brands for all pets.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎯 Quality Accessories</h3>
+            <p>Everything your pet needs for comfort, care and happiness.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>⭐ Expert Support</h3>
+            <p>Professional guidance for pet care, feeding and maintenance.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>1000+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>200+</h2>
+        <p>Pet Varieties</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>500+</h2>
+        <p>Pet Products</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>10+</h2>
+        <p>Years Experience</p>
+    </div>
+
+</section>
+
+<section class="reviews">
+
+    <h2>What Our Customers Say</h2>
+
+    <div class="review-container">
+
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Amazing collection of pets and excellent customer service."</p>
+            <h4>— Arun Kumar</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Bought accessories and pet food. Great quality and pricing."</p>
+            <h4>— Priya S</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Healthy pets, fast delivery and professional guidance."</p>
+            <h4>— Karthik R</h4>
+        </div>
+
+    </div>
+
+</section>
+
+<div id="vf-chat-bubble" onclick="vfToggleChat()">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="2">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</div>
+ 
+<div id="vf-chat-window">
+  <div id="vf-chat-header">
+    <span>Chat with Vimal Pets & Toys</span>
+    <span id="vf-chat-close" onclick="vfToggleChat()">&times;</span>
+  </div>
+ 
+  <div id="vf-chat-body"></div>
+ 
+  <form id="vf-chat-input-row" onsubmit="return vfHandleSubmit(event)">
+    <input type="text" id="vf-chat-input" placeholder="Type your answer..." autocomplete="off" />
+    <button type="submit">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+    </button>
+  </form>
+</div>
+ 
+<style>
+  #vf-chat-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #0c447c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    z-index: 9998;
+    transition: transform 0.15s ease;
+  }
+  #vf-chat-bubble:hover { transform: scale(1.06); }
+ 
+  #vf-chat-window {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    height: 440px;
+    max-height: calc(100vh - 140px);
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+  }
+  #vf-chat-window.vf-open { display: flex; }
+ 
+  #vf-chat-header {
+    background: #0c447c;
+    color: #fff;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #vf-chat-close { cursor: pointer; font-size: 20px; line-height: 1; }
+ 
+  #vf-chat-body {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f4f7fb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+ 
+  .vf-msg {
+    max-width: 80%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .vf-msg.bot {
+    background: #e6f1fb;
+    color: #042c53;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .vf-msg.user {
+    background: #0c447c;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+ 
+  #vf-chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #e2e2e2;
+    background: #fff;
+  }
+  #vf-chat-input {
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  #vf-chat-input:focus { border-color: #0c447c; }
+  #vf-chat-input-row button {
+    background: #0c447c;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+</style>
+ 
+<!-- EmailJS SDK -->
+<script>
+  // ---------------------------------------------------------
+  // SETUP REQUIRED — fill these in from your EmailJS account
+  // (sign up free at https://www.emailjs.com)
+  // 1. Add an Email Service  -> copy its Service ID
+  // 2. Create an Email Template with variables:
+  //    {{name}}, {{email}}, {{message}}  -> copy its Template ID
+  // 3. Account -> General -> copy your Public Key
+  // ---------------------------------------------------------
+  const VF_EMAILJS_PUBLIC_KEY  = "_bKOBVl00wVYTb-9k";
+  const VF_EMAILJS_SERVICE_ID  = "service_etdxaxq";
+  const VF_EMAILJS_TEMPLATE_ID = "template_ts6zubd";
+
+ 
+  const vfBody = document.getElementById('vf-chat-body');
+  const vfInput = document.getElementById('vf-chat-input');
+  const vfWindow = document.getElementById('vf-chat-window');
+ 
+  let vfStep = 0; // 0 = ask name, 1 = ask email, 2 = ask message, 3 = done
+  let vfData = { name: '', email: '', message: '' };
+  let vfStarted = false;
+ 
+  function vfToggleChat() {
+    vfWindow.classList.toggle('vf-open');
+    if (vfWindow.classList.contains('vf-open') && !vfStarted) {
+      vfStarted = true;
+      vfBotSay("Hi! Welcome to Vimal Pets & Toys 🐾 What's your name?");
+    }
+  }
+ 
+  function vfBotSay(text) {
+    const el = document.createElement('div');
+    el.className = 'vf-msg bot';
+    el.textContent = text;
+    vfBody.appendChild(el);
+    vfBody.scrollTop = vfBody.scrollHeight;
+  }
+ 
+  function vfUserSay(text) {
+    const el = document.createElement('div');
+    el.className = 'vf-msg user';
+    el.textContent = text;
+    vfBody.appendChild(el);
+    vfBody.scrollTop = vfBody.scrollHeight;
+  }
+ 
+  function vfIsValidEmail(str) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
+  }
+ 
+  function vfHandleSubmit(e) {
+    e.preventDefault();
+    const value = vfInput.value.trim();
+    if (!value) return false;
+ 
+    vfUserSay(value);
+    vfInput.value = '';
+ 
+    if (vfStep === 0) {
+      vfData.name = value;
+      vfStep = 1;
+      setTimeout(() => vfBotSay(`Nice to meet you, ${vfData.name}! What's your email address?`), 300);
+ 
+    } else if (vfStep === 1) {
+      if (!vfIsValidEmail(value)) {
+        setTimeout(() => vfBotSay("That doesn't look like a valid email. Could you try again?"), 300);
+        return false;
+      }
+      vfData.email = value;
+      vfStep = 2;
+      setTimeout(() => vfBotSay("Great! What can we help you with?"), 300);
+ 
+    } else if (vfStep === 2) {
+      vfData.message = value;
+      vfStep = 3;
+      setTimeout(() => {
+        vfBotSay("Thanks! Sending this to our team now...");
+        vfSendEmail();
+      }, 300);
+    }
+    return false;
+  }
+ 
+  function vfSendEmail() {
+    emailjs.send(VF_EMAILJS_SERVICE_ID, VF_EMAILJS_TEMPLATE_ID, {
+      name: vfData.name,
+      email: vfData.email,
+      message: vfData.message
+    }).then(() => {
+      vfBotSay("You're all set! We'll get back to you soon. 🐶");
+    }).catch((err) => {
+      console.error('EmailJS error:', err);
+      vfBotSay("Hmm, something went wrong sending that. Please try again later.");
+    });
+  }
+</script>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+    <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="footer-brand-img">
+</div>
+
+        <p>Your Trusted place for Pets, Accessories & Toys</p>
+
+        <div class="footer-contact">
+            <p>📞 +91 78 4545 2727</p>
+            <p>📧 vimal@vimal27.in</p>
+            <p>📍 Coimbatore, Tamil Nadu, India</p>
+        </div>
+        <div class="social-contact">
+    <a href="https://wa.me/917845452727" target="_blank" class="contact-link whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://t.me/yourtelegramusername" target="_blank" class="contact-link telegram">
+        <i class="fa-brands fa-telegram"></i>
+    </a>
+    <a href="https://www.instagram.com/vimalm27_official/" target="_blank" class="contact-link instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/@VimalM27" target="_blank" class="contact-link youtube">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+</div>
+
+        <div class="footer-legal">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms & Conditions</a>
+            <a href="shipping-policy.html">Shipping Policy</a>
+            <a href="cancellation-policy.html">Cancellation Policy</a>
+            <a href="return-refund-policy.html">Return & Refund Policy</a>
+            <a href="pet-purchase-policy.html">Pet Adoption Policy</a>
+            <a href="seller-terms.html">Supplier Terms</a>
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 Vimal Pets & Toys. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("_bKOBVl00wVYTb-9k");
+</script>
+<script>
+function closePopup() {
+    document.getElementById("offerPopup").style.display = "none";
+}
+
+document.getElementById("closePopupBtn").addEventListener("click", closePopup);
+
+document.getElementById("offerPopup").addEventListener("click", function(e){
+    if (e.target === this) closePopup();
+});
+
+function subscribeUser(){
+
+    const phone = document.getElementById("phone").value.trim();
+
+    if(!/^[0-9]{10}$/.test(phone)){
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    const time = new Date().toLocaleString();
+
+    // Close immediately so the user isn't stuck waiting on the network call
+    closePopup();
+
+    emailjs.send(
+        "service_etdxaxq",
+        "template_kxcs0p4",
+        { phone: phone, time: time }
+    )
+    .then(function(){
+        alert("Thank you for subscribing!");
+        document.getElementById("phone").value = "";
+    })
+    .catch(function(error){
+        console.log(error);
+    });
+}
+</script>
+<script>
+function subscribeNewsletter(e){
+    e.preventDefault();
+    const email = document.getElementById("newsletterEmail").value.trim();
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!pattern.test(email)){
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    let subscribers = JSON.parse(localStorage.getItem("newsletterSubscribers")) || [];
+    if(!subscribers.includes(email)){
+        subscribers.push(email);
+        localStorage.setItem("newsletterSubscribers", JSON.stringify(subscribers));
+    }
+
+    alert("You're subscribed! Thanks for joining Vimal Pets & Toys.");
+    document.getElementById("newsletterEmail").value = "";
+    return false;
+}
+</script>
+<script>
+function getAccess(){
+
+    let email = document.getElementById("emailInput").value;
+
+    if(email === ""){
+        alert("Please enter your email");
+        return;
+    }
+
+    localStorage.setItem("subscriberEmail", email);
+
+    alert("Subscription successful!");
+
+    document.getElementById("offerPopup").style.display = "none";
+}
+</script>
+<script>
+function openMenu() {
+    document.getElementById("mobileMenu").style.left = "0";
+}
+
+function closeMenu() {
+    document.getElementById("mobileMenu").style.left = "-280px";
+}
+</script>
+<script>
+
+const phoneInput = document.getElementById("phone");
+
+/* Allow only numbers */
+
+phoneInput.addEventListener("input", function () {
+
+    this.value = this.value.replace(/\D/g, "");
+
+    if(this.value.length > 10){
+        this.value = this.value.slice(0,10);
+    }
+
+});
+
+</script>
+<script>
+function searchWebsite() {
+
+    let search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if(search === "dog" || search === "dogs"){
+        window.location.href="dogs.html";
+    }
+
+    else if(search === "cat" || search === "cats"){
+        window.location.href="cats.html";
+    }
+
+    else if(search === "bird" || search === "birds"){
+        window.location.href="birds.html";
+    }
+
+    else if(search === "fish"){
+        window.location.href="fish.html";
+    }
+
+    else if(search === "small pet" || search === "rabbit" || search === "hamster"){
+        window.location.href="small-pets.html";
+    }
+
+    else if(search === "food" || search === "pet food"){
+        window.location.href="foods.html";
+    }
+
+    else if(search === "accessories"){
+        window.location.href="accessories.html";
+    }
+
+    else if(search === "aquarium" || search === "tank"){
+        window.location.href="aquariums.html";
+    }
+
+    else{
+        alert("No matching product found.");
+    }
+}
+</script>
+<script>
+document.getElementById("searchInput").addEventListener("keypress", function(e){
+    if(e.key==="Enter"){
+        searchWebsite();
+    }
+});
+</script>
+<!-- Ask me bubble -->
+<div id="askBubble">Ask me 👋</div>
+
+<style>
+  /* Bubble: sits to the left of the chat button */
+  #askBubble {
+    position: fixed;
+    right: 100px;      /* distance from the right edge: adjust to your button */
+    bottom: 38px;      /* align vertically with the button: adjust */
+    background: #fff;
+    color: #0a1a3a;
+    font: 600 14px/1 Arial, sans-serif;
+    padding: 10px 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    z-index: 9999;
+    cursor: pointer;
+    opacity: 0;
+    animation: askIn .5s ease 1.5s forwards, askFloat 2s ease-in-out 2s infinite;
+  }
+  /* Little arrow pointing to the button */
+  #askBubble::after {
+    content: "";
+    position: absolute;
+    right: -6px; top: 50%;
+    width: 12px; height: 12px;
+    background: #fff;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  @keyframes askIn    { from {opacity:0; transform:translateX(20px)} to {opacity:1; transform:translateX(0)} }
+  @keyframes askFloat { 0%,100% {transform:translateX(0)} 50% {transform:translateX(-6px)} }
+
+  /* Pulse ring on the chat button: change the selector to match yours */
+  #vf-chat-bubble { position: fixed; }
+  #vf-chat-bubble::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: rgba(13,71,120,.5);
+    z-index: -1;
+    animation: askPulse 2s ease-out infinite;
+  }
+  @keyframes askPulse { 0% {transform:scale(1); opacity:.7} 100% {transform:scale(1.6); opacity:0} }
+</style>
+
+<script>
+  const bubble = document.getElementById('askBubble');
+
+  // Clicking the bubble opens the chat
+  bubble.addEventListener('click', () => vfToggleChat());
+
+  // Hide the bubble whenever the chat window is open, show it again when closed
+  const chatWin = document.getElementById('vf-chat-window');
+  new MutationObserver(() => {
+    bubble.style.display = chatWin.classList.contains('vf-open') ? 'none' : '';
+  }).observe(chatWin, { attributes: true, attributeFilter: ['class'] });
+</script>
+
+<script src="js/navbar.js?v=32"></script>
+<script src="js/vimal-home-app-popup.js?v=1"></script>
+<script src="js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/counter-script.js"></script>
+<script src="js/protect.js"></script>
+<script src="js/wishlist.js"></script>
+    <script src="js/vimal27-enhancements.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/product-meta.js"></script>
+<script src="js/vpw-catalog.js"></script>
+<script src="js/vp-search.js?v=1"></script>
+<script>
+/* Premium scroll-reveal for the home page */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // [selector, effect, stagger(ms)]
+  var groups=[
+    ['#pet-finder .pet-finder','rv-zoom',0],
+    ['.xsec-head','rv-head',0],
+    ['.youtube-section > h2, .youtube-subtitle, .why-us > h2, .reviews > h2','rv-head',90],
+    ['.pet-item','rv-pop',90],
+    ['.product-card','rv-up',130],
+    ['.service-card','rv-up',130],
+    ['.youtube-item','rv-zoom',130],
+    ['.feature-card','rv-up',130],
+    ['.stat-box','rv-zoom',130],
+    ['.review-card','rv-up',140],
+    ['.xsec-cta','rv-up',0],
+    ['.footer-content > *','rv-up',110]
+  ];
+
+  var seen = new WeakSet();
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el);
+      var delay = parseInt(el.getAttribute('data-rv-d')||'0',10);
+      setTimeout(function(){
+        el.classList.remove('rv-pre');
+        setTimeout(function(){ el.classList.remove('rv-anim'); }, 1500);
+      }, delay);
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+
+  function register(el, effect, step, idx){
+    if(seen.has(el)) return; seen.add(el);
+    el.classList.add('rv', effect);
+    if(reduce) return;
+    el.classList.add('rv-pre','rv-anim');
+    el.setAttribute('data-rv-d', String((idx % 6) * step));
+    io.observe(el);
+  }
+
+  function scan(root){
+    groups.forEach(function(g){
+      var list = (root||document).querySelectorAll(g[0]);
+      list.forEach(function(el,i){ register(el,g[1],g[2],i); });
+    });
+  }
+  scan();
+
+  // products can be injected later by other scripts: animate those too
+  var mo = new MutationObserver(function(muts){
+    var hit=false;
+    muts.forEach(function(m){ if(m.addedNodes && m.addedNodes.length) hit=true; });
+    if(hit) scan();
+  });
+  document.querySelectorAll('.product-grid, .youtube-grid, .pet-grid').forEach(function(n){
+    mo.observe(n,{childList:true});
+  });
+
+  // gold scroll progress bar
+  var bar=document.createElement('div'); bar.id='rvProgress'; document.body.appendChild(bar);
+  var tick=false;
+  function upd(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
+    tick=false;
+  }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(upd);} },{passive:true});
+  upd();
+})();
+</script>
+</body>
+</html>

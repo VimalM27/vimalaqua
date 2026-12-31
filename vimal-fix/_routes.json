@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/api/treasure/*",
+    "/product"
+  ],
+  "exclude": []
+}
