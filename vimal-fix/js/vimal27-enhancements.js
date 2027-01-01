@@ -347,113 +347,6 @@
     document.addEventListener('mouseleave', function () { visible = false; bird.classList.remove('on'); });
     document.addEventListener('mouseenter', function () { if (ready) { visible = true; bird.classList.add('on'); } });
   }
-
-  /* ------------------------------------------------------------
-     VIMAL GUIDE - the boy mascot who welcomes visitors and shows
-     them how to use the site (treasure hunt, offers, pets, toys,
-     checkout, queries). Click him any time to open / close the help.
-     ------------------------------------------------------------ */
-  function addVimalGuide() {
-    if (document.getElementById('v27-guide')) return;
-    if (/^(admin.*|bill|seller-dashboard|partner-dashboard|treasure-admin.*)$/i.test(ROOT.replace(/\.html$/i, ''))) return;
-
-    const page = ROOT.replace(/\.html$/i, '').toLowerCase();
-    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const WA = 'https://wa.me/917845452727';
-
-    // ---- what the guide can explain -------------------------------
-    const TOPICS = {
-      treasure: {
-        icon: '🎁', label: 'Treasure Hunt',
-        title: 'Treasure Hunt 🎁',
-        steps: [
-          'Look around the pages - golden ⭐ stars are hidden everywhere.',
-          'Tap a star when you spot it to open your treasure.',
-          'Tap the “Treasures” button at the bottom-left to see how many you have found.',
-          'Open Treasure Gifts to see and claim your rewards.'
-        ],
-        go: ['treasure-gifts.html', 'Open Treasure Gifts']
-      },
-      offers: {
-        icon: '🏷️', label: 'Get Offers',
-        title: 'Get the best offers 🏷️',
-        steps: [
-          'Open the Offers page to see all running deals.',
-          'Copy the coupon code of the offer you like.',
-          'Add your products to the cart, then paste the code in the coupon box.',
-          'Check New Arrivals too - fresh products often come with launch deals.'
-        ],
-        go: ['offers.html', 'See today’s offers']
-      },
-      pets: {
-        icon: '🐾', label: 'Pets & Pet Care',
-        title: 'Which pet are you looking for? 🐾',
-        pick: [
-          ['🐠 Fish', 'fish.html'], ['🪣 Aquariums', 'aquariums.html'],
-          ['🦜 Birds', 'birds.html'], ['🐶 Dogs', 'dogs.html'],
-          ['🐱 Cats', 'cats.html'], ['🐹 Small pets', 'small-pets.html'],
-          ['🍖 Pet food', 'foods.html'], ['🧰 Accessories', 'accessories.html']
-        ],
-        tip: 'Tip: read the Care Guide and Pet Purchase Policy before bringing a new pet home.',
-        links: [['Care Guide', 'care-guide.html'], ['Pet Purchase Policy', 'pet-purchase-policy.html']]
-      },
-      toys: {
-        icon: '🧸', label: 'Toys',
-        title: 'Find the perfect toy 🧸',
-        steps: [
-          'Open Toys and pick a category - puzzles, board games, soft toys, STEM and more.',
-          'Use the filters to narrow by what you like.',
-          'Tap ♡ to save a toy to your wishlist for later.',
-          'Visit New Arrivals to see the latest toys first.'
-        ],
-        go: ['toys.html', 'Browse toys']
-      },
-      checkout: {
-        icon: '🛒', label: 'Checkout Help',
-        title: 'How to place your order 🛒',
-        steps: [
-          'Open a product and tap Add to Cart.',
-          'Open your Cart, check the items and apply a coupon if you have one.',
-          'Tap Checkout and fill in your delivery details.',
-          'Confirm your order. You can track it any time in My Orders.'
-        ],
-        go: ['cart.html', 'Go to my cart'],
-        links: [['My Orders', 'my-orders.html'], ['Shipping Policy', 'shipping-policy.html']]
-      },
-      queries: {
-        icon: '❓', label: 'Ask a Question',
-        title: 'Need help? We’re here 💬',
-        steps: [
-          'Read the FAQ - most questions are answered there.',
-          'Still stuck? Message us on WhatsApp for the fastest reply.',
-          'You can also use the Contact page to reach the team.'
-        ],
-        go: [WA, 'Chat on WhatsApp', true],
-        links: [['FAQ', 'faq.html'], ['Contact', 'contact.html']]
-      }
-    };
-
-    // ---- greet according to the page the visitor is on -------------
-    let greeting = 'Hi! I’m your Vimal guide 👋 What would you like to do?';
-    let startTopic = null;
-    if (/^(cart|checkout|order-checkout)$/.test(page)) {
-      greeting = 'Ready to order? Let me walk you through it 👇';
-      startTopic = 'checkout';
-    } else if (/^(offers)$/.test(page)) {
-      greeting = 'Great choice! Here’s how to grab the deals 👇';
-      startTopic = 'offers';
-    } else if (/^(treasure-gifts)$/.test(page)) {
-      greeting = 'Welcome to the treasure room! Here’s how it works 👇';
-      startTopic = 'treasure';
-    } else if (/^(contact|faq)$/.test(page)) {
-      greeting = 'Need a hand? I can help 👇';
-      startTopic = 'queries';
-    } else if (/^(fish|aquariums|birds|dogs|cats|small-pets|pets|foods|accessories|care-guide)$/.test(page)) {
-      greeting = 'Looking for a pet or pet supplies? 🐾';
-    } else if (/^(toys|new|new-arrivals)$/.test(page)) {
-      greeting = 'Looking for toys? I can help 🧸';
-    }
-
     // ---- styles ---------------------------------------------------
     const css = document.createElement('style');
     css.textContent =
@@ -659,7 +552,7 @@
     addSearchEnhancement();
     fixMobileBodyLayout();
     addPhoenixCompanion();
-    addVimalGuide();
+
 
     window.addEventListener('resize', fixMobileBodyLayout, { passive: true });
 
