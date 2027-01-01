@@ -66,3 +66,5 @@
 /supabase-crm.sql  /  302
 /supabase-seller-fix.sql  /  302
 /supabase-seller-diagnostics.sql  /  302
+# accidental copy of the site inside the repository
+/vimal-fix/*  /  302

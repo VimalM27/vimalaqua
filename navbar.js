@@ -1300,6 +1300,7 @@ function appPopupRecentlyDismissed() {
 function showAppPopup() {
     if (document.getElementById("appPopup")) return;
     if (appPopupRecentlyDismissed()) return;
+    if (PLAY_STORE_URL.indexOf("YOUR.PACKAGE") !== -1) return; // hidden until the real app link is set
     const overlay = document.createElement("div");
     overlay.id = "appPopup";
     overlay.className = "app2-overlay";

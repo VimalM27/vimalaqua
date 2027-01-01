@@ -305,10 +305,8 @@
             ? "Delivery available — " + escapeHtml(d.estimate)
             : "Delivery not available for this item") + "</span></div>";
         html += '<div class="pd-delivery-row"><span class="ico">📍</span><span>' + escapeHtml(d.areaNote) + "</span></div>";
-        html += '<div class="pd-delivery-row"><span class="ico">🏬</span><span>' +
-            (d.pickup === null || d.pickup === undefined
-                ? '<span class="muted">Pickup availability: ' + NOT_PROVIDED + " — please confirm with the seller.</span>"
-                : (d.pickup ? "In-store pickup available in " + escapeHtml(product.seller.location) : "Pickup not available for this item")) +
+        if (d.pickup === true || d.pickup === false) html += '<div class="pd-delivery-row"><span class="ico">🏬</span><span>' +
+            (d.pickup ? "In-store pickup available in " + escapeHtml(product.seller.location) : "Pickup not available for this item") +
             "</span></div>";
         if (isPet) {
             html += '<div class="pd-delivery-row"><span class="ico">🐾</span><span>Live animals travel in secure, ventilated packaging suited to the species, scheduled to minimise stress and travel time.</span></div>';
@@ -334,8 +332,8 @@
 
         Object.keys(specLabels).forEach(function (key) {
             var val = product.specifications[key];
-            var isMissing = val === NOT_PROVIDED;
-            specRows += "<tr><td>" + specLabels[key] + '</td><td class="' + (isMissing ? "not-provided" : "") + '">' + escapeHtml(val) + "</td></tr>";
+            if (!val || val === NOT_PROVIDED) return; // show only details that are filled in
+            specRows += "<tr><td>" + specLabels[key] + '</td><td>' + escapeHtml(val) + "</td></tr>";
         });
         specRows += "<tr><td>SKU</td><td>" + escapeHtml(product.sku) + "</td></tr>";
         specRows += "<tr><td>Category</td><td>" + escapeHtml(product.category) + "</td></tr>";

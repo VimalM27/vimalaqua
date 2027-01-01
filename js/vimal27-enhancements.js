@@ -457,18 +457,18 @@
     // ---- styles ---------------------------------------------------
     const css = document.createElement('style');
     css.textContent =
-      '#v27-guide{--r:74px;position:fixed;right:var(--r);bottom:0;width:128px;z-index:99985;pointer-events:none;font-family:Poppins,Arial,sans-serif}' +
+      '#v27-guide{--r:14px;position:fixed;left:var(--r);bottom:0;width:128px;z-index:99985;pointer-events:none;font-family:Poppins,Arial,sans-serif}' +
       '#v27-guide .g-boy{display:block;width:100%;height:auto;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none;' +
         'filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));transform:translateY(110%);transform-origin:50% 100%;' +
         'transition:transform .9s cubic-bezier(.34,1.56,.64,1)}' +
       '#v27-guide.in .g-boy{transform:none}' +
       '#v27-guide.in:not(.open):not(.min) .g-boy{animation:v27g-bob 3.6s ease-in-out 1s infinite}' +
-      '#v27-guide .g-bubble{position:absolute;right:calc(12px - var(--r));bottom:calc(100% - 4px);width:min(310px,calc(100vw - 24px));box-sizing:border-box;' +
+      '#v27-guide .g-bubble{position:absolute;left:calc(12px - var(--r));bottom:calc(100% - 4px);width:min(310px,calc(100vw - 24px));box-sizing:border-box;' +
         'background:#fff;color:#0f2342;border:2px solid #f2c14e;border-radius:18px;padding:14px 14px 12px;pointer-events:auto;' +
-        'box-shadow:0 16px 44px rgba(7,26,61,.32);opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transform-origin:90% 100%;' +
+        'box-shadow:0 16px 44px rgba(7,26,61,.32);opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transform-origin:10% 100%;' +
         'transition:opacity .25s ease,transform .25s ease,visibility .25s}' +
       '#v27-guide.open .g-bubble{opacity:1;visibility:visible;transform:none}' +
-      '#v27-guide .g-bubble::after{content:"";position:absolute;bottom:-9px;right:calc(var(--r) + 46px);width:16px;height:16px;background:#fff;' +
+      '#v27-guide .g-bubble::after{content:"";position:absolute;bottom:-9px;left:calc(var(--r) + 40px);width:16px;height:16px;background:#fff;' +
         'border-right:2px solid #f2c14e;border-bottom:2px solid #f2c14e;transform:rotate(45deg)}' +
       '#v27-guide .g-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:800;font-size:12px;color:#c58a00;letter-spacing:.3px}' +
       '#v27-guide .g-x{border:0;background:#eef2f7;color:#334;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}' +
@@ -491,10 +491,10 @@
       '#v27-guide.min .g-boy{width:54px;height:54px;object-fit:cover;object-position:50% 20%;border-radius:50%;border:3px solid #ffd24a;background:#fff4cf;' +
         'box-shadow:0 6px 18px rgba(0,0,0,.28);box-sizing:border-box;transform:none;animation:v27g-pulse 2.6s ease-in-out infinite}' +
       '#v27-guide.min .g-bubble{bottom:calc(100% + 8px)}' +
-      '#v27-guide.min .g-bubble::after{right:20px}' +
+      '#v27-guide.min .g-bubble::after{left:calc(var(--r) + 6px)}' +
       '@keyframes v27g-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.4deg)}}' +
       '@keyframes v27g-pulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(255,210,74,.7)}50%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 9px rgba(255,210,74,0)}}' +
-      '@media(max-width:600px){#v27-guide{--r:70px;width:96px}#v27-guide.min{width:48px}#v27-guide.min .g-boy{width:48px;height:48px}}' +
+      '@media(max-width:600px){#v27-guide{width:96px}#v27-guide .g-bubble::after{left:calc(var(--r) + 26px)}#v27-guide.min{width:48px}#v27-guide.min .g-boy{width:48px;height:48px}}' +
       '@media(prefers-reduced-motion:reduce){#v27-guide .g-boy{transition:none!important;animation:none!important}#v27-guide .g-bubble{transition:none}}';
     document.head.appendChild(css);
 
@@ -594,19 +594,15 @@
       if (e.key === 'Escape' && root.classList.contains('open')) closeBubble();
     });
 
-    // ---- stand just above the site chatbot button (if the page has one) ----
+    // ---- stand on the left, just above the treasure hunt badge --------
     function placeAboveChat() {
-      const chat = document.getElementById('vf-chat-bubble');
-      if (!chat) { root.style.bottom = ''; root.style.right = ''; root.style.removeProperty('--r'); return; }
-      const r = chat.getBoundingClientRect();
-      if (!r.width) return;
-      const w = root.classList.contains('min') ? (window.innerWidth <= 600 ? 48 : 54) : (window.innerWidth <= 600 ? 96 : 128);
-      const center = window.innerWidth - r.left - r.width / 2;          // distance of the chat button's centre from the right edge
-      const right = Math.max(6, Math.round(center - w / 2));
-      root.style.setProperty('--r', right + 'px');
-      root.style.right = right + 'px';
-      root.style.bottom = Math.round(window.innerHeight - r.top + 6) + 'px';
+      const chip = document.querySelector('.vt-chip');
+      const r = chip && chip.getBoundingClientRect();
+      root.style.bottom = r && r.height ? Math.round(window.innerHeight - r.top + 8) + 'px' : '14px';
     }
+    // the badge is added after the page loads, so reposition when it appears
+    if (window.MutationObserver) new MutationObserver(placeAboveChat).observe(document.body, { childList: true });
+    window.setTimeout(placeAboveChat, 1500);
     placeAboveChat();
     window.addEventListener('resize', placeAboveChat);
     const chatBtn = document.getElementById('vf-chat-bubble');
