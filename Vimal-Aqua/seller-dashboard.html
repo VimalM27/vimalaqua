@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/vp-user-storage.js"></script>
+    <link rel="icon" type="image/png" href="/icon.png">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5NVV7FZB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R5NVV7FZB6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard | Vimal Pets &amp; Toys</title>
+    <meta name="description" content="🏪 Loading your shop… at Vimal Pets &amp; Toys.">
+    <meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/navbar-auth.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="css/partner-dashboard.css?v=1">
+
+
+    <link rel="stylesheet" href="css/vimal27-enhancements.css">
+    <link rel="stylesheet" href="css/vimal-shop-pages-layout.css?v=1">
+    <link rel="stylesheet" href="css/vimal-dropdown-unified.css?v=1">
+</head>
+<body class="ptn-page">
+ 
+<nav class="navbar">
+    <div class="mobile-menu-btn" onclick="openMenu()">
+        ☰
+    </div>
+
+    <div class="logo">
+    <a href="index.html" class="logo-link">
+        <img src="images/vimallogo.png?v=2" alt="Vimal Pets & Toys" class="navbar-logo">
+    </a>
+</div>
+
+    <a href="login.html" class="mobile-login" id="mobileLoginLink">
+        👤
+    </a>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search pets, foods, accessories...">
+
+        <button onclick="searchWebsite()">🔍</button>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <!-- SHOP -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Pets & Accessories ▼</a>
+
+            <div class="mega-menu">
+
+                <div class="menu-column">
+                    <h4>Pets</h4>
+
+                    <a href="dogs.html">🐶 Dogs</a>
+                    <a href="cats.html">🐱 Cats</a>
+                    <a href="fish.html">🐟 Fish</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Products</h4>
+
+                    <a href="marketplace.html">🛍 Marketplace</a>
+                    <a href="foods.html">🍖 Pet Foods</a>
+                    <a href="accessories.html">🎯 Accessories</a>
+                    <a href="aquariums.html">🐠 Aquariums</a>
+                </div>
+
+                <div class="menu-column">
+                    <h4>Explore</h4>
+
+                    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+                    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+                    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+                    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+                    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+                    <a href="care-guide.html">📚 Pet Care Guide</a>
+                </div>
+
+            </div>
+        </li>
+
+        <!-- SELLER -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event,this)">Partner Login ▼</a>
+
+            <div class="dropdown-content">
+                <a href="seller-signup.html">📝 Become a Partner</a>
+                <a href="seller-login.html">🔑 Partner Login</a>
+                <a href="seller-dashboard.html">📊 Partner Dashboard</a>
+            </div>
+        </li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+    <a href="wishlist.html" class="wishlist-link">
+        ♡ <span id="wishlistCount">0</span>
+    </a>
+</li>
+        <li>
+            <a href="cart.html" class="cart-link">🛒</a>
+        </li>
+
+    </ul>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu">
+
+    <span class="close-menu" onclick="closeMenu()">✕</span>
+
+    <a href="index.html">🏠 Home</a>
+    <a href="toys.html">🏠 Toys</a>
+    <a href="fish.html">🐟 Fish</a>
+    <a href="birds.html">🦜 Birds</a>
+    <a href="dogs.html">🐶 Dogs</a>
+    <a href="cats.html">🐱 Cats</a>
+    <a href="small-pets.html">🐹 Small Pets</a>
+    <a href="marketplace.html">🛍️ Marketplace</a>
+    <a href="foods.html">🍖 Pet Foods</a>
+    <a href="accessories.html">🛍 Accessories</a>
+    <a href="aquariums.html">🐠 Aquariums</a>
+    <a href="seller-signup.html">📝 Become a Partner</a>
+    <a href="seller-login.html">🔑 Partner Login</a>
+    <a href="index.html#shop-by-category">🗂 Shop By Category</a>
+    <a href="index.html#best-sellers">🔥 Best Sellers</a>
+    <a href="index.html#new-arrivals-home">🆕 New Arrivals</a>
+    <a href="index.html#pet-care">🩺 Pet Care & Grooming</a>
+    <a href="index.html#aquarium-services">🐠 Aquarium Services</a>
+    <a href="care-guide.html">📚 Pet Care Guide</a>
+    <a href="about.html">ℹ About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+
+</div>
+ 
+
+<div class="ptn-wrap">
+
+  <div class="ptn-card ptn-head">
+    <div>
+      <h1 id="shopName">🏪 Loading your shop…</h1>
+      <p id="sellerEmail"></p>
+      <div class="ptn-badges" id="badges"></div>
+    </div>
+    <div class="ptn-actions">
+      <a href="subscription.html" class="ptn-btn solid" id="subscribeBtn">Subscription</a>
+      <a href="marketplace.html" class="ptn-btn" id="viewShopBtn">View Marketplace</a>
+      <button class="ptn-btn danger" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div id="topMsg" aria-live="polite"></div>
+
+  <div class="ptn-layout">
+    <nav class="ptn-card ptn-nav" id="pdNav">
+      <button data-tab="overview" class="on">📊 Overview</button>
+      <button data-tab="products">📦 My Products</button>
+      <button data-tab="add">➕ Add Products</button>
+      <button data-tab="documents">📄 My Documents <span class="dot" id="docDot" hidden></span></button>
+      <button data-tab="orders">🛍️ Orders</button>
+      <button data-tab="profile">🏪 Shop Profile</button>
+    </nav>
+
+    <main class="ptn-main">
+
+      <!-- OVERVIEW -->
+      <section class="ptn-sec on" id="tab-overview">
+        <div class="ptn-stats">
+          <div class="ptn-stat"><small>Total Products</small><strong id="stTotal">0</strong></div>
+          <div class="ptn-stat"><small>Live on Marketplace</small><strong id="stLive">0</strong></div>
+          <div class="ptn-stat"><small>Low Stock</small><strong id="stLow">0</strong></div>
+          <div class="ptn-stat"><small>Orders</small><strong id="stOrders">—</strong></div>
+        </div>
+        <div class="ptn-two">
+          <div class="ptn-card"><h3>✅ Get started</h3><ul class="ptn-check" id="checklist"></ul></div>
+          <div class="ptn-card"><h3>🕒 Latest products</h3><div class="ptn-list" id="latestProducts"></div></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="ptn-sec" id="tab-products">
+        <h2>My Products (<span id="pCount">0</span>)</h2>
+        <p class="ptn-sub">Everything you've listed in the Vimal marketplace.</p>
+        <div class="ptn-tools">
+          <input id="pSearch" type="search" placeholder="Search your products…">
+          <select id="pStock">
+            <option value="all">All stock</option><option value="available">In stock</option>
+            <option value="low">Low stock (1–5)</option><option value="out">Out of stock</option>
+          </select>
+        </div>
+        <div class="ptn-list" id="productList"></div>
+      </section>
+
+      <!-- ADD -->
+      <section class="ptn-sec" id="tab-add">
+        <h2>Add Products</h2>
+        <p class="ptn-sub">Sell from your own website, or add products one by one. Every product appears under your shop name in the marketplace.</p>
+        <div id="addGate"></div>
+        <div class="ptn-card" id="addCard">
+          <div class="ptn-seg" id="addSeg">
+            <button data-mode="manual" class="on">✍️ Add manually</button>
+            <button data-mode="csv">📑 Bulk upload (Excel)</button>
+          </div>
+
+          <div class="ptn-panel on" id="mode-manual-website">
+            <form id="productForm" novalidate>
+              <div class="ptn-field" id="urlField" hidden>
+                <label>Product page on your website *</label>
+                <input id="f_url" type="url" placeholder="https://yourshop.com/products/blue-aquarium-filter">
+                <small>Customers who click will be sent to this page to buy from you directly.</small>
+              </div>
+              <div class="ptn-field"><label>Product name *</label><input id="f_name" type="text" maxlength="120"></div>
+              <div class="ptn-row">
+                <div class="ptn-field"><label>Category *</label><select id="f_cat"></select></div>
+                <div class="ptn-field"><label>Brand</label><input id="f_brand" type="text" maxlength="60"></div>
+              </div>
+              <div class="ptn-row">
+                <div class="ptn-field"><label>Price (₹) *</label><input id="f_price" type="number" min="0" step="0.01"></div>
+                <div class="ptn-field"><label>Stock quantity *</label><input id="f_stock" type="number" min="0" step="1"></div>
+              </div>
+              <div class="ptn-row">
+                <div class="ptn-field"><label>Product image</label><input id="f_img" type="file" accept="image/*"></div>
+                <div class="ptn-field"><label>…or image link</label><input id="f_imgurl" type="url" placeholder="https://…/photo.jpg"></div>
+              </div>
+              <div class="ptn-field"><label>Description</label><textarea id="f_desc" rows="4" maxlength="2000"></textarea></div>
+              <button class="ptn-btn solid" id="f_submit" type="submit">Publish product</button>
+            </form>
+          </div>
+
+          <div class="ptn-panel" id="mode-csv">
+            <p class="ptn-sub">Upload up to 100 products at once. Columns (first row is the header):</p>
+            <div class="ptn-csvbox">name,category,price,stock,brand,image_url,description</div>
+            <div class="ptn-tools">
+              <button type="button" class="ptn-btn sm" id="csvTemplate">⬇ Download template</button>
+            </div>
+            <div class="ptn-field"><input id="csvFile" type="file" accept=".xlsx,.csv"></div>
+            <div id="csvReport"></div>
+            <button class="ptn-btn solid" id="csvSubmit" type="button" disabled>Import products</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section class="ptn-sec" id="tab-documents">
+        <h2>My Documents</h2>
+        <p class="ptn-sub">Only you and the Vimal verification team can see these files. They are never shown to customers or other partners.</p>
+        <div class="ptn-note">🔒 Each document can be submitted <b>once</b> and cannot be changed or deleted afterwards. Please check the file before uploading. If you uploaded the wrong file, contact support and our team will unlock it.</div>
+        <div class="ptn-docs" id="docGrid"></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="ptn-sec" id="tab-orders">
+        <h2>Orders</h2>
+        <p class="ptn-sub">Your 10 most recent orders.</p>
+        <div class="ptn-list" id="ordersArea"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="ptn-sec" id="tab-profile">
+        <h2>Shop Profile</h2>
+        <div class="ptn-card" id="moreCard" hidden style="margin-bottom:16px"><h3>📝 Complete your profile</h3><p class="ptn-sub">Needed before we can pay you. You can do this any time.</p><form id="moreForm"><div id="moreFields"></div><button class="ptn-btn solid" type="submit">Save details</button></form></div>
+        <p class="ptn-sub">Details you submitted for verification are locked. You can update the links below at any time.</p>
+        <div class="ptn-two">
+          <div class="ptn-card"><h3>🔒 Verified details</h3><p class="ptn-sub">Exactly what you submitted. Admins can also see this for verification. It is never shown to customers.</p><button type="button" class="ptn-btn sm" id="revealBtn" style="margin-bottom:14px">👁 Show full numbers</button><dl class="ptn-kv" id="lockedInfo"></dl></div>
+          <div class="ptn-card">
+            <h3>✏️ Editable details</h3>
+            <form id="profileForm" novalidate>
+              <div class="ptn-field" hidden><label>Your website</label><input id="p_site" type="url" placeholder="https://yourshop.com"></div>
+              <div class="ptn-field"><label>WhatsApp number (customer enquiries)</label><input id="p_wa" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+              <div class="ptn-field"><label>About your shop</label><textarea id="p_about" rows="4" maxlength="600"></textarea></div>
+              <button class="ptn-btn solid" id="p_save" type="submit">Save changes</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<dialog class="ptn-dlg" id="editDlg">
+  <h3>Edit product</h3>
+  <form id="editForm" method="dialog" novalidate>
+    <div class="ptn-field"><label id="e_name"></label></div>
+    <div class="ptn-row">
+      <div class="ptn-field"><label>Price (₹)</label><input id="e_price" type="number" min="0" step="0.01"></div>
+      <div class="ptn-field"><label>Stock</label><input id="e_stock" type="number" min="0" step="1"></div>
+    </div>
+    <div class="ptn-field" hidden><label>Website link (optional)</label><input id="e_url" type="url" placeholder="https://…"></div>
+    <div class="ptn-field"><label>Description</label><textarea id="e_desc" rows="3" maxlength="2000"></textarea></div>
+    <div class="ptn-actions">
+      <button class="ptn-btn solid" id="e_save" type="submit" value="save">Save</button>
+      <button class="ptn-btn" type="button" id="e_cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/vp-xlsx.js"></script>
+<script src="js/partner-dashboard.js"></script>
+
+    <script src="js/navbar.js?v=32"></script>
+    <script>
+    /* fallback: toggleDropdown normally comes from js/script.js */
+    if (typeof window.toggleDropdown !== "function") {
+        window.toggleDropdown = function (event, trigger) {
+            event.preventDefault(); event.stopPropagation();
+            var c = trigger.nextElementSibling; if (!c) return;
+            var open = c.classList.contains("show");
+            document.querySelectorAll(".dropdown-content.show,.mega-menu.show").forEach(function (el) { el.classList.remove("show"); });
+            if (!open) c.classList.add("show");
+        };
+    }
+    </script>
+    <script src="js/vimal27-enhancements.js?v=left1"></script>
+<script src="js/vp-search.js?v=1"></script>
+</body>
+</html>

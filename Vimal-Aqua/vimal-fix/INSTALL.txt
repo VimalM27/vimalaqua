@@ -1,0 +1,33 @@
+VIMAL OFFERS v2  (Offers menu -> offers page, limited-time popup after the app popup)
+====================================================================================
+
+COPY INTO YOUR PROJECT (replace when asked)
+  index.html                          REPLACE  (your current index.html + the 2 popup lines; or add them yourself, see below)
+  offers.html                         REPLACE  (now reads offers from js/offers-data.js)
+  js/offers-data.js                   NEW      <- the ONE place to edit offers (dates, codes, text)
+  js/vimal-home-offer-popup.js        REPLACE
+  css/vimal-home-offer-popup.css      REPLACE
+  js/navbar.js                        REPLACE  (Offers menu now links to offers.html)
+
+If you prefer to edit index.html yourself, it needs exactly these two lines
+(they were MISSING from your live site, which is why the popup never showed, even with ?offerPopup=1):
+  <head>, after the app-popup stylesheet:  <link rel="stylesheet" href="css/vimal-home-offer-popup.css?v=3">
+  bottom, after the app-popup script:      <script src="js/vimal-home-offer-popup.js?v=3"></script>
+
+CACHE: change navbar.js?v=32 to navbar.js?v=34 in your pages:
+  sed -i -E 's/navbar\.js\?v=[0-9]+/navbar.js?v=34/g' *.html
+
+HOW IT WORKS
+  * Menu "🔥 Offers" (desktop + mobile) opens offers.html: all live / coming-up / recently ended offers.
+  * Home page order: welcome popup -> "Download the app" popup -> offer popup.
+  * The offer popup shows the LIVE offer from js/offers-data.js with an "Offer ends in" countdown, the code
+    (Copy also stores it so the cart can apply it, like on offers.html), "Shop this offer" and "See all offers".
+  * If nothing is live, it announces the next offer if it starts within 45 days ("Offer starts in" countdown).
+    Change UPCOMING_DAYS at the top of the popup JS (0 = show only live offers).
+    With today's dates: Diwali ended 11 Nov, so until 15 Dec it shows Christmas Joy as "COMING SOON".
+  * Several live offers: the one ending first is shown.
+  * Frequency: every home-page load (FREQUENCY = "session" or "day" to show less).
+  * Test: yourwebsite/index.html?offerPopup=1   (F12 console explains if it is not shown)
+
+KEEP IN SYNC: offers.html and the popup both read js/offers-data.js. The discount numbers there must match the
+coupon rows in supabase-coupons.sql, otherwise the page promises something checkout will not give.

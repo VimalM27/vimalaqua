@@ -1,0 +1,654 @@
+From d714fc4b88b8416b4db8a718eb881319f550858b Mon Sep 17 00:00:00 2001
+From: Vendor <vendor@local>
+Date: Sun, 27 Dec 2026 09:38:30 +0000
+Subject: [PATCH] Vendor onboarding rebuilt for the live seller_applications
+ schema
+
+---
+ admin-seller-applications.html |   1 +
+ js/admin-vendor-id.js          |  28 +++++
+ js/partner-dashboard.js        | 189 ++++++++++++++-----------------
+ seller-dashboard.html          |   2 +-
+ supabase-vendor-onboarding.sql | 196 ++++++++++++++++-----------------
+ 5 files changed, 204 insertions(+), 212 deletions(-)
+ create mode 100644 js/admin-vendor-id.js
+
+diff --git a/admin-seller-applications.html b/admin-seller-applications.html
+index 34db2e0..f4755ec 100644
+--- a/admin-seller-applications.html
++++ b/admin-seller-applications.html
+@@ -1022,5 +1022,6 @@ loadDashboard();
+     <script src="js/vimal27-enhancements.js"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
++<script src="js/admin-vendor-id.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/js/admin-vendor-id.js b/js/admin-vendor-id.js
+new file mode 100644
+index 0000000..39ef686
+--- /dev/null
++++ b/js/admin-vendor-id.js
+@@ -0,0 +1,28 @@
++/* Adds "View ID" and the vendor code to each row of the seller applications table. */
++(function () {
++  var body = document.getElementById('applicationBody');
++  if (!body) return;
++  async function view(id) {
++    var res = await supabaseClient.from('seller_documents').select('*').eq('seller_application_id', id).order('created_at', { ascending: false }).limit(1);
++    if (res.error) return alert('Could not load the ID proof: ' + res.error.message);
++    if (!res.data || !res.data.length) return alert('This vendor has not uploaded an ID proof yet.');
++    var tab = window.open('', '_blank');
++    var link = await supabaseClient.storage.from('seller-kyc-docs').createSignedUrl(res.data[0].storage_path, 60);
++    if (link.error) { if (tab) tab.close(); return alert('Could not open the file: ' + link.error.message); }
++    if (tab) { tab.opener = null; tab.location.href = link.data.signedUrl; } else location.href = link.data.signedUrl;
++  }
++  function decorate() {
++    body.querySelectorAll('tr').forEach(function (row) {
++      var select = row.querySelector('select[onchange*="changeApplicationStatus"]');
++      if (!select || row.querySelector('[data-view-id]')) return;
++      var id = (select.getAttribute('onchange').match(/'([0-9a-f-]+)'/i) || [])[1];
++      if (!id) return;
++      var b = document.createElement('button');
++      b.type = 'button'; b.className = 'refresh'; b.dataset.viewId = id; b.textContent = 'View ID'; b.style.marginRight = '8px';
++      b.onclick = function () { view(id); };
++      select.parentNode.insertBefore(b, select);
++    });
++  }
++  new MutationObserver(decorate).observe(body, { childList: true });
++  decorate();
++})();
+diff --git a/js/partner-dashboard.js b/js/partner-dashboard.js
+index 4849062..a861ed6 100644
+--- a/js/partner-dashboard.js
++++ b/js/partner-dashboard.js
+@@ -15,7 +15,7 @@ const DOCS = [
+ const MAX_FILE = 5 * 1024 * 1024;
+ const OK_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+ 
+-let user = null, profile = null, isActive = false, isVerified = false, products = [], docs = [], orders = [], csvRows = [], addMode = "manual";
++let user = null, profile = null, details = null, isVerified = false, products = [], docs = [], orders = [], csvRows = [], addMode = "manual";
+ 
+ function flash(text, type) {
+   $("topMsg").innerHTML = `<div class="ptn-msg ${type === "ok" ? "ok" : "err"}">${esc(text)}</div>`;
+@@ -40,51 +40,64 @@ async function init() {
+   user = session.user;
+   $("sellerEmail").textContent = user.email || "";
+ 
+-  const { data: p, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).single();
+-  if (error || !p) { $("shopName").textContent = "🏪 Partner profile not found"; flash("Your partner profile could not be loaded. Please contact support.", "err"); return; }
+-  profile = p;
+-  const today = new Date().toISOString().split("T")[0];
+-  isActive = p.subscription_status === "active" && !!p.plan_expiry && p.plan_expiry >= today;
+-
+-  isVerified = ["approved", "verified"].includes(String(p.verification_status || "").toLowerCase());
++  const app = await supabaseClient.from("seller_applications").select("*").eq("user_id", user.id).maybeSingle();
++  if (app.error) { $("shopName").textContent = "🏪 Could not load your shop"; flash("Please try again or contact support. (" + app.error.message + ")", "err"); return; }
++  if (!app.data) return askShop();
++  profile = app.data;
++  details = (await supabaseClient.from("vendor_details").select("*").eq("user_id", user.id).maybeSingle()).data || null;
++  isVerified = profile.status === "approved";
+   renderHeader();
+   fillCategorySelect();
+   renderProfile();
+   await Promise.all([loadProducts(), loadDocs(), loadOrders()]);
+   renderChecklist();
+   renderAddGate();
+-  const needsId = !isVerified && !docs.some(d => d.doc_type === "id_proof");
+-  showTab((location.hash || (needsId ? "#documents" : "#overview")).slice(1));
++  showTab((location.hash || (!isVerified && !docs.length ? "#documents" : "#overview")).slice(1));
++}
++
++/* an account with no shop application yet (for example an older signup) */
++function askShop() {
++  $("shopName").textContent = "🏪 Set up your shop";
++  $("subscribeBtn").hidden = $("viewShopBtn").hidden = $("pdNav").hidden = true;
++  $("topMsg").innerHTML = `<form class="ptn-card" id="shopForm"><h3>Tell us about your shop</h3>
++    <div class="ptn-field"><label>Shop name</label><input id="s_shop" required></div>
++    <div class="ptn-field"><label>Your name</label><input id="s_owner" required></div>
++    <div class="ptn-field"><label>Mobile number</label><input id="s_phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></div>
++    <button class="ptn-btn solid" type="submit">Continue</button></form>`;
++  $("shopForm").addEventListener("submit", async e => {
++    e.preventDefault();
++    const { error } = await supabaseClient.from("seller_applications").insert([{ user_id: user.id, shop_name: $("s_shop").value.trim(),
++      owner_name: $("s_owner").value.trim(), phone: $("s_phone").value.trim(), email: user.email, status: "pending" }]);
++    if (error) return alert(error.message);
++    location.reload();
++  });
+ }
+ 
+ function renderHeader() {
+   $("shopName").textContent = "🏪 " + (profile.shop_name || "My Shop");
+-  const v = String(profile.verification_status || "pending").toLowerCase();
+-  const vCls = ["approved", "verified"].includes(v) ? "ok" : ["rejected", "suspended"].includes(v) ? "bad" : "warn";
+-  const vTxt = { approved: "Verified partner", verified: "Verified partner", pending: "Verification pending", under_review: "Under review", rejected: "Verification rejected", suspended: "Suspended" }[v] || v;
+-  $("badges").innerHTML =
+-    `<span class="ptn-badge ${vCls}">${esc(vTxt)}</span>` +
++  const v = profile.status || "pending";
++  const vCls = v === "approved" ? "ok" : ["rejected", "suspended"].includes(v) ? "bad" : "warn";
++  const vTxt = { approved: "Verified partner", pending: "Verification pending", under_review: "Under review", rejected: "Verification rejected", suspended: "Suspended" }[v] || v;
++  $("badges").innerHTML = `<span class="ptn-badge ${vCls}">${esc(vTxt)}</span>` +
+     (profile.vendor_code ? `<span class="ptn-badge mute">Vendor code: ${esc(profile.vendor_code)}</span>` : "") +
+-    (isActive ? `<span class="ptn-badge ok">${esc(profile.plan_name || "Plan")} · expires ${esc(profile.plan_expiry)}</span>`
+-              : `<span class="ptn-badge bad">No active subscription</span>`);
+-  $("subscribeBtn").textContent = isActive ? "Change plan" : "Subscribe to sell";
++    (profile.admin_notes && v !== "approved" ? `<span class="ptn-badge mute">Note: ${esc(profile.admin_notes)}</span>` : "");
++  $("subscribeBtn").hidden = true;
+   $("viewShopBtn").href = "marketplace.html?seller=" + encodeURIComponent(user.id);
+   $("viewShopBtn").textContent = "View my shop";
++  $("viewShopBtn").hidden = !isVerified;
+ }
+ 
+ function renderChecklist() {
+-  const complete = !!(profile.shop_address && profile.account_number && profile.ifsc);
+   const items = [
+-    [isVerified || docs.some(d => d.doc_type === "id_proof"), 'Upload one ID proof', 'documents'],
++    [isVerified || docs.length > 0, 'Upload one ID proof', 'documents'],
+     [isVerified, 'Get verified by our team', null],
+-    [isActive, 'Activate a subscription plan', null],
+     [products.length > 0, 'List your first product', 'add'],
+-    [complete, 'Complete your profile (needed for payouts)', 'profile']
++    [!!details, 'Complete your profile (needed for payouts)', 'profile']
+   ];
+   $("checklist").innerHTML = items.map(([done, label, tab]) =>
+     `<li class="${done ? "done" : ""}"><span class="t">${done ? "✓" : ""}</span>${tab && !done ? `<a href="#${tab}" data-go="${tab}">${esc(label)}</a>` : esc(label)}</li>`).join("");
+   $("checklist").querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); showTab(a.dataset.go); }));
+-  $("docDot").hidden = isVerified || docs.some(d => d.doc_type === "id_proof");
++  $("docDot").hidden = isVerified || docs.length > 0;
+ }
+ 
+ /* ---------- products ---------- */
+@@ -94,7 +107,7 @@ async function loadProducts() {
+   products = data || [];
+   $("pCount").textContent = products.length;
+   $("stTotal").textContent = products.length;
+-  $("stLive").textContent = products.filter(p => p.is_active !== false && isActive && isVerified).length;
++  $("stLive").textContent = products.filter(p => p.is_active !== false && isVerified).length;
+   $("stLow").textContent = products.filter(p => p.stock > 0 && p.stock <= 5).length;
+   renderProducts();
+   $("latestProducts").innerHTML = products.length
+@@ -137,14 +150,14 @@ function openEdit(id) {
+   editId = id;
+   $("e_name").textContent = p.product_name;
+   $("e_price").value = p.price; $("e_stock").value = p.stock;
+-  $("e_url").value = p.product_url || ""; $("e_desc").value = p.description || "";
++  $("e_url").value = ""; $("e_desc").value = p.description || "";
+   $("editDlg").showModal();
+ }
+ $("e_cancel").onclick = () => $("editDlg").close();
+ $("editForm").addEventListener("submit", async e => {
+   e.preventDefault();
+   const price = Number($("e_price").value), stock = parseInt($("e_stock").value, 10), url = $("e_url").value.trim();
+-  if (!(price >= 0) || !(stock >= 0)) return alert("Enter a valid price and stock.");
++  if (!(price > 0) || !(stock >= 0)) return alert("Enter a valid price and stock.");
+   if (url && !isHttps(url)) return alert("Website link must start with https://");
+   const { error } = await supabaseClient.from("products")
+     .update({ price, stock, description: $("e_desc").value.trim() })
+@@ -158,14 +171,10 @@ function fillCategorySelect() {
+   $("f_cat").innerHTML = `<option value="">Select…</option>` + CATEGORIES.map(c => `<option>${esc(c)}</option>`).join("");
+ }
+ function renderAddGate() {
+-  if (isActive && isVerified) {
+-    $("addGate").innerHTML = `<div class="ptn-msg ok">Listing as vendor <b>${esc(profile.vendor_code || "")}</b>. The code is added to every product automatically.</div>`;
+-    $("addCard").style.display = ""; return;
+-  }
+-  $("addCard").style.display = "none";
+-  $("addGate").innerHTML = !isVerified
+-    ? `<div class="ptn-msg err">You can add products once your ID is verified. <a href="#documents" style="color:#ffd36b">Upload ID proof →</a></div>`
+-    : `<div class="ptn-msg err">An active subscription is required to list products. <a href="subscription.html" style="color:#ffd36b">Subscribe now →</a></div>`;
++  $("addCard").style.display = isVerified ? "" : "none";
++  $("addGate").innerHTML = isVerified
++    ? `<div class="ptn-msg ok">Listing as vendor <b>${esc(profile.vendor_code || "")}</b>. The code is added to every product automatically.</div>`
++    : `<div class="ptn-msg err">You can add products once your ID is verified. <a href="#documents" style="color:#ffd36b">Upload ID proof →</a></div>`;
+ }
+ $("addSeg").addEventListener("click", e => {
+   const b = e.target.closest("button[data-mode]"); if (!b) return;
+@@ -191,7 +200,7 @@ $("productForm").addEventListener("submit", async e => {
+   const name = $("f_name").value.trim(), cat = $("f_cat").value, price = Number($("f_price").value),
+         stock = parseInt($("f_stock").value, 10), url = $("f_url").value.trim(), imgUrl = $("f_imgurl").value.trim();
+   if (!name || !cat) return flash("Product name and category are required.", "err");
+-  if (!(price >= 0) || $("f_price").value === "") return flash("Enter a valid price.", "err");
++  if (!(price > 0)) return flash("Enter a valid price.", "err");
+   if (!(stock >= 0)) return flash("Enter a valid stock quantity.", "err");
+   if (addMode === "website" && !isHttps(url)) return flash("Enter the product page link (must start with https://).", "err");
+   if (imgUrl && !isHttps(imgUrl)) return flash("Image link must start with https://", "err");
+@@ -201,7 +210,7 @@ $("productForm").addEventListener("submit", async e => {
+     const { error } = await supabaseClient.from("products").insert([{
+       shop_owner_id: user.id, product_name: name, category: cat, brand: $("f_brand").value.trim() || null,
+       price, stock, image_url, description: $("f_desc").value.trim(),
+-      product_url: addMode === "website" ? url : null, source: addMode === "website" ? "website" : "manual"
++      source: "manual"
+     }]);
+     if (error) throw error;
+     $("productForm").reset(); flash("✅ Product published to the marketplace.", "ok");
+@@ -246,7 +255,7 @@ $("csvFile").addEventListener("change", async e => {
+     const cat = CATEGORIES.find(c => c.toLowerCase() === (o.category || "").toLowerCase());
+     if (!o.name) errs.push(`Row ${line}: name is empty`);
+     if (!cat) errs.push(`Row ${line}: category must be one of ${CATEGORIES.join(", ")}`);
+-    if (o.price === "" || !(price >= 0)) errs.push(`Row ${line}: invalid price`);
++    if (!(price > 0)) errs.push(`Row ${line}: invalid price`);
+     if (o.stock === "" || !Number.isInteger(stock) || stock < 0) errs.push(`Row ${line}: invalid stock`);
+     if (o.image_url && !isHttps(o.image_url)) errs.push(`Row ${line}: image_url must start with https://`);
+     if (o.product_url && !isHttps(o.product_url)) errs.push(`Row ${line}: product_url must start with https://`);
+@@ -268,41 +277,20 @@ $("csvSubmit").onclick = async () => {
+   await loadProducts(); renderChecklist();
+ };
+ 
+-/* ---------- documents (write-once) ---------- */
++/* ---------- ID proof: one file ---------- */
+ async function loadDocs() {
+-  const { data } = await supabaseClient.from("seller_documents").select("*").eq("seller_id", user.id);
++  const { data, error } = await supabaseClient.from("seller_documents").select("*").eq("seller_application_id", profile.id).order("created_at", { ascending: false });
+   docs = data || [];
+-  // Pick up files uploaded during signup (before this table existed / before login) so they show as submitted.
+-  try {
+-    const { data: files } = await supabaseClient.storage.from("seller-kyc-docs").list(user.id);
+-    for (const f of (files || [])) {
+-      const key = f.name.replace(/\.[^.]+$/, "").replace(/-/g, "_");
+-      if (DOCS.some(d => d.key === key) && !docs.some(d => d.doc_type === key)) {
+-        const { data: row } = await supabaseClient.from("seller_documents")
+-          .insert([{ seller_id: user.id, doc_type: key, file_path: `${user.id}/${f.name}`, file_name: f.name }]).select().single();
+-        if (row) docs.push(row);
+-      }
+-    }
+-  } catch (e) { /* non-fatal */ }
++  if (error) { $("docGrid").innerHTML = `<div class="ptn-msg err">Could not load your documents.</div>`; return; }
+   renderDocs();
+ }
+ function renderDocs() {
+-  $("docGrid").innerHTML = DOCS.map(d => {
+-    const row = docs.find(x => x.doc_type === d.key);
+-    if (row) {
+-      const st = row.review_status || "submitted";
+-      const cls = st === "approved" ? "ok" : st === "rejected" ? "bad" : "mute";
+-      return `<div class="ptn-doc locked"><h4>${esc(d.title)} <span class="ptn-badge ${cls}">${esc(st)}</span></h4>
+-        <p>${esc(d.hint)}</p>
+-        <div class="file">📎 ${esc(row.file_name || "document")}<br><small>Submitted ${esc(new Date(row.uploaded_at).toLocaleDateString("en-IN"))} · 🔒 Locked</small></div>
+-        ${row.admin_note ? `<div class="file"><small>Note from team: ${esc(row.admin_note)}</small></div>` : ""}
+-        <button class="ptn-btn sm" data-view="${esc(row.file_path)}">👁 View my file</button></div>`;
+-    }
+-    return `<div class="ptn-doc"><h4>${esc(d.title)}${d.required ? ` <span class="ptn-badge warn">Required</span>` : ""}</h4>
+-      <p>${esc(d.hint)} · JPG, PNG, WebP or PDF, max 5 MB</p>
+-      <input type="file" id="doc_${esc(d.key)}" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+-      <button class="ptn-btn sm solid" data-upload="${esc(d.key)}">⬆ Upload (one time)</button></div>`;
+-  }).join("");
++  const d = DOCS[0], row = docs[0];
++  const again = !row || profile.status === "rejected";
++  $("docGrid").innerHTML = `<div class="ptn-doc${row ? " locked" : ""}"><h4>${esc(d.title)} <span class="ptn-badge ${isVerified ? "ok" : row ? "mute" : "warn"}">${isVerified ? "Verified" : row ? "Submitted" : "Required"}</span></h4>
++    <p>${esc(d.hint)} · JPG, PNG, WebP or PDF, max 5 MB</p>` +
++    (row ? `<div class="file">📎 Submitted ${esc(new Date(row.created_at).toLocaleDateString("en-IN"))}</div><button class="ptn-btn sm" data-view="${esc(row.storage_path)}">👁 View my file</button> ` : "") +
++    (again ? `<input type="file" id="doc_id_proof" accept="image/jpeg,image/png,image/webp,application/pdf" hidden><button class="ptn-btn sm solid" data-upload="id_proof">⬆ Upload ID proof</button>` : "") + `</div>`;
+ }
+ $("docGrid").addEventListener("click", async e => {
+   const v = e.target.closest("[data-view]"), u = e.target.closest("[data-upload]");
+@@ -314,19 +302,19 @@ $("docGrid").addEventListener("click", async e => {
+   if (u) $("doc_" + u.dataset.upload).click();
+ });
+ $("docGrid").addEventListener("change", async e => {
+-  const inp = e.target; if (!inp.id || !inp.id.startsWith("doc_") || !inp.files[0]) return;
+-  const key = inp.id.slice(4), file = inp.files[0], def = DOCS.find(d => d.key === key);
++  const inp = e.target; if (inp.id !== "doc_id_proof" || !inp.files[0]) return;
++  const file = inp.files[0];
+   if (!OK_TYPES.includes(file.type)) { inp.value = ""; return flash("Only JPG, PNG, WebP or PDF files are allowed.", "err"); }
+   if (file.size > MAX_FILE) { inp.value = ""; return flash("File must be under 5 MB.", "err"); }
+-  if (!confirm(`Submit "${file.name}" as your ${def.title}?\n\nOnce submitted it cannot be changed or deleted.`)) { inp.value = ""; return; }
++  if (!confirm(`Submit "${file.name}" as your ID proof?`)) { inp.value = ""; return; }
+   const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+-  const path = `${user.id}/${key.replace(/_/g, "-")}.${ext}`;
++  const path = `${user.id}/id-proof-${Date.now()}.${ext}`;
+   const up = await supabaseClient.storage.from("seller-kyc-docs").upload(path, file, { upsert: false, contentType: file.type });
+-  if (up.error) { inp.value = ""; return flash(/exist|duplicate/i.test(up.error.message) ? "This document was already submitted and is locked." : up.error.message, "err"); }
+-  const { data: row, error } = await supabaseClient.from("seller_documents")
+-    .insert([{ seller_id: user.id, doc_type: key, file_path: path, file_name: file.name }]).select().single();
++  if (up.error) { inp.value = ""; return flash(up.error.message, "err"); }
++  const { error } = await supabaseClient.from("seller_documents")
++    .insert([{ seller_application_id: profile.id, document_type: "id_proof", storage_path: path, uploaded_by: user.id }]);
+   if (error) return flash("File uploaded but could not be recorded. Please contact support. (" + error.message + ")", "err");
+-  docs.push(row); renderDocs(); renderChecklist(); flash(`✅ ${def.title} submitted and locked.`, "ok");
++  await loadDocs(); renderChecklist(); flash("✅ ID proof submitted. We will verify it soon.", "ok");
+ });
+ 
+ /* ---------- orders ---------- */
+@@ -343,53 +331,36 @@ async function loadOrders() {
+ 
+ /* ---------- profile ---------- */
+ let revealed = false;
+-/* asked after signup; each can be filled once, then it is locked by the database */
++/* asked after signup; saved once */
+ const MORE = [["shop_address", "Shop address"], ["city", "City"], ["state", "State"], ["pincode", "PIN code", /^\d{6}$/],
+-  ["account_holder", "Account holder name"], ["account_number", "Bank account number", /^\d{9,18}$/], ["ifsc", "IFSC code", /^[A-Z]{4}0[A-Z0-9]{6}$/], ["bank_name", "Bank name"]];
++  ["account_holder", "Account holder name"], ["account_number", "Bank account number", /^\d{9,18}$/], ["ifsc", "IFSC code", /^[A-Z]{4}0[A-Z0-9]{6}$/], ["bank_name", "Bank name (optional)"]];
+ $("moreForm").addEventListener("submit", async e => {
+   e.preventDefault();
+-  const patch = {};
++  const row = { user_id: user.id };
+   for (const inp of $("moreFields").querySelectorAll("input")) {
+     const k = inp.dataset.k, rule = MORE.find(m => m[0] === k), v = k === "ifsc" ? inp.value.trim().toUpperCase() : inp.value.trim();
+-    if (!v) continue;
+-    if (rule[2] && !rule[2].test(v)) return flash("Please check the " + rule[1] + ".", "err");
+-    patch[k] = v;
++    if (!v && k !== "bank_name") return flash("Please fill in " + rule[1] + ".", "err");
++    if (v && rule[2] && !rule[2].test(v)) return flash("Please check the " + rule[1] + ".", "err");
++    row[k] = v || null;
+   }
+-  if (!Object.keys(patch).length) return flash("Fill in at least one field.", "err");
+   if (!confirm("Save these details? They cannot be changed later without contacting us.")) return;
+-  const { error } = await supabaseClient.from("profiles").update(patch).eq("id", user.id);
++  const { error } = await supabaseClient.from("vendor_details").insert([row]);
+   if (error) return flash(error.message, "err");
+-  Object.assign(profile, patch); renderProfile(); renderChecklist(); flash("Profile saved.", "ok");
++  details = row; renderProfile(); renderChecklist(); flash("Profile saved.", "ok");
+ });
+ function renderProfile() {
+-  const p = profile, lock = `<span class="ptn-lock" title="Locked after submission">🔒</span>`;
+-  const m = (v, n) => revealed ? (v || "—") : mask(v, n);
+-  const rows = [
+-    ["Business type", p.business_type], ["Shop name", p.shop_name], ["Owner", p.owner_name], ["Email", user.email],
+-    ["Phone", p.phone], ["Address", [p.shop_address || p.address, p.city, p.state, p.pincode].filter(Boolean).join(", ")],
+-    ["PAN", m(p.pan_number, 2)], ["Aadhaar", m(p.aadhaar_number, 4)], ["GSTIN", p.gstin || "Not provided"],
+-    ["Bank", p.bank_name], ["Account holder", p.account_holder], ["Account no.", m(p.account_number, 4)], ["IFSC", p.ifsc]
+-  ];
+-  $("lockedInfo").innerHTML = rows.filter(([, v]) => v && v !== "—" && v !== "Not provided").map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || "—")} ${v ? lock : ""}</dd>`).join("");
+-  $("p_site").value = p.shop_website || ""; $("p_wa").value = p.whatsapp || ""; $("p_about").value = p.shop_description || "";
+-  const empty = MORE.filter(([k]) => !p[k]);
+-  $("moreCard").hidden = !empty.length;
+-  $("moreFields").innerHTML = empty.map(([k, label]) => `<div class="ptn-field"><label for="m_${k}">${label}</label><input id="m_${k}" data-k="${k}"></div>`).join("");
++  const p = Object.assign({}, profile, details || {}), lock = `<span class="ptn-lock" title="Locked after submission">🔒</span>`;
++  const m = (v, n) => revealed ? (v || "") : (v ? mask(v, n) : "");
++  const rows = [["Shop name", p.shop_name], ["Owner", p.owner_name], ["Email", user.email], ["Phone", p.phone],
++    ["Address", [p.shop_address, p.city, p.state, p.pincode].filter(Boolean).join(", ")],
++    ["Bank", p.bank_name], ["Account holder", p.account_holder], ["Account no.", m(p.account_number, 4)], ["IFSC", p.ifsc]];
++  $("lockedInfo").innerHTML = rows.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)} ${lock}</dd>`).join("");
++  $("moreCard").hidden = !!details;
++  $("moreFields").innerHTML = details ? "" : MORE.map(([k, label]) => `<div class="ptn-field"><label for="m_${k}">${label}</label><input id="m_${k}" data-k="${k}" value="${esc(profile[k] || "")}"></div>`).join("");
++  $("profileForm").closest(".ptn-card").hidden = true;
+   $("revealBtn").textContent = revealed ? "🙈 Hide full numbers" : "👁 Show full numbers";
+ }
+ $("revealBtn").addEventListener("click", () => { revealed = !revealed; renderProfile(); });
+-$("profileForm").addEventListener("submit", async e => {
+-  e.preventDefault();
+-  const site = $("p_site").value.trim(), wa = $("p_wa").value.trim();
+-  if (site && !isHttps(site)) return flash("Website must start with https://", "err");
+-  if (wa && !/^\d{10}$/.test(wa)) return flash("WhatsApp number must be 10 digits.", "err");
+-  $("p_save").disabled = true;
+-  const patch = { shop_website: site || null, whatsapp: wa || null, shop_description: $("p_about").value.trim() || null };
+-  const { error } = await supabaseClient.from("profiles").update(patch).eq("id", user.id);
+-  $("p_save").disabled = false;
+-  if (error) return flash(error.message, "err");
+-  Object.assign(profile, patch); renderChecklist(); flash("Profile updated.", "ok");
+-});
+ 
+ $("logoutBtn").onclick = async () => { await supabaseClient.auth.signOut(); location.href = "seller-login.html"; };
+ window.addEventListener("hashchange", () => showTab((location.hash || "#overview").slice(1)));
+diff --git a/seller-dashboard.html b/seller-dashboard.html
+index 6ded350..1448b82 100644
+--- a/seller-dashboard.html
++++ b/seller-dashboard.html
+@@ -313,7 +313,7 @@
+ 
+ <script src="js/supabaseClient.js"></script>
+ <script src="js/vp-xlsx.js"></script>
+-<script src="js/partner-dashboard.js"></script>
++<script src="js/partner-dashboard.js?v=live1"></script>
+ 
+     <script src="js/navbar.js?v=32"></script>
+     <script>
+diff --git a/supabase-vendor-onboarding.sql b/supabase-vendor-onboarding.sql
+index 3b3733b..e923906 100644
+--- a/supabase-vendor-onboarding.sql
++++ b/supabase-vendor-onboarding.sql
+@@ -1,107 +1,119 @@
+ -- =====================================================================
+--- VENDOR ONBOARDING  (run ONCE in Supabase > SQL Editor; safe to re-run)
+--- Needs supabase-orders.sql and supabase-partner-upgrade.sql already run.
++-- VENDOR PRODUCTS for the live schema (seller_applications based).
++-- Run ONCE in Supabase > SQL Editor. Safe to re-run. All-or-nothing.
++-- Only adds things: does not change signup, approval or existing rows
++-- (apart from giving approved vendors their code).
++-- "Verified vendor" = seller_applications.status is 'approved'.
+ -- =====================================================================
+ begin;
+ 
+-alter table public.profiles add column if not exists verification_status text default 'pending';
+-alter table public.profiles add column if not exists vendor_code text;
+-alter table public.profiles add column if not exists business_type text;
+-alter table public.profiles add column if not exists city text;
+-alter table public.profiles add column if not exists state text;
+-alter table public.profiles add column if not exists pincode text;
+-alter table public.profiles add column if not exists pan_number text;
+-alter table public.profiles add column if not exists aadhaar_number text;
+-alter table public.profiles add column if not exists gstin text;
+-alter table public.profiles add column if not exists account_holder text;
+-alter table public.profiles add column if not exists account_number text;
+-alter table public.profiles add column if not exists ifsc text;
+-alter table public.profiles add column if not exists bank_name text;
+-alter table public.profiles add column if not exists whatsapp text;
+-alter table public.profiles add column if not exists shop_website text;
+-alter table public.profiles add column if not exists shop_description text;
+-alter table public.products add column if not exists vendor_code text;
+-alter table public.vp_order_items add column if not exists vendor_id uuid;
+-alter table public.vp_order_items add column if not exists vendor_code text;
+-create unique index if not exists profiles_vendor_code_key on public.profiles(vendor_code);
++alter table public.seller_applications add column if not exists vendor_code text;
++create unique index if not exists seller_applications_vendor_code_key on public.seller_applications(vendor_code);
+ create sequence if not exists public.vp_vendor_seq start 1001;
+ 
+--- Signup no longer sends these, so they must be allowed to be empty.
+-do $$ declare c text; begin
+-  for c in select column_name from information_schema.columns
+-    where table_schema='public' and table_name='profiles' and is_nullable='NO'
+-      and column_name in ('business_type','phone','shop_address','city','state','pincode','pan_number',
+-                          'aadhaar_number','account_holder','account_number','ifsc','bank_name')
+-  loop execute format('alter table public.profiles alter column %I drop not null', c); end loop;
++-- if document_type is an enum, make sure it accepts 'id_proof'
++do $$ declare t regtype; begin
++  select a.atttypid::regtype into t from pg_attribute a join pg_type ty on ty.oid = a.atttypid
++   where a.attrelid = 'public.seller_documents'::regclass and a.attname = 'document_type' and ty.typtype = 'e';
++  if t is not null then execute format('alter type %s add value if not exists %L', t, 'id_proof'); end if;
+ end $$;
+ 
+--- 1. Only admins can set "verified" or the vendor code (vendors cannot verify themselves).
+-create or replace function public.vp_guard_profile() returns trigger
++-- 1. Vendor code on approval
++create or replace function public.vp_assign_vendor_code() returns trigger
+ language plpgsql security definer set search_path = public as $$
+ begin
+-  if not public.vp_is_admin() then
+-    if tg_op = 'INSERT' then
+-      new.verification_status := 'pending'; new.vendor_code := null;
+-    elsif auth.uid() is not null then
+-      new.verification_status := old.verification_status; new.vendor_code := old.vendor_code;
+-    end if;
+-  end if;
+-  if lower(coalesce(new.verification_status,'')) in ('approved','verified') and new.vendor_code is null then
++  if tg_op = 'UPDATE' then new.vendor_code := old.vendor_code; else new.vendor_code := null; end if;
++  if new.status::text = 'approved' and new.vendor_code is null then
+     new.vendor_code := 'VPV-' || nextval('public.vp_vendor_seq');
+   end if;
+   return new;
+ end $$;
+-drop trigger if exists vp_guard_profile on public.profiles;
+-create trigger vp_guard_profile before insert or update on public.profiles
+-  for each row execute function public.vp_guard_profile();
+-
+--- 2. Approving the ID proof (admin-partner-details.html) verifies the vendor.
+-create or replace function public.vp_sync_verification() returns trigger
+-language plpgsql security definer set search_path = public as $$
+-declare r record; s text;
+-begin
+-  if tg_op = 'DELETE' then r := old; s := 'pending';
+-  else r := new; s := case new.review_status when 'approved' then 'approved' when 'rejected' then 'rejected' else 'pending' end;
+-  end if;
+-  if r.doc_type = 'id_proof' and (tg_op <> 'INSERT' or s = 'approved') then
+-    update public.profiles set verification_status = s
+-     where id = r.seller_id and lower(coalesce(verification_status,'')) <> 'suspended';
+-  end if;
+-  return null;
+-end $$;
+-drop trigger if exists vp_sync_verification on public.seller_documents;
+-create trigger vp_sync_verification after insert or update or delete on public.seller_documents
+-  for each row execute function public.vp_sync_verification();
++drop trigger if exists vp_assign_vendor_code on public.seller_applications;
++create trigger vp_assign_vendor_code before insert or update on public.seller_applications
++  for each row execute function public.vp_assign_vendor_code();
++update public.seller_applications set status = status where status::text = 'approved' and vendor_code is null;
+ 
+--- 3. A shop is live only when verified AND subscribed.
+-create or replace function public.vp_is_verified(sid uuid) returns boolean
+-language sql stable security definer set search_path = public as $$
+-  select exists (select 1 from public.profiles
+-                 where id = sid and lower(coalesce(verification_status,'')) in ('approved','verified'));
+-$$;
+-create or replace function public.vp_shop_is_live(sid uuid) returns boolean
++create or replace function public.vp_vendor_ok(uid uuid) returns boolean
+ language sql stable security definer set search_path = public as $$
+-  select public.vp_is_verified(sid) and exists (select 1 from public.profiles
+-    where id = sid and subscription_status = 'active' and plan_expiry >= current_date);
++  select exists (select 1 from public.seller_applications where user_id = uid and status::text = 'approved');
+ $$;
+--- restrictive: applies even if an older, looser insert policy still exists
+-drop policy if exists "vendor must be verified" on public.products;
+-create policy "vendor must be verified" on public.products as restrictive for insert to authenticated
+-  with check (public.vp_shop_is_live(shop_owner_id) or public.vp_is_admin());
+ 
+--- 4. Stamp the vendor code on every product; no off-site "buy" links.
++-- 2. Payout and address details, filled once by the vendor after signup
++create table if not exists public.vendor_details (
++  user_id uuid primary key references auth.users(id) on delete cascade,
++  shop_address text not null, city text not null, state text not null, pincode text not null,
++  account_holder text not null, account_number text not null, ifsc text not null, bank_name text,
++  created_at timestamptz not null default now()
++);
++alter table public.vendor_details enable row level security;
++drop policy if exists "vendor details insert own" on public.vendor_details;
++create policy "vendor details insert own" on public.vendor_details for insert to authenticated with check (user_id = auth.uid());
++drop policy if exists "vendor details read" on public.vendor_details;
++create policy "vendor details read" on public.vendor_details for select to authenticated using (user_id = auth.uid() or public.is_admin());
++drop policy if exists "vendor details admin" on public.vendor_details;
++create policy "vendor details admin" on public.vendor_details for all to authenticated using (public.is_admin()) with check (public.is_admin());
++grant select, insert, update, delete on public.vendor_details to authenticated;
++
++-- 3. Products
++create table if not exists public.products (
++  id uuid primary key default gen_random_uuid(),
++  shop_owner_id uuid not null references auth.users(id) on delete cascade,
++  product_name text not null check (char_length(product_name) between 1 and 120),
++  category text not null,
++  price numeric(10,2) not null check (price > 0),
++  stock int not null default 0 check (stock >= 0),
++  brand text, description text, image_url text, source text default 'manual',
++  is_active boolean not null default true,
++  vendor_code text,
++  created_at timestamptz not null default now()
++);
+ create or replace function public.vp_stamp_product() returns trigger
+ language plpgsql security definer set search_path = public as $$
+ begin
+-  select vendor_code into new.vendor_code from public.profiles where id = new.shop_owner_id;
+-  if auth.uid() is not null and not public.vp_is_admin() then new.product_url := null; end if;
++  select vendor_code into new.vendor_code from public.seller_applications where user_id = new.shop_owner_id;
++  if auth.uid() is not null and not public.is_admin() then   -- only admins can hide or unhide
++    if tg_op = 'UPDATE' then new.is_active := old.is_active; else new.is_active := true; end if;
++  end if;
+   return new;
+ end $$;
+ drop trigger if exists vp_stamp_product on public.products;
+ create trigger vp_stamp_product before insert or update on public.products
+   for each row execute function public.vp_stamp_product();
+ 
+--- 5. Checkout: check vendor items against the database and record who sold them.
++alter table public.products enable row level security;
++drop policy if exists "products read" on public.products;
++create policy "products read" on public.products for select to anon, authenticated
++  using ((is_active and public.vp_vendor_ok(shop_owner_id)) or shop_owner_id = auth.uid() or public.is_admin());
++drop policy if exists "products vendor insert" on public.products;
++create policy "products vendor insert" on public.products for insert to authenticated
++  with check (shop_owner_id = auth.uid() and public.vp_vendor_ok(auth.uid()));
++drop policy if exists "products vendor update" on public.products;
++create policy "products vendor update" on public.products for update to authenticated
++  using ((shop_owner_id = auth.uid() and public.vp_vendor_ok(auth.uid())) or public.is_admin())
++  with check (shop_owner_id = auth.uid() or public.is_admin());
++drop policy if exists "products delete" on public.products;
++create policy "products delete" on public.products for delete to authenticated using (shop_owner_id = auth.uid() or public.is_admin());
++grant select on public.products to anon;
++grant select, insert, update, delete on public.products to authenticated;
++
++-- Product photos (public, each vendor writes only to their own folder)
++insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
++values ('product-images', 'product-images', true, 5242880, array['image/jpeg','image/png','image/webp'])
++on conflict (id) do nothing;
++drop policy if exists "vendors upload product images" on storage.objects;
++create policy "vendors upload product images" on storage.objects for insert to authenticated
++  with check (bucket_id = 'product-images' and (storage.foldername(name))[1] = auth.uid()::text and public.vp_vendor_ok(auth.uid()));
++
++-- 4. What shoppers may know about a vendor (no phone, email or address)
++drop view if exists public.public_shops;
++create view public.public_shops as
++  select user_id as id, shop_name, city, state, null::text as shop_description, vendor_code
++  from public.seller_applications where status::text = 'approved';
++grant select on public.public_shops to anon, authenticated;
++
++-- 5. Checkout: verify vendor items against the database and record the seller
++alter table public.vp_order_items add column if not exists vendor_id uuid;
++alter table public.vp_order_items add column if not exists vendor_code text;
+ create or replace function public.vp_check_vendor_item() returns trigger
+ language plpgsql security definer set search_path = public as $$
+ declare p public.products;
+@@ -109,11 +121,10 @@ begin
+   new.vendor_id := null; new.vendor_code := null;
+   if coalesce(new.product_slug,'') not like 'v-%' then return new; end if;
+   select * into p from public.products
+-   where id::text = substring(new.product_slug from 3)
+-     and coalesce(is_active,true) and public.vp_shop_is_live(shop_owner_id);
++   where id::text = substring(new.product_slug from 3) and is_active and public.vp_vendor_ok(shop_owner_id);
+   if not found then raise exception 'A partner product in your cart is no longer available. Please remove it.'; end if;
+   if new.unit_price <> p.price then raise exception 'The price of % has changed. Remove it from your cart and add it again.', p.product_name; end if;
+-  if new.qty > coalesce(p.stock,0) then raise exception 'Only % left of %.', coalesce(p.stock,0), p.product_name; end if;
++  if new.qty > p.stock then raise exception 'Only % left of %.', p.stock, p.product_name; end if;
+   new.vendor_id := p.shop_owner_id; new.vendor_code := p.vendor_code;
+   new.name := p.product_name || ' · ' || p.vendor_code;
+   new.category := p.category;
+@@ -124,36 +135,17 @@ drop trigger if exists vp_check_vendor_item on public.vp_order_items;
+ create trigger vp_check_vendor_item before insert on public.vp_order_items
+   for each row execute function public.vp_check_vendor_item();
+ 
+--- 6. A vendor sees their own sales, without customer details.
+ create or replace function public.vp_vendor_sales()
+ returns table(order_no text, ordered_at timestamptz, item text, qty int, amount numeric, order_status text, payment_status text)
+ language sql stable security definer set search_path = public as $$
+-  select o.order_no, o.created_at, i.name, i.qty, i.line_total, o.order_status, o.payment_status
++  select o.order_no::text, o.created_at, i.name::text, i.qty::int, i.line_total::numeric, o.order_status::text, o.payment_status::text
+   from public.vp_order_items i join public.vp_orders o on o.id = i.order_id
+   where i.vendor_id = auth.uid() order by o.created_at desc limit 100;
+ $$;
+ revoke all on function public.vp_vendor_sales() from public, anon;
+ grant execute on function public.vp_vendor_sales() to authenticated;
+ 
+--- 7. Customers no longer receive vendor phone, address or website.
+-drop view if exists public.public_shops;
+-create view public.public_shops as
+-  select id, shop_name, city, state, shop_description, vendor_code
+-  from public.profiles where public.vp_shop_is_live(id);
+-grant select on public.public_shops to anon, authenticated;
+-
+--- 8. Existing data: apply approvals already given and stamp codes.
+-update public.profiles p set verification_status = 'approved'
+- where exists (select 1 from public.seller_documents d where d.seller_id = p.id and d.doc_type = 'id_proof' and d.review_status = 'approved')
+-   and lower(coalesce(p.verification_status,'')) not in ('approved','verified','suspended');
+-update public.profiles set vendor_code = null
+- where vendor_code is null and lower(coalesce(verification_status,'')) in ('approved','verified');
+-update public.products set vendor_code = vendor_code;
+-
+ commit;
+-
+--- AFTER RUNNING: check that every verified vendor below is genuine (this used to be self-settable):
+--- select shop_name, owner_name, vendor_code from public.profiles where vendor_code is not null;
+--- PAYOUTS due per vendor (paid and delivered):
++-- Payouts due (paid and delivered):
+ -- select i.vendor_code, sum(i.line_total) from public.vp_order_items i join public.vp_orders o on o.id=i.order_id
+---  where i.vendor_id is not null and o.payment_status='paid' and o.order_status='delivered' group by 1;
++--  where i.vendor_id is not null and o.payment_status::text='paid' and o.order_status::text='delivered' group by 1;
+-- 
+2.43.0
+

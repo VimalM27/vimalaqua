@@ -1,0 +1,2795 @@
+From 8874744e6a876cca62aac8269b15a4d7cc8f47d2 Mon Sep 17 00:00:00 2001
+From: C <c@local>
+Date: Fri, 1 Jan 2027 23:51:46 +0000
+Subject: [PATCH] Ask me chatbot on all pages; repair broken guide script
+
+---
+ 3d-puzzles.html                  |   3 +-
+ 404.html                         |   1 +
+ about.html                       |   3 +-
+ accessories.html                 |   3 +-
+ action-figures.html              |   3 +-
+ admin-dashboard.html             |   2 +-
+ admin-moderation.html            |   2 +-
+ admin-payments.html              |   2 +-
+ admin-products.html              |   2 +-
+ admin-security.html              |   2 +-
+ admin-seller-applications.html   |   2 +-
+ admin-sellers.html               |   2 +-
+ admin-tools.html                 |   2 +-
+ adopt-pets.html                  |   1 +
+ adult-board-games.html           |   3 +-
+ antique.html                     |   3 +-
+ aquariums.html                   |   3 +-
+ art-sets.html                    |   3 +-
+ art.html                         |   3 +-
+ badminton.html                   |   3 +-
+ balls.html                       |   3 +-
+ basketball.html                  |   3 +-
+ bath-toys.html                   |   3 +-
+ bird-toys.html                   |   3 +-
+ birds.html                       |   3 +-
+ board-games.html                 |   3 +-
+ brain-teasers.html               |   3 +-
+ building.html                    |   3 +-
+ cancellation-policy.html         |   3 +-
+ card-games.html                  |   3 +-
+ care-guide.html                  |   3 +-
+ careers.html                     |   1 +
+ carrom.html                      |   3 +-
+ cars.html                        |   3 +-
+ cart.html                        |   3 +-
+ cat-toys.html                    |   3 +-
+ cats.html                        |   3 +-
+ checkers.html                    |   3 +-
+ checkout.html                    |   3 +-
+ chess.html                       |   3 +-
+ chew-toys.html                   |   3 +-
+ classic-games.html               |   3 +-
+ clay.html                        |   3 +-
+ coding.html                      |   3 +-
+ collectibles.html                |   3 +-
+ construction.html                |   3 +-
+ contact.html                     |   3 +-
+ craft.html                       |   3 +-
+ creative-hobbies.html            |   3 +-
+ cricket.html                     |   3 +-
+ diecast.html                     |   3 +-
+ diy.html                         |   3 +-
+ doctor-sets.html                 |   3 +-
+ dog-toys.html                    |   3 +-
+ dogs.html                        |   3 +-
+ dolls.html                       |   3 +-
+ drawing.html                     |   3 +-
+ drones.html                      |   3 +-
+ educational.html                 |   3 +-
+ experiments.html                 |   3 +-
+ family-games.html                |   3 +-
+ faq.html                         |   3 +-
+ fidget.html                      |   3 +-
+ fish.html                        |   3 +-
+ foods.html                       |   3 +-
+ football.html                    |   3 +-
+ frisbee.html                     |   3 +-
+ gaming.html                      |   3 +-
+ group-games.html                 |   3 +-
+ guide-aquarium-cycling.html      |   3 +-
+ guide-bird-care.html             |   3 +-
+ guide-fish-tank-maintenance.html |   3 +-
+ guide-hamster-care.html          |   3 +-
+ guide-kitten-care.html           |   3 +-
+ guide-pet-feeding.html           |   3 +-
+ guide-puppy-care.html            |   3 +-
+ guide-rabbit-care.html           |   3 +-
+ guide-reptile-care.html          |   3 +-
+ index.html                       | 292 +------------------------------
+ indoor-games.html                |   3 +-
+ interactive-pet.html             |   3 +-
+ interactive.html                 |   3 +-
+ js/crm-lead.js                   |   5 -
+ js/vf-chat.js                    | 139 +++++++++++++++
+ js/vimal27-enhancements.js       | 106 +++++++++++
+ large-puzzles.html               |   3 +-
+ learning.html                    |   3 +-
+ login.html                       |   3 +-
+ marketplace.html                 |   3 +-
+ mechanical-puzzles.html          |   3 +-
+ memory-games.html                |   3 +-
+ miniatures.html                  |   3 +-
+ model-building.html              |   3 +-
+ model-kits.html                  |   3 +-
+ montessori.html                  |   3 +-
+ musical-baby.html                |   3 +-
+ musical.html                     |   3 +-
+ my-orders.html                   |   1 +
+ mystery.html                     |   3 +-
+ new-arrivals.html                |   3 +-
+ new.html                         |   3 +-
+ novelty.html                     |   3 +-
+ offers.html                      |   3 +-
+ order-checkout.html              |   1 +
+ painting.html                    |   3 +-
+ party-games.html                 |   3 +-
+ pet-plush.html                   |   3 +-
+ pet-purchase-policy.html         |   3 +-
+ pets.html                        |   3 +-
+ plants.html                      |   3 +-
+ playsets.html                    |   3 +-
+ pretend-play.html                |   3 +-
+ privacy-policy.html              |   3 +-
+ product.html                     |   3 +-
+ push-pull.html                   |   3 +-
+ puzzles.html                     |   3 +-
+ rattles.html                     |   3 +-
+ rc.html                          |   3 +-
+ return-refund-policy.html        |   3 +-
+ robotics.html                    |   3 +-
+ science.html                     |   3 +-
+ scooters.html                    |   3 +-
+ scratchers.html                  |   3 +-
+ search-results.html              |   3 +-
+ seller-dashboard.html            |   3 +-
+ seller-login.html                |   3 +-
+ seller-signup.html               |   3 +-
+ seller-terms.html                |   3 +-
+ sensory.html                     |   3 +-
+ sewing.html                      |   3 +-
+ shape-sorters.html               |   3 +-
+ shipping-policy.html             |   3 +-
+ signup.html                      |   3 +-
+ small-pet-toys.html              |   3 +-
+ small-pets.html                  |   3 +-
+ smart-toys.html                  |   3 +-
+ soft-toys.html                   |   3 +-
+ stacking.html                    |   3 +-
+ stem.html                        |   3 +-
+ strategy.html                    |   3 +-
+ subscription.html                |   3 +-
+ success.html                     |   3 +-
+ teethers.html                    |   3 +-
+ terms-conditions.html            |   3 +-
+ toys.html                        |   3 +-
+ treasure-gifts.html              |   3 +-
+ trivia.html                      |   3 +-
+ used-items.html                  |   1 +
+ water-toys.html                  |   3 +-
+ wishlist.html                    |   3 +-
+ 150 files changed, 526 insertions(+), 434 deletions(-)
+ create mode 100644 js/vf-chat.js
+
+diff --git a/3d-puzzles.html b/3d-puzzles.html
+index 8b06349..3338a19 100644
+--- a/3d-puzzles.html
++++ b/3d-puzzles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/404.html b/404.html
+index 39741ba..ddbb5c0 100644
+--- a/404.html
++++ b/404.html
+@@ -17,5 +17,6 @@ img{max-width:180px;height:auto}
+ <h1>Page not found</h1>
+ <p>That page doesn’t exist or has moved.</p>
+ <p><a href="/">Home</a> <a href="/pets">Pets</a> <a href="/foods">Pet Food</a> <a href="/aquariums">Aquariums</a> <a href="/toys">Toys</a> <a href="/contact">Contact</a></p>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/about.html b/about.html
+index 37ad1fc..9cf4b4d 100644
+--- a/about.html
++++ b/about.html
+@@ -640,7 +640,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ 
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+diff --git a/accessories.html b/accessories.html
+index 058cb1e..f6ccd97 100644
+--- a/accessories.html
++++ b/accessories.html
+@@ -276,7 +276,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/action-figures.html b/action-figures.html
+index 2163c8e..b9625c5 100644
+--- a/action-figures.html
++++ b/action-figures.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/admin-dashboard.html b/admin-dashboard.html
+index 846572f..79812ab 100644
+--- a/admin-dashboard.html
++++ b/admin-dashboard.html
+@@ -873,7 +873,7 @@ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+     <script src="js/treasure-admin-dashboard.js?v=1"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-moderation.html b/admin-moderation.html
+index d42e84d..8a75d86 100644
+--- a/admin-moderation.html
++++ b/admin-moderation.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-payments.html b/admin-payments.html
+index b667018..0c2b45c 100644
+--- a/admin-payments.html
++++ b/admin-payments.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-products.html b/admin-products.html
+index a526780..e3b9edf 100644
+--- a/admin-products.html
++++ b/admin-products.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-security.html b/admin-security.html
+index d5604c4..8b503c9 100644
+--- a/admin-security.html
++++ b/admin-security.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-seller-applications.html b/admin-seller-applications.html
+index 1bc715d..54b587a 100644
+--- a/admin-seller-applications.html
++++ b/admin-seller-applications.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-sellers.html b/admin-sellers.html
+index 38af5ff..4b83832 100644
+--- a/admin-sellers.html
++++ b/admin-sellers.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/admin-tools.html b/admin-tools.html
+index 07a911f..eabc841 100644
+--- a/admin-tools.html
++++ b/admin-tools.html
+@@ -1019,7 +1019,7 @@ document.getElementById("refreshAllBtn").addEventListener("click",loadDashboard)
+ loadDashboard();
+ </script>
+ <script src="js/admin-patch.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/admin-pro.js?v=1"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+diff --git a/adopt-pets.html b/adopt-pets.html
+index 9e5a38b..8084626 100644
+--- a/adopt-pets.html
++++ b/adopt-pets.html
+@@ -63,5 +63,6 @@
+ <script src="js/adopt-pets-data.js"></script>
+ <script src="js/adopt-pets.js"></script>
+ <script src="js/navbar.js"></script>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/adult-board-games.html b/adult-board-games.html
+index 146204c..21e2738 100644
+--- a/adult-board-games.html
++++ b/adult-board-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/antique.html b/antique.html
+index 543159d..e05e27f 100644
+--- a/antique.html
++++ b/antique.html
+@@ -249,7 +249,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/aquariums.html b/aquariums.html
+index 4b79717..c5d3a1e 100644
+--- a/aquariums.html
++++ b/aquariums.html
+@@ -253,7 +253,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/art-sets.html b/art-sets.html
+index d0f5f6a..5925313 100644
+--- a/art-sets.html
++++ b/art-sets.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/art.html b/art.html
+index b8c90c9..53d4d10 100644
+--- a/art.html
++++ b/art.html
+@@ -217,7 +217,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/badminton.html b/badminton.html
+index 3d0b1ea..081d63c 100644
+--- a/badminton.html
++++ b/badminton.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/balls.html b/balls.html
+index 9a26927..da6b0c3 100644
+--- a/balls.html
++++ b/balls.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/basketball.html b/basketball.html
+index f43db21..ad79fb7 100644
+--- a/basketball.html
++++ b/basketball.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/bath-toys.html b/bath-toys.html
+index 3bc0be1..7196dca 100644
+--- a/bath-toys.html
++++ b/bath-toys.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/bird-toys.html b/bird-toys.html
+index 5c57f4c..67aaefa 100644
+--- a/bird-toys.html
++++ b/bird-toys.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/birds.html b/birds.html
+index 4ef9a24..82d57c7 100644
+--- a/birds.html
++++ b/birds.html
+@@ -285,7 +285,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/board-games.html b/board-games.html
+index 581f9e0..6ed6f1e 100644
+--- a/board-games.html
++++ b/board-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/brain-teasers.html b/brain-teasers.html
+index a0aa093..8b02575 100644
+--- a/brain-teasers.html
++++ b/brain-teasers.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/building.html b/building.html
+index 73c4eb5..4bff63f 100644
+--- a/building.html
++++ b/building.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cancellation-policy.html b/cancellation-policy.html
+index 59552d6..2dc0994 100644
+--- a/cancellation-policy.html
++++ b/cancellation-policy.html
+@@ -188,7 +188,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/card-games.html b/card-games.html
+index a745919..e1a9be9 100644
+--- a/card-games.html
++++ b/card-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/care-guide.html b/care-guide.html
+index 423acd6..affa5ba 100644
+--- a/care-guide.html
++++ b/care-guide.html
+@@ -195,7 +195,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/careers.html b/careers.html
+index 96faa14..8b9f8d4 100644
+--- a/careers.html
++++ b/careers.html
+@@ -221,5 +221,6 @@
+ <script src="js/script.js"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/carrom.html b/carrom.html
+index 155ff25..bc32cf9 100644
+--- a/carrom.html
++++ b/carrom.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cars.html b/cars.html
+index e2a4ebc..d96f7b6 100644
+--- a/cars.html
++++ b/cars.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cart.html b/cart.html
+index d017614..4d3f5de 100644
+--- a/cart.html
++++ b/cart.html
+@@ -261,7 +261,8 @@ cart = cart.map(item => ({
+ renderCart();
+ </script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cat-toys.html b/cat-toys.html
+index 0df01ab..42d70c6 100644
+--- a/cat-toys.html
++++ b/cat-toys.html
+@@ -215,7 +215,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cats.html b/cats.html
+index 8154bef..8bffc6d 100644
+--- a/cats.html
++++ b/cats.html
+@@ -236,7 +236,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/checkers.html b/checkers.html
+index 1319e15..cf7e4fd 100644
+--- a/checkers.html
++++ b/checkers.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/checkout.html b/checkout.html
+index 570da0a..3bb89d3 100644
+--- a/checkout.html
++++ b/checkout.html
+@@ -435,7 +435,8 @@ init();
+         };
+     }
+     </script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/chess.html b/chess.html
+index 5a682f8..13d4699 100644
+--- a/chess.html
++++ b/chess.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/chew-toys.html b/chew-toys.html
+index 392bb70..6a47e1a 100644
+--- a/chew-toys.html
++++ b/chew-toys.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/classic-games.html b/classic-games.html
+index bf3c166..313c6a0 100644
+--- a/classic-games.html
++++ b/classic-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/clay.html b/clay.html
+index ac16808..5a86fa2 100644
+--- a/clay.html
++++ b/clay.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/coding.html b/coding.html
+index bce65ee..6bcf3d3 100644
+--- a/coding.html
++++ b/coding.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/collectibles.html b/collectibles.html
+index 774d4e5..6210f08 100644
+--- a/collectibles.html
++++ b/collectibles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/construction.html b/construction.html
+index 16145d1..1fb493e 100644
+--- a/construction.html
++++ b/construction.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/contact.html b/contact.html
+index 0c4a204..ef583c6 100644
+--- a/contact.html
++++ b/contact.html
+@@ -315,7 +315,8 @@ function sendMail(){
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/script.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+diff --git a/craft.html b/craft.html
+index 562a0cd..d4a50ef 100644
+--- a/craft.html
++++ b/craft.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/creative-hobbies.html b/creative-hobbies.html
+index 2371b0b..448b22c 100644
+--- a/creative-hobbies.html
++++ b/creative-hobbies.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/cricket.html b/cricket.html
+index efbce1c..b517fd8 100644
+--- a/cricket.html
++++ b/cricket.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/diecast.html b/diecast.html
+index 4ecac14..fcd493b 100644
+--- a/diecast.html
++++ b/diecast.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/diy.html b/diy.html
+index da2c35d..74d7bc7 100644
+--- a/diy.html
++++ b/diy.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/doctor-sets.html b/doctor-sets.html
+index c3286bb..f9b52e4 100644
+--- a/doctor-sets.html
++++ b/doctor-sets.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/dog-toys.html b/dog-toys.html
+index a246a4f..0cf92dd 100644
+--- a/dog-toys.html
++++ b/dog-toys.html
+@@ -215,7 +215,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/dogs.html b/dogs.html
+index 0b9e010..61d4200 100644
+--- a/dogs.html
++++ b/dogs.html
+@@ -343,7 +343,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/dolls.html b/dolls.html
+index e6d0f14..9e4532d 100644
+--- a/dolls.html
++++ b/dolls.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/drawing.html b/drawing.html
+index 873747c..1e42e32 100644
+--- a/drawing.html
++++ b/drawing.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/drones.html b/drones.html
+index b041d36..25a00af 100644
+--- a/drones.html
++++ b/drones.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/educational.html b/educational.html
+index e125aae..a12ec4f 100644
+--- a/educational.html
++++ b/educational.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/experiments.html b/experiments.html
+index 0ca4361..1d2729d 100644
+--- a/experiments.html
++++ b/experiments.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/family-games.html b/family-games.html
+index bcff5d9..cd87ab8 100644
+--- a/family-games.html
++++ b/family-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/faq.html b/faq.html
+index 8b2ebc2..3b6f46f 100644
+--- a/faq.html
++++ b/faq.html
+@@ -313,7 +313,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/script.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/fidget.html b/fidget.html
+index b36d28e..6697681 100644
+--- a/fidget.html
++++ b/fidget.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/fish.html b/fish.html
+index 75921a9..855dd89 100644
+--- a/fish.html
++++ b/fish.html
+@@ -854,7 +854,8 @@ function closeImagePopup(){
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/foods.html b/foods.html
+index 7a08a77..c433fa7 100644
+--- a/foods.html
++++ b/foods.html
+@@ -219,7 +219,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/football.html b/football.html
+index 7e5e9d6..f9d18ea 100644
+--- a/football.html
++++ b/football.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/frisbee.html b/frisbee.html
+index bb1dc04..f80a1de 100644
+--- a/frisbee.html
++++ b/frisbee.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/gaming.html b/gaming.html
+index be106c7..6db2189 100644
+--- a/gaming.html
++++ b/gaming.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/group-games.html b/group-games.html
+index 7500033..47d602a 100644
+--- a/group-games.html
++++ b/group-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/guide-aquarium-cycling.html b/guide-aquarium-cycling.html
+index eb9b199..d984901 100644
+--- a/guide-aquarium-cycling.html
++++ b/guide-aquarium-cycling.html
+@@ -197,7 +197,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-bird-care.html b/guide-bird-care.html
+index a6238fc..00d5095 100644
+--- a/guide-bird-care.html
++++ b/guide-bird-care.html
+@@ -197,7 +197,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-fish-tank-maintenance.html b/guide-fish-tank-maintenance.html
+index 7ec1e60..31b17dd 100644
+--- a/guide-fish-tank-maintenance.html
++++ b/guide-fish-tank-maintenance.html
+@@ -210,7 +210,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-hamster-care.html b/guide-hamster-care.html
+index 4dc6200..2ccd50a 100644
+--- a/guide-hamster-care.html
++++ b/guide-hamster-care.html
+@@ -196,7 +196,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-kitten-care.html b/guide-kitten-care.html
+index 109eb10..bd72e3c 100644
+--- a/guide-kitten-care.html
++++ b/guide-kitten-care.html
+@@ -199,7 +199,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-pet-feeding.html b/guide-pet-feeding.html
+index a0e7dc3..54be13e 100644
+--- a/guide-pet-feeding.html
++++ b/guide-pet-feeding.html
+@@ -193,7 +193,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-puppy-care.html b/guide-puppy-care.html
+index afb229b..8d624f6 100644
+--- a/guide-puppy-care.html
++++ b/guide-puppy-care.html
+@@ -205,7 +205,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-rabbit-care.html b/guide-rabbit-care.html
+index 046cde6..fee3016 100644
+--- a/guide-rabbit-care.html
++++ b/guide-rabbit-care.html
+@@ -191,7 +191,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/guide-reptile-care.html b/guide-reptile-care.html
+index 671ba67..6f16a94 100644
+--- a/guide-reptile-care.html
++++ b/guide-reptile-care.html
+@@ -191,7 +191,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/index.html b/index.html
+index 0d1c182..a75c5e5 100644
+--- a/index.html
++++ b/index.html
+@@ -799,237 +799,7 @@ body .stat-box.rv:not(.rv-anim):hover{
+ 
+ </section>
+ 
+-<div id="vf-chat-bubble" onclick="vfToggleChat()">
+-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="2">
+-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+-  </svg>
+-</div>
+- 
+-<div id="vf-chat-window">
+-  <div id="vf-chat-header">
+-    <span>Chat with Vimal Pets & Toys</span>
+-    <span id="vf-chat-close" onclick="vfToggleChat()">&times;</span>
+-  </div>
+- 
+-  <div id="vf-chat-body"></div>
+- 
+-  <form id="vf-chat-input-row" onsubmit="return vfHandleSubmit(event)">
+-    <input type="text" id="vf-chat-input" placeholder="Type your answer..." autocomplete="off" />
+-    <button type="submit">
+-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2">
+-        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+-      </svg>
+-    </button>
+-  </form>
+-</div>
+- 
+-<style>
+-  #vf-chat-bubble {
+-    position: fixed;
+-    bottom: 24px;
+-    right: 24px;
+-    width: 58px;
+-    height: 58px;
+-    border-radius: 50%;
+-    background: #0c447c;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    cursor: pointer;
+-    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+-    z-index: 9998;
+-    transition: transform 0.15s ease;
+-  }
+-  #vf-chat-bubble:hover { transform: scale(1.06); }
+- 
+-  #vf-chat-window {
+-    position: fixed;
+-    bottom: 96px;
+-    right: 24px;
+-    width: 320px;
+-    max-width: calc(100vw - 32px);
+-    height: 440px;
+-    max-height: calc(100vh - 140px);
+-    background: #fff;
+-    border-radius: 14px;
+-    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+-    display: none;
+-    flex-direction: column;
+-    overflow: hidden;
+-    z-index: 9999;
+-    font-family: Arial, sans-serif;
+-  }
+-  #vf-chat-window.vf-open { display: flex; }
+- 
+-  #vf-chat-header {
+-    background: #0c447c;
+-    color: #fff;
+-    padding: 14px 16px;
+-    font-size: 15px;
+-    font-weight: bold;
+-    display: flex;
+-    justify-content: space-between;
+-    align-items: center;
+-  }
+-  #vf-chat-close { cursor: pointer; font-size: 20px; line-height: 1; }
+- 
+-  #vf-chat-body {
+-    flex: 1;
+-    padding: 14px;
+-    overflow-y: auto;
+-    background: #f4f7fb;
+-    display: flex;
+-    flex-direction: column;
+-    gap: 10px;
+-  }
+- 
+-  .vf-msg {
+-    max-width: 80%;
+-    padding: 9px 13px;
+-    border-radius: 14px;
+-    font-size: 13.5px;
+-    line-height: 1.4;
+-  }
+-  .vf-msg.bot {
+-    background: #e6f1fb;
+-    color: #042c53;
+-    align-self: flex-start;
+-    border-bottom-left-radius: 4px;
+-  }
+-  .vf-msg.user {
+-    background: #0c447c;
+-    color: #fff;
+-    align-self: flex-end;
+-    border-bottom-right-radius: 4px;
+-  }
+- 
+-  #vf-chat-input-row {
+-    display: flex;
+-    gap: 8px;
+-    padding: 10px;
+-    border-top: 1px solid #e2e2e2;
+-    background: #fff;
+-  }
+-  #vf-chat-input {
+-    flex: 1;
+-    border: 1px solid #ccc;
+-    border-radius: 20px;
+-    padding: 8px 14px;
+-    font-size: 13.5px;
+-    outline: none;
+-  }
+-  #vf-chat-input:focus { border-color: #0c447c; }
+-  #vf-chat-input-row button {
+-    background: #0c447c;
+-    border: none;
+-    border-radius: 50%;
+-    width: 36px;
+-    height: 36px;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    cursor: pointer;
+-    flex-shrink: 0;
+-  }
+-</style>
+- 
+-<!-- EmailJS SDK -->
+-<script>
+-  // ---------------------------------------------------------
+-  // SETUP REQUIRED — fill these in from your EmailJS account
+-  // (sign up free at https://www.emailjs.com)
+-  // 1. Add an Email Service  -> copy its Service ID
+-  // 2. Create an Email Template with variables:
+-  //    {{name}}, {{email}}, {{message}}  -> copy its Template ID
+-  // 3. Account -> General -> copy your Public Key
+-  // ---------------------------------------------------------
+-  const VF_EMAILJS_PUBLIC_KEY  = "_bKOBVl00wVYTb-9k";
+-  const VF_EMAILJS_SERVICE_ID  = "service_etdxaxq";
+-  const VF_EMAILJS_TEMPLATE_ID = "template_ts6zubd";
+-
+- 
+-  const vfBody = document.getElementById('vf-chat-body');
+-  const vfInput = document.getElementById('vf-chat-input');
+-  const vfWindow = document.getElementById('vf-chat-window');
+- 
+-  let vfStep = 0; // 0 = ask name, 1 = ask email, 2 = ask message, 3 = done
+-  let vfData = { name: '', email: '', message: '' };
+-  let vfStarted = false;
+- 
+-  function vfToggleChat() {
+-    vfWindow.classList.toggle('vf-open');
+-    if (vfWindow.classList.contains('vf-open') && !vfStarted) {
+-      vfStarted = true;
+-      vfBotSay("Hi! Welcome to Vimal Pets & Toys 🐾 What's your name?");
+-    }
+-  }
+- 
+-  function vfBotSay(text) {
+-    const el = document.createElement('div');
+-    el.className = 'vf-msg bot';
+-    el.textContent = text;
+-    vfBody.appendChild(el);
+-    vfBody.scrollTop = vfBody.scrollHeight;
+-  }
+- 
+-  function vfUserSay(text) {
+-    const el = document.createElement('div');
+-    el.className = 'vf-msg user';
+-    el.textContent = text;
+-    vfBody.appendChild(el);
+-    vfBody.scrollTop = vfBody.scrollHeight;
+-  }
+- 
+-  function vfIsValidEmail(str) {
+-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
+-  }
+- 
+-  function vfHandleSubmit(e) {
+-    e.preventDefault();
+-    const value = vfInput.value.trim();
+-    if (!value) return false;
+- 
+-    vfUserSay(value);
+-    vfInput.value = '';
+- 
+-    if (vfStep === 0) {
+-      vfData.name = value;
+-      vfStep = 1;
+-      setTimeout(() => vfBotSay(`Nice to meet you, ${vfData.name}! What's your email address?`), 300);
+- 
+-    } else if (vfStep === 1) {
+-      if (!vfIsValidEmail(value)) {
+-        setTimeout(() => vfBotSay("That doesn't look like a valid email. Could you try again?"), 300);
+-        return false;
+-      }
+-      vfData.email = value;
+-      vfStep = 2;
+-      setTimeout(() => vfBotSay("Great! What can we help you with?"), 300);
+- 
+-    } else if (vfStep === 2) {
+-      vfData.message = value;
+-      vfStep = 3;
+-      setTimeout(() => {
+-        vfBotSay("Thanks! Sending this to our team now...");
+-        vfSendEmail();
+-      }, 300);
+-    }
+-    return false;
+-  }
+- 
+-  function vfSendEmail() {
+-    emailjs.send(VF_EMAILJS_SERVICE_ID, VF_EMAILJS_TEMPLATE_ID, {
+-      name: vfData.name,
+-      email: vfData.email,
+-      message: vfData.message
+-    }).then(() => {
+-      vfBotSay("You're all set! We'll get back to you soon. 🐶");
+-    }).catch((err) => {
+-      console.error('EmailJS error:', err);
+-      vfBotSay("Hmm, something went wrong sending that. Please try again later.");
+-    });
+-  }
+-</script>
++
+ 
+ <footer class="footer">
+ 
+@@ -1235,63 +1005,7 @@ document.getElementById("searchInput").addEventListener("keypress", function(e){
+     }
+ });
+ </script>
+-<!-- Ask me bubble -->
+-<div id="askBubble">Ask me 👋</div>
+-
+-<style>
+-  /* Bubble: sits to the left of the chat button */
+-  #askBubble {
+-    position: fixed;
+-    right: 100px;      /* distance from the right edge: adjust to your button */
+-    bottom: 38px;      /* align vertically with the button: adjust */
+-    background: #fff;
+-    color: #0a1a3a;
+-    font: 600 14px/1 Arial, sans-serif;
+-    padding: 10px 16px;
+-    border-radius: 20px;
+-    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+-    z-index: 9999;
+-    cursor: pointer;
+-    opacity: 0;
+-    animation: askIn .5s ease 1.5s forwards, askFloat 2s ease-in-out 2s infinite;
+-  }
+-  /* Little arrow pointing to the button */
+-  #askBubble::after {
+-    content: "";
+-    position: absolute;
+-    right: -6px; top: 50%;
+-    width: 12px; height: 12px;
+-    background: #fff;
+-    transform: translateY(-50%) rotate(45deg);
+-  }
+-  @keyframes askIn    { from {opacity:0; transform:translateX(20px)} to {opacity:1; transform:translateX(0)} }
+-  @keyframes askFloat { 0%,100% {transform:translateX(0)} 50% {transform:translateX(-6px)} }
+-
+-  /* Pulse ring on the chat button: change the selector to match yours */
+-  #vf-chat-bubble { position: fixed; }
+-  #vf-chat-bubble::before {
+-    content: "";
+-    position: absolute; inset: 0;
+-    border-radius: 50%;
+-    background: rgba(13,71,120,.5);
+-    z-index: -1;
+-    animation: askPulse 2s ease-out infinite;
+-  }
+-  @keyframes askPulse { 0% {transform:scale(1); opacity:.7} 100% {transform:scale(1.6); opacity:0} }
+-</style>
+ 
+-<script>
+-  const bubble = document.getElementById('askBubble');
+-
+-  // Clicking the bubble opens the chat
+-  bubble.addEventListener('click', () => vfToggleChat());
+-
+-  // Hide the bubble whenever the chat window is open, show it again when closed
+-  const chatWin = document.getElementById('vf-chat-window');
+-  new MutationObserver(() => {
+-    bubble.style.display = chatWin.classList.contains('vf-open') ? 'none' : '';
+-  }).observe(chatWin, { attributes: true, attributeFilter: ['class'] });
+-</script>
+ 
+ <script src="js/navbar.js?v=32"></script>
+ <script src="js/vimal-home-app-popup.js?v=1"></script>
+@@ -1302,13 +1016,13 @@ document.getElementById("searchInput").addEventListener("keypress", function(e){
+ <script src="js/counter-script.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+ <script src="js/crm-lead.js"></script>
+ <script src="js/vp-search.js?v=1"></script>
+-<script src="js/vf-voice.js?v=2"></script>
+ <script>
+ /* Premium scroll-reveal for the home page */
+ (function(){
+diff --git a/indoor-games.html b/indoor-games.html
+index 9584ffb..be23d4f 100644
+--- a/indoor-games.html
++++ b/indoor-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/interactive-pet.html b/interactive-pet.html
+index c1dc005..d246f68 100644
+--- a/interactive-pet.html
++++ b/interactive-pet.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/interactive.html b/interactive.html
+index 9592fd2..8be8753 100644
+--- a/interactive.html
++++ b/interactive.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/js/crm-lead.js b/js/crm-lead.js
+index 06c59b1..cae9b56 100644
+--- a/js/crm-lead.js
++++ b/js/crm-lead.js
+@@ -5,11 +5,6 @@
+     if (!window.supabaseClient && typeof supabaseClient === 'undefined') return Promise.resolve({ error: new Error('offline') });
+     return supabaseClient.from('crm_leads').insert([lead]);
+   }
+-  var chat = window.vfSendEmail;
+-  if (chat) window.vfSendEmail = function () {
+-    save({ name: vfData.name.slice(0, 120), email: vfData.email.slice(0, 150), message: vfData.message.slice(0, 2000), source: 'chatbot' }).then(function (r) { if (r.error) console.warn('Lead not saved:', r.error.message); });
+-    return chat.apply(this, arguments);
+-  };
+   /* contact page: the existing email send is unchanged; a copy is saved as a lead */
+   var mail = window.sendMail, field = document.getElementById('subject');
+   if (mail && field) window.sendMail = function () {
+diff --git a/js/vf-chat.js b/js/vf-chat.js
+new file mode 100644
+index 0000000..994f47f
+--- /dev/null
++++ b/js/vf-chat.js
+@@ -0,0 +1,139 @@
++/* The "Ask me" chatbot, shared by every customer page. Edit it here. */
++if (!document.getElementById('vf-chat-window')) {
++  const vfStyle = document.createElement('style');
++  vfStyle.textContent = "\n  #vf-chat-bubble {\n    position: fixed;\n    bottom: 24px;\n    right: 24px;\n    width: 58px;\n    height: 58px;\n    border-radius: 50%;\n    background: #0c447c;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    cursor: pointer;\n    box-shadow: 0 4px 14px rgba(0,0,0,0.25);\n    z-index: 9998;\n    transition: transform 0.15s ease;\n  }\n  #vf-chat-bubble:hover { transform: scale(1.06); }\n \n  #vf-chat-window {\n    position: fixed;\n    bottom: 96px;\n    right: 24px;\n    width: 320px;\n    max-width: calc(100vw - 32px);\n    height: 440px;\n    max-height: calc(100vh - 140px);\n    background: #fff;\n    border-radius: 14px;\n    box-shadow: 0 10px 40px rgba(0,0,0,0.25);\n    display: none;\n    flex-direction: column;\n    overflow: hidden;\n    z-index: 9999;\n    font-family: Arial, sans-serif;\n  }\n  #vf-chat-window.vf-open { display: flex; }\n \n  #vf-chat-header {\n    background: #0c447c;\n    color: #fff;\n    padding: 14px 16px;\n    font-size: 15px;\n    font-weight: bold;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n  }\n  #vf-chat-close { cursor: pointer; font-size: 20px; line-height: 1; }\n \n  #vf-chat-body {\n    flex: 1;\n    padding: 14px;\n    overflow-y: auto;\n    background: #f4f7fb;\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n  }\n \n  .vf-msg {\n    max-width: 80%;\n    padding: 9px 13px;\n    border-radius: 14px;\n    font-size: 13.5px;\n    line-height: 1.4;\n  }\n  .vf-msg.bot {\n    background: #e6f1fb;\n    color: #042c53;\n    align-self: flex-start;\n    border-bottom-left-radius: 4px;\n  }\n  .vf-msg.user {\n    background: #0c447c;\n    color: #fff;\n    align-self: flex-end;\n    border-bottom-right-radius: 4px;\n  }\n \n  #vf-chat-input-row {\n    display: flex;\n    gap: 8px;\n    padding: 10px;\n    border-top: 1px solid #e2e2e2;\n    background: #fff;\n  }\n  #vf-chat-input {\n    flex: 1;\n    border: 1px solid #ccc;\n    border-radius: 20px;\n    padding: 8px 14px;\n    font-size: 13.5px;\n    outline: none;\n  }\n  #vf-chat-input:focus { border-color: #0c447c; }\n  #vf-chat-input-row button {\n    background: #0c447c;\n    border: none;\n    border-radius: 50%;\n    width: 36px;\n    height: 36px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    cursor: pointer;\n    flex-shrink: 0;\n  }\n\n  /* Bubble: sits to the left of the chat button */\n  #askBubble {\n    position: fixed;\n    right: 100px;      /* distance from the right edge: adjust to your button */\n    bottom: 38px;      /* align vertically with the button: adjust */\n    background: #fff;\n    color: #0a1a3a;\n    font: 600 14px/1 Arial, sans-serif;\n    padding: 10px 16px;\n    border-radius: 20px;\n    box-shadow: 0 4px 14px rgba(0,0,0,.25);\n    z-index: 9999;\n    cursor: pointer;\n    opacity: 0;\n    animation: askIn .5s ease 1.5s forwards, askFloat 2s ease-in-out 2s infinite;\n  }\n  /* Little arrow pointing to the button */\n  #askBubble::after {\n    content: \"\";\n    position: absolute;\n    right: -6px; top: 50%;\n    width: 12px; height: 12px;\n    background: #fff;\n    transform: translateY(-50%) rotate(45deg);\n  }\n  @keyframes askIn    { from {opacity:0; transform:translateX(20px)} to {opacity:1; transform:translateX(0)} }\n  @keyframes askFloat { 0%,100% {transform:translateX(0)} 50% {transform:translateX(-6px)} }\n\n  /* Pulse ring on the chat button: change the selector to match yours */\n  #vf-chat-bubble { position: fixed; }\n  #vf-chat-bubble::before {\n    content: \"\";\n    position: absolute; inset: 0;\n    border-radius: 50%;\n    background: rgba(13,71,120,.5);\n    z-index: -1;\n    animation: askPulse 2s ease-out infinite;\n  }\n  @keyframes askPulse { 0% {transform:scale(1); opacity:.7} 100% {transform:scale(1.6); opacity:0} }\n\n  /* keep page-wide button/input styles from reshaping the chat */\n  #vf-chat-window, #vf-chat-window * { box-sizing: border-box; }\n  #vf-chat-input-row { margin: 0; max-width: none; background: #fff; }\n  #vf-chat-input-row input#vf-chat-input { flex: 1; width: auto; min-width: 0; margin: 0; height: 38px; background: #fff; color: #111; }\n  #vf-chat-input-row button { width: 36px !important; min-width: 36px; height: 36px; margin: 0 !important; padding: 0 !important; }\n";
++  document.head.appendChild(vfStyle);
++  document.body.insertAdjacentHTML('beforeend', "<div id=\"vf-chat-bubble\" onclick=\"vfToggleChat()\">\n  <svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"white\" stroke-width=\"2\">\n    <path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/>\n  </svg>\n</div>\n \n<div id=\"vf-chat-window\">\n  <div id=\"vf-chat-header\">\n    <span>Chat with Vimal Pets & Toys</span>\n    <span id=\"vf-chat-close\" onclick=\"vfToggleChat()\">&times;</span>\n  </div>\n \n  <div id=\"vf-chat-body\"></div>\n \n  <form id=\"vf-chat-input-row\" onsubmit=\"return vfHandleSubmit(event)\">\n    <input type=\"text\" id=\"vf-chat-input\" placeholder=\"Type your answer...\" autocomplete=\"off\" />\n    <button type=\"submit\">\n      <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"white\" stroke-width=\"2\">\n        <path d=\"M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z\"/>\n      </svg>\n    </button>\n  </form>\n</div>\n<div id=\"askBubble\">Ask me \ud83d\udc4b</div>");
++}
++
++/* load a script only when a page does not already have it */
++const vfLoaded = {};
++function vfNeed(missing, src) {
++  if (!missing) return Promise.resolve();
++  return vfLoaded[src] || (vfLoaded[src] = new Promise((done, fail) => {
++    const el = document.createElement('script');
++    el.src = src; el.onload = done; el.onerror = () => { delete vfLoaded[src]; fail(new Error('Could not load ' + src)); };
++    document.body.appendChild(el);
++  }));
++}
++/* keeps a copy of the enquiry in the CRM; the email is sent either way */
++function vfSaveLead() {
++  const lead = { name: vfData.name.slice(0, 120), email: vfData.email.slice(0, 150), message: vfData.message.slice(0, 2000), source: 'chatbot' };
++  vfNeed(!window.supabase, 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')
++    .then(() => vfNeed(typeof supabaseClient === 'undefined', '/js/supabaseClient.js'))
++    .then(() => supabaseClient.from('crm_leads').insert([lead]))
++    .then(r => { if (r.error) console.warn('Lead not saved:', r.error.message); })
++    .catch(e => console.warn('Lead not saved:', e.message));
++}
++
++  // ---------------------------------------------------------
++  // SETUP REQUIRED — fill these in from your EmailJS account
++  // (sign up free at https://www.emailjs.com)
++  // 1. Add an Email Service  -> copy its Service ID
++  // 2. Create an Email Template with variables:
++  //    {{name}}, {{email}}, {{message}}  -> copy its Template ID
++  // 3. Account -> General -> copy your Public Key
++  // ---------------------------------------------------------
++  const VF_EMAILJS_PUBLIC_KEY  = "_bKOBVl00wVYTb-9k";
++  const VF_EMAILJS_SERVICE_ID  = "service_etdxaxq";
++  const VF_EMAILJS_TEMPLATE_ID = "template_ts6zubd";
++
++ 
++  const vfBody = document.getElementById('vf-chat-body');
++  const vfInput = document.getElementById('vf-chat-input');
++  const vfWindow = document.getElementById('vf-chat-window');
++ 
++  let vfStep = 0; // 0 = ask name, 1 = ask email, 2 = ask message, 3 = done
++  let vfData = { name: '', email: '', message: '' };
++  let vfStarted = false;
++ 
++  function vfToggleChat() {
++    vfWindow.classList.toggle('vf-open');
++    if (vfWindow.classList.contains('vf-open') && !vfStarted) {
++      vfStarted = true;
++      vfBotSay("Hi! Welcome to Vimal Pets & Toys 🐾 What's your name?");
++    }
++  }
++ 
++  function vfBotSay(text) {
++    const el = document.createElement('div');
++    el.className = 'vf-msg bot';
++    el.textContent = text;
++    vfBody.appendChild(el);
++    vfBody.scrollTop = vfBody.scrollHeight;
++  }
++ 
++  function vfUserSay(text) {
++    const el = document.createElement('div');
++    el.className = 'vf-msg user';
++    el.textContent = text;
++    vfBody.appendChild(el);
++    vfBody.scrollTop = vfBody.scrollHeight;
++  }
++ 
++  function vfIsValidEmail(str) {
++    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
++  }
++ 
++  function vfHandleSubmit(e) {
++    e.preventDefault();
++    const value = vfInput.value.trim();
++    if (!value) return false;
++ 
++    vfUserSay(value);
++    vfInput.value = '';
++ 
++    if (vfStep === 0) {
++      vfData.name = value;
++      vfStep = 1;
++      setTimeout(() => vfBotSay(`Nice to meet you, ${vfData.name}! What's your email address?`), 300);
++ 
++    } else if (vfStep === 1) {
++      if (!vfIsValidEmail(value)) {
++        setTimeout(() => vfBotSay("That doesn't look like a valid email. Could you try again?"), 300);
++        return false;
++      }
++      vfData.email = value;
++      vfStep = 2;
++      setTimeout(() => vfBotSay("Great! What can we help you with?"), 300);
++ 
++    } else if (vfStep === 2) {
++      vfData.message = value;
++      vfStep = 3;
++      setTimeout(() => {
++        vfBotSay("Thanks! Sending this to our team now...");
++        vfSendEmail();
++      }, 300);
++    }
++    return false;
++  }
++ 
++  function vfSendEmail() {
++    vfSaveLead();
++    vfNeed(!window.emailjs, 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js').then(() => emailjs.send(VF_EMAILJS_SERVICE_ID, VF_EMAILJS_TEMPLATE_ID, {
++      name: vfData.name,
++      email: vfData.email,
++      message: vfData.message
++    }, VF_EMAILJS_PUBLIC_KEY)).then(() => {
++      vfBotSay("You're all set! We'll get back to you soon. 🐶");
++    }).catch((err) => {
++      console.error('EmailJS error:', err);
++      vfBotSay("Hmm, something went wrong sending that. Please try again later.");
++    });
++  }
++
++/* "Ask me" label */
++const vfAsk = document.getElementById('askBubble');
++vfAsk.addEventListener('click', () => vfToggleChat());
++new MutationObserver(() => { vfAsk.style.display = vfWindow.classList.contains('vf-open') ? 'none' : ''; })
++  .observe(vfWindow, { attributes: true, attributeFilter: ['class'] });
++
++/* product data is only needed once someone opens the chat */
++new MutationObserver((m, o) => {
++  if (!vfWindow.classList.contains('vf-open')) return;
++  o.disconnect();
++  vfNeed(!window.VPW_PRODUCTS, '/js/products-data.js').catch(e => console.warn(e.message));
++}).observe(vfWindow, { attributes: true, attributeFilter: ['class'] });
++
++/* voice input, spoken replies and product answers */
++vfNeed(true, '/js/vf-voice.js?v=3').catch(e => console.warn(e.message));
+diff --git a/js/vimal27-enhancements.js b/js/vimal27-enhancements.js
+index ef019ea..d19646a 100644
+--- a/js/vimal27-enhancements.js
++++ b/js/vimal27-enhancements.js
+@@ -348,6 +348,111 @@
+     document.addEventListener('mouseenter', function () { if (ready) { visible = true; bird.classList.add('on'); } });
+   }
+ 
++  /* ------------------------------------------------------------
++     VIMAL GUIDE - the boy mascot who welcomes visitors and shows
++     them how to use the site (treasure hunt, offers, pets, toys,
++     checkout, queries). Click him any time to open / close the help.
++     ------------------------------------------------------------ */
++  function addVimalGuide() {
++    if (document.getElementById('v27-guide')) return;
++    if (/^(admin.*|bill|seller-dashboard|partner-dashboard|treasure-admin.*)$/i.test(ROOT.replace(/\.html$/i, ''))) return;
++
++    const page = ROOT.replace(/\.html$/i, '').toLowerCase();
++    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
++    const WA = 'https://wa.me/917845452727';
++
++    // ---- what the guide can explain -------------------------------
++    const TOPICS = {
++      treasure: {
++        icon: '🎁', label: 'Treasure Hunt',
++        title: 'Treasure Hunt 🎁',
++        steps: [
++          'Look around the pages - golden ⭐ stars are hidden everywhere.',
++          'Tap a star when you spot it to open your treasure.',
++          'Tap the “Treasures” button at the bottom-left to see how many you have found.',
++          'Open Treasure Gifts to see and claim your rewards.'
++        ],
++        go: ['treasure-gifts.html', 'Open Treasure Gifts']
++      },
++      offers: {
++        icon: '🏷️', label: 'Get Offers',
++        title: 'Get the best offers 🏷️',
++        steps: [
++          'Open the Offers page to see all running deals.',
++          'Copy the coupon code of the offer you like.',
++          'Add your products to the cart, then paste the code in the coupon box.',
++          'Check New Arrivals too - fresh products often come with launch deals.'
++        ],
++        go: ['offers.html', 'See today’s offers']
++      },
++      pets: {
++        icon: '🐾', label: 'Pets & Pet Care',
++        title: 'Which pet are you looking for? 🐾',
++        pick: [
++          ['🐠 Fish', 'fish.html'], ['🪣 Aquariums', 'aquariums.html'],
++          ['🦜 Birds', 'birds.html'], ['🐶 Dogs', 'dogs.html'],
++          ['🐱 Cats', 'cats.html'], ['🐹 Small pets', 'small-pets.html'],
++          ['🍖 Pet food', 'foods.html'], ['🧰 Accessories', 'accessories.html']
++        ],
++        tip: 'Tip: read the Care Guide and Pet Purchase Policy before bringing a new pet home.',
++        links: [['Care Guide', 'care-guide.html'], ['Pet Purchase Policy', 'pet-purchase-policy.html']]
++      },
++      toys: {
++        icon: '🧸', label: 'Toys',
++        title: 'Find the perfect toy 🧸',
++        steps: [
++          'Open Toys and pick a category - puzzles, board games, soft toys, STEM and more.',
++          'Use the filters to narrow by what you like.',
++          'Tap ♡ to save a toy to your wishlist for later.',
++          'Visit New Arrivals to see the latest toys first.'
++        ],
++        go: ['toys.html', 'Browse toys']
++      },
++      checkout: {
++        icon: '🛒', label: 'Checkout Help',
++        title: 'How to place your order 🛒',
++        steps: [
++          'Open a product and tap Add to Cart.',
++          'Open your Cart, check the items and apply a coupon if you have one.',
++          'Tap Checkout and fill in your delivery details.',
++          'Confirm your order. You can track it any time in My Orders.'
++        ],
++        go: ['cart.html', 'Go to my cart'],
++        links: [['My Orders', 'my-orders.html'], ['Shipping Policy', 'shipping-policy.html']]
++      },
++      queries: {
++        icon: '❓', label: 'Ask a Question',
++        title: 'Need help? We’re here 💬',
++        steps: [
++          'Read the FAQ - most questions are answered there.',
++          'Still stuck? Message us on WhatsApp for the fastest reply.',
++          'You can also use the Contact page to reach the team.'
++        ],
++        go: [WA, 'Chat on WhatsApp', true],
++        links: [['FAQ', 'faq.html'], ['Contact', 'contact.html']]
++      }
++    };
++
++    // ---- greet according to the page the visitor is on -------------
++    let greeting = 'Hi! I’m your Vimal guide 👋 What would you like to do?';
++    let startTopic = null;
++    if (/^(cart|checkout|order-checkout)$/.test(page)) {
++      greeting = 'Ready to order? Let me walk you through it 👇';
++      startTopic = 'checkout';
++    } else if (/^(offers)$/.test(page)) {
++      greeting = 'Great choice! Here’s how to grab the deals 👇';
++      startTopic = 'offers';
++    } else if (/^(treasure-gifts)$/.test(page)) {
++      greeting = 'Welcome to the treasure room! Here’s how it works 👇';
++      startTopic = 'treasure';
++    } else if (/^(contact|faq)$/.test(page)) {
++      greeting = 'Need a hand? I can help 👇';
++      startTopic = 'queries';
++    } else if (/^(fish|aquariums|birds|dogs|cats|small-pets|pets|foods|accessories|care-guide)$/.test(page)) {
++      greeting = 'Looking for a pet or pet supplies? 🐾';
++    } else if (/^(toys|new|new-arrivals)$/.test(page)) {
++      greeting = 'Looking for toys? I can help 🧸';
++    }
+ 
+     // ---- styles ---------------------------------------------------
+     const css = document.createElement('style');
+@@ -550,6 +655,7 @@
+     addSearchEnhancement();
+     fixMobileBodyLayout();
+     addPhoenixCompanion();
++    addVimalGuide();
+ 
+     window.addEventListener('resize', fixMobileBodyLayout, { passive: true });
+ 
+diff --git a/large-puzzles.html b/large-puzzles.html
+index b7c9fa8..f2ce9c9 100644
+--- a/large-puzzles.html
++++ b/large-puzzles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/learning.html b/learning.html
+index cf65c84..370dd77 100644
+--- a/learning.html
++++ b/learning.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/login.html b/login.html
+index 6d1dc5d..ad09482 100644
+--- a/login.html
++++ b/login.html
+@@ -178,7 +178,8 @@ form.addEventListener("submit", async function (e) {
+ 
+ <script src="js/supabaseClient.js"></script>
+ 
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/marketplace.html b/marketplace.html
+index 9e3b286..a270878 100644
+--- a/marketplace.html
++++ b/marketplace.html
+@@ -393,7 +393,8 @@ function escapeHtml(str) {
+         };
+     }
+     </script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/mechanical-puzzles.html b/mechanical-puzzles.html
+index 70f22de..c4fa99d 100644
+--- a/mechanical-puzzles.html
++++ b/mechanical-puzzles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/memory-games.html b/memory-games.html
+index 27cacb7..54b81b9 100644
+--- a/memory-games.html
++++ b/memory-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/miniatures.html b/miniatures.html
+index 914db7c..0d941e0 100644
+--- a/miniatures.html
++++ b/miniatures.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/model-building.html b/model-building.html
+index 20152c0..faba947 100644
+--- a/model-building.html
++++ b/model-building.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/model-kits.html b/model-kits.html
+index c5530d2..3870763 100644
+--- a/model-kits.html
++++ b/model-kits.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/montessori.html b/montessori.html
+index 46472bd..e626af2 100644
+--- a/montessori.html
++++ b/montessori.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/musical-baby.html b/musical-baby.html
+index 889b936..483ecad 100644
+--- a/musical-baby.html
++++ b/musical-baby.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/musical.html b/musical.html
+index 84355a2..0b83688 100644
+--- a/musical.html
++++ b/musical.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/my-orders.html b/my-orders.html
+index 8cb7568..cd26b86 100644
+--- a/my-orders.html
++++ b/my-orders.html
+@@ -172,5 +172,6 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/vp-search.js?v=1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/mystery.html b/mystery.html
+index 6939ace..22a2ca4 100644
+--- a/mystery.html
++++ b/mystery.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/new-arrivals.html b/new-arrivals.html
+index e0eebc7..292daed 100644
+--- a/new-arrivals.html
++++ b/new-arrivals.html
+@@ -200,7 +200,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/new.html b/new.html
+index eb91a4c..9a96ffd 100644
+--- a/new.html
++++ b/new.html
+@@ -255,7 +255,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/novelty.html b/novelty.html
+index 3252798..2789fcf 100644
+--- a/novelty.html
++++ b/novelty.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/offers.html b/offers.html
+index 18fdbec..2bb473b 100644
+--- a/offers.html
++++ b/offers.html
+@@ -348,7 +348,8 @@ OFFERS.forEach(function(o){
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/script.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/order-checkout.html b/order-checkout.html
+index fa0617c..d10e95e 100644
+--- a/order-checkout.html
++++ b/order-checkout.html
+@@ -176,5 +176,6 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/vp-search.js?v=1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/painting.html b/painting.html
+index d855c83..ca2f201 100644
+--- a/painting.html
++++ b/painting.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/party-games.html b/party-games.html
+index 5451ee3..d86ab9d 100644
+--- a/party-games.html
++++ b/party-games.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/pet-plush.html b/pet-plush.html
+index 611cefa..bbe48ef 100644
+--- a/pet-plush.html
++++ b/pet-plush.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/pet-purchase-policy.html b/pet-purchase-policy.html
+index 49757a1..4a6176b 100644
+--- a/pet-purchase-policy.html
++++ b/pet-purchase-policy.html
+@@ -190,7 +190,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/pets.html b/pets.html
+index 325cd3d..431452f 100644
+--- a/pets.html
++++ b/pets.html
+@@ -245,7 +245,8 @@
+ <!-- Copy your existing Footer here -->
+ 
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/plants.html b/plants.html
+index 7abde0b..6d8be93 100644
+--- a/plants.html
++++ b/plants.html
+@@ -272,7 +272,8 @@
+ <script src="js/navbar.js"></script>
+ 
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/playsets.html b/playsets.html
+index b1bfcc5..0fcee31 100644
+--- a/playsets.html
++++ b/playsets.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/pretend-play.html b/pretend-play.html
+index 69a7e9e..7979e3c 100644
+--- a/pretend-play.html
++++ b/pretend-play.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/privacy-policy.html b/privacy-policy.html
+index 61adc8a..16d733e 100644
+--- a/privacy-policy.html
++++ b/privacy-policy.html
+@@ -192,7 +192,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/product.html b/product.html
+index 579c12b..8411b22 100644
+--- a/product.html
++++ b/product.html
+@@ -187,7 +187,8 @@
+ <script src="/js/protect.js"></script>
+ <script src="/js/product-detail.js"></script>
+ <script src="/js/seo-product.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/push-pull.html b/push-pull.html
+index 20edaa4..748331b 100644
+--- a/push-pull.html
++++ b/push-pull.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/puzzles.html b/puzzles.html
+index 736d115..21a5c0b 100644
+--- a/puzzles.html
++++ b/puzzles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/rattles.html b/rattles.html
+index efdb571..3c69f8f 100644
+--- a/rattles.html
++++ b/rattles.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/rc.html b/rc.html
+index 2383049..4c7f638 100644
+--- a/rc.html
++++ b/rc.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/return-refund-policy.html b/return-refund-policy.html
+index 64d0cf4..f978f53 100644
+--- a/return-refund-policy.html
++++ b/return-refund-policy.html
+@@ -190,7 +190,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/robotics.html b/robotics.html
+index 494666c..d87461e 100644
+--- a/robotics.html
++++ b/robotics.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/science.html b/science.html
+index 32ced42..17ce3ad 100644
+--- a/science.html
++++ b/science.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/scooters.html b/scooters.html
+index 5d5cab8..e91fa2d 100644
+--- a/scooters.html
++++ b/scooters.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/scratchers.html b/scratchers.html
+index f1d6680..3f2e816 100644
+--- a/scratchers.html
++++ b/scratchers.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/search-results.html b/search-results.html
+index d62c1f8..83deb7f 100644
+--- a/search-results.html
++++ b/search-results.html
+@@ -156,7 +156,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/seller-dashboard.html b/seller-dashboard.html
+index 81f9f20..8646658 100644
+--- a/seller-dashboard.html
++++ b/seller-dashboard.html
+@@ -328,7 +328,8 @@
+         };
+     }
+     </script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/seller-login.html b/seller-login.html
+index 38187d0..197b966 100644
+--- a/seller-login.html
++++ b/seller-login.html
+@@ -125,7 +125,8 @@ form.addEventListener("submit", async (e) => {
+ });
+ </script>
+  
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/seller-signup.html b/seller-signup.html
+index d3fe4b5..08056ce 100644
+--- a/seller-signup.html
++++ b/seller-signup.html
+@@ -333,7 +333,8 @@ $('signupForm').addEventListener('submit', async (e) => {
+ });
+ </script>
+ 
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/seller-terms.html b/seller-terms.html
+index cca7e64..cbd876c 100644
+--- a/seller-terms.html
++++ b/seller-terms.html
+@@ -192,7 +192,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/sensory.html b/sensory.html
+index 0e711f5..8807ea5 100644
+--- a/sensory.html
++++ b/sensory.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/sewing.html b/sewing.html
+index 10b9e45..dcfb130 100644
+--- a/sewing.html
++++ b/sewing.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/shape-sorters.html b/shape-sorters.html
+index 32e9c0e..9dddcef 100644
+--- a/shape-sorters.html
++++ b/shape-sorters.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/shipping-policy.html b/shipping-policy.html
+index 57d0a6f..3066434 100644
+--- a/shipping-policy.html
++++ b/shipping-policy.html
+@@ -192,7 +192,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/signup.html b/signup.html
+index e43c645..469da35 100644
+--- a/signup.html
++++ b/signup.html
+@@ -158,7 +158,8 @@ form.addEventListener("submit", async function (e) {
+ 
+ <script src="js/supabaseClient.js"></script>
+ 
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/small-pet-toys.html b/small-pet-toys.html
+index 0537204..dbe75c6 100644
+--- a/small-pet-toys.html
++++ b/small-pet-toys.html
+@@ -206,7 +206,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/small-pets.html b/small-pets.html
+index 5a8e7ef..b18c5ad 100644
+--- a/small-pets.html
++++ b/small-pets.html
+@@ -268,7 +268,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/wishlist.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/smart-toys.html b/smart-toys.html
+index 0145c65..ea2e5e9 100644
+--- a/smart-toys.html
++++ b/smart-toys.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/soft-toys.html b/soft-toys.html
+index 3d49f0a..08b579b 100644
+--- a/soft-toys.html
++++ b/soft-toys.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/stacking.html b/stacking.html
+index ead0770..e7881af 100644
+--- a/stacking.html
++++ b/stacking.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/stem.html b/stem.html
+index 12d0871..06ed822 100644
+--- a/stem.html
++++ b/stem.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/strategy.html b/strategy.html
+index b3da58c..81495c2 100644
+--- a/strategy.html
++++ b/strategy.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/subscription.html b/subscription.html
+index d971db8..17e1354 100644
+--- a/subscription.html
++++ b/subscription.html
+@@ -237,7 +237,8 @@ init();
+         };
+     }
+     </script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+ </body>
+diff --git a/success.html b/success.html
+index 050f58c..97fed27 100644
+--- a/success.html
++++ b/success.html
+@@ -171,7 +171,8 @@
+         };
+     }
+     </script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/teethers.html b/teethers.html
+index e251bb0..a71be2b 100644
+--- a/teethers.html
++++ b/teethers.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/terms-conditions.html b/terms-conditions.html
+index 0a47caf..bd1deb4 100644
+--- a/terms-conditions.html
++++ b/terms-conditions.html
+@@ -192,7 +192,8 @@
+ <script src="js/navbar.js"></script>
+ <script src="js/script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/toys.html b/toys.html
+index f7f72e0..76bd96d 100644
+--- a/toys.html
++++ b/toys.html
+@@ -235,7 +235,8 @@
+ </div>
+ </footer>
+ 
+-<script src="js/navbar.js"></script><script src="js/script.js"></script><script src="js/protect.js"></script><script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="js/navbar.js"></script><script src="js/script.js"></script><script src="js/protect.js"></script><script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/toys-defaults.js"></script><script src="js/products-data.js"></script><script src="js/product-meta.js"></script><script src="js/toys-redesign.js"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="/js/treasure-hunt.js?v=1" defer></script>
+diff --git a/treasure-gifts.html b/treasure-gifts.html
+index 3477e49..c8b6056 100644
+--- a/treasure-gifts.html
++++ b/treasure-gifts.html
+@@ -164,7 +164,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+ <script src="js/navbar.js"></script>
+ <script src="js/protect.js"></script>
+ <script src="js/script.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ <script src="js/treasure-gifts.js"></script>
+ </body>
+diff --git a/trivia.html b/trivia.html
+index 2b2abe9..a153c93 100644
+--- a/trivia.html
++++ b/trivia.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/used-items.html b/used-items.html
+index 4f566df..eb75f3c 100644
+--- a/used-items.html
++++ b/used-items.html
+@@ -87,5 +87,6 @@
+ <script src="js/used-items-data.js"></script>
+ <script src="js/used-items.js"></script>
+ <script src="js/navbar.js"></script>
++<script src="/js/vf-chat.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/water-toys.html b/water-toys.html
+index e6e1e82..1c822d0 100644
+--- a/water-toys.html
++++ b/water-toys.html
+@@ -224,7 +224,8 @@
+ <script src="js/script.js"></script>
+ <script src="js/product-link.js"></script>
+ <script src="js/protect.js"></script>
+-<script src="js/vimal27-enhancements.js?v=left1"></script>
++<script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/products-data.js"></script>
+ <script src="js/product-meta.js"></script>
+ <script src="js/vpw-catalog.js"></script>
+diff --git a/wishlist.html b/wishlist.html
+index d6ad40a..1835814 100644
+--- a/wishlist.html
++++ b/wishlist.html
+@@ -359,7 +359,8 @@ renderWishlist();
+ <script src="js/auth.js"></script>
+ <script src="js/counter-script.js"></script>
+ <script src="js/protect.js"></script>
+-    <script src="js/vimal27-enhancements.js?v=left1"></script>
++    <script src="/js/vf-chat.js?v=1"></script>
++<script src="js/vimal27-enhancements.js?v=left2"></script>
+ <script src="js/vp-search.js?v=1"></script>
+ </body>
+ </html>
+\ No newline at end of file
+-- 
+2.43.0
+
